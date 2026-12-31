@@ -1,3 +1,4 @@
+import { t } from './locale.ts';
 import type { Api, ApiFailure } from './api.ts';
 import { CONSENT_VERSION } from './consent.ts';
 import { FIELDS, normalizeProgress } from './fields.ts';
@@ -9,7 +10,7 @@ export const STORAGE_KEY = 'rider-apply';
 const LOCAL_DAYS = 7;
 const MAX_MESSAGES = 300;
 const BACKOFF = [1000, 2000, 4000, 8000, 15_000];
-const HIDDEN_OPENING = '开始报名';
+const HIDDEN_OPENING = t('开始报名', 'Start application');
 
 export interface Session {
   id: string;
@@ -61,9 +62,9 @@ export interface Env {
 }
 
 const NOTES: Record<Sensitive, string> = {
-  id: '身份证号已隐去。报名不需要证件号，请不要发。',
-  bank: '银行卡号已隐去。报名不需要银行卡，请不要发。',
-  phone: '手机号已隐去。想让专员回电，点「转人工」留号码。',
+  id: t('身份证号已隐去。报名不需要证件号，请不要发。', 'ID number removed. We don’t need your ID number.'),
+  bank: t('银行卡号已隐去。报名不需要银行卡，请不要发。', 'Bank card removed. Never send card details here.'),
+  phone: t('手机号已隐去。想让专员回电，点「转人工」留号码。', 'Phone number removed. Tap Staff to request a call.'),
 };
 
 const blank = (): Saved => ({
@@ -286,7 +287,7 @@ export class RiderApp {
       };
       this.startAttempt = null;
       this.set({ ...blank(), session, ended: null });
-      this.set({ messages: this.add({ kind: 'agent', text: '你好，我是 AI 招聘助手，不是真人。填 7 项就能约面试，有问题随时问。' }) });
+      this.set({ messages: this.add({ kind: 'agent', text: t('你好，我是 AI 招聘助手，不是真人。填 7 项就能约面试，有问题随时问。', 'Hi, I’m your AI hiring assistant. Answer seven questions to book an interview. Ask me questions at any time.') }) });
       this.send(HIDDEN_OPENING, true);
     } catch (e) {
       if ((e as ApiFailure).kind === 'http') this.startAttempt = null;
@@ -383,12 +384,12 @@ export class RiderApp {
 
   /** The contract's only trigger for `handoff` is a message, so asking for a person sends one. */
   requestHuman() {
-    const pending = this.state.messages.some((m) => m.state === 'queued' && m.text === '转人工');
-    if (!this.state.handoff && !pending) this.send('转人工');
+    const pending = this.state.messages.some((m) => m.state === 'queued' && ['转人工', 'Talk to staff'].includes(m.text));
+    if (!this.state.handoff && !pending) this.send(t('转人工', 'Talk to staff'));
   }
 
   async leavePhone(phone: string) {
-    if (!isPhone(phone)) throw new Error('手机号要 11 位数字，请检查');
+    if (!isPhone(phone)) throw new Error(t('手机号要 11 位数字，请检查', 'Enter an 11-digit mobile number.'));
     await this.withKey(`phone:${phone}`, async (key) => {
       const { token } = await this.api.tokenize('phone', phone, `${key}-token`);
       await this.api.correct({ phone_token: token }, `${key}-save`);
@@ -421,7 +422,7 @@ export class RiderApp {
         current ? this.api.reschedule(current.id, body, key) : this.api.book(body, key),
       );
       const what = `${booking.station.name} ${fullSlot(booking.slot_start, this.now())}`;
-      this.set({ booking, messages: this.add({ kind: 'note', text: `${current ? '面试已改到' : '面试已约好'}：${what}` }) });
+      this.set({ booking, messages: this.add({ kind: 'note', text: `${current ? t('面试已改到', 'Interview moved to') : t('面试已约好', 'Interview booked')}${t('：', ' · ')}${what}` }) });
       this.recountStations();
     } catch (e) {
       const { code } = e as ApiFailure;
@@ -437,8 +438,8 @@ export class RiderApp {
     const booking = await this.withKey(`cancel:${current.id}`, (key) => this.api.cancelBooking(current.id, key));
     this.set({
       booking: { ...booking, status: 'cancelled' },
-      messages: this.add({ kind: 'note', text: '面试已取消' }),
-      quickReplies: ['选站点约面试', '转人工'],
+      messages: this.add({ kind: 'note', text: t('面试已取消', 'Interview cancelled') }),
+      quickReplies: [t('选站点约面试', 'Choose a station'), t('转人工', 'Talk to staff')],
     });
     this.recountStations();
   }

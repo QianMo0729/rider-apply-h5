@@ -17,6 +17,7 @@ from .models import (
     TokenizeOut,
     WithdrawOut,
 )
+from .language import tr
 from .store import ACCEPTED_CONSENT_VERSIONS, ApiException, Session, mask_name, mask_phone, now, store
 
 router = APIRouter(prefix="/api/v1", tags=["任务 5 · 同意、权利与保险箱"])
@@ -134,7 +135,7 @@ def withdraw(s: CurrentSession):
         for key in [k for k, (_, v) in store.idempotent.items() if v.get("session_id") == s.id]:
             del store.idempotent[key]
         record = store.erase(s)
-        return {**record, "deleted": ["报名信息", "对话记录", "面试预约", "同意记录"]}
+        return {**record, "deleted": [tr(label) for label in ("报名信息", "对话记录", "面试预约", "同意记录")]}
 
 
 @router.post(

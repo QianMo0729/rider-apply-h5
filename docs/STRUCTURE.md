@@ -1,5 +1,9 @@
 # 项目结构
 
+[English](STRUCTURE.en.md)
+
+入口默认中文 `/`，英文为 `/en/`。两份 HTML 都会预渲染，使用同一个客户端脚本、同一份浏览器存储和两份独立版本的告知内容。`src/core/locale.ts` 负责语言和快捷选项，`mock/app/language.py` 处理请求语言，`mock/app/openapi_en.py` 生成英文接口说明。
+
 ```
 ├── docker-compose.yml     一条命令启动 H5 + mock；tests 服务跑全部测试
 ├── Dockerfile             四个阶段：构建、H5（nginx）、mock、测试
@@ -58,9 +62,9 @@ npm run dev                    # http://localhost:8080
 | 改了什么 | 还要做 |
 |---|---|
 | `src/core/consent.ts` | 升级 `CONSENT_VERSION`，让任务 5 接受新版本 |
-| `mock/app/` 的接口 | `npm run openapi`，更新 `docs/openapi.json` |
+| `mock/app/` 的接口 | `npm run openapi`，同时更新 `docs/openapi.json` 与 `docs/openapi.en.json` |
 | 依赖 | `npm run licenses -- --write`，更新依赖清单。改的是 Python 依赖，还要删掉 `mock/.venv` 重装 |
-| 测试的名字 | 同步改 `docs/ACCEPTANCE.md` 里引用的名字 |
+| 测试的名字 | 同步改 `docs/ACCEPTANCE.md` 里的引用，以及 `scripts/test-labels.mjs` 的英文名称 |
 
 ## 几个取舍
 
@@ -68,4 +72,4 @@ npm run dev                    # http://localhost:8080
 - **没用 Vite。** Vite 8 依赖 lightningcss（MPL-2.0），不在允许的许可证里，所以直接用 esbuild。
 - **同意之前什么都不存、不发。** 本机数据最多留 7 天，撤回时先等服务端确认删除，再清本机。
 - **样式和告知页内联进 HTML。** 首屏只要一个请求。
-- **没有弹窗。** 单手操作时，弹窗的关闭按钮常常够不到。
+- **切换语言。** 渠道参数和当前步骤随地址保留。浏览器禁止本地存储时，切换前会警告可能丢失进度。

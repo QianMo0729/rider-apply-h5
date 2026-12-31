@@ -9,17 +9,19 @@ const DEFAULT_QUERY = '?source_channel=poster_metro_01';
 /** Drives the app the way an applicant does: by visible text, labels and taps. */
 export class H5 {
   readonly page: Page;
-  readonly input: Locator;
+  english = false;
+  get input(): Locator {
+    return this.page.getByLabel(this.english ? 'Type an answer or question' : '输入回答或问题');
+  }
   /** True while Playwright takes a picture. In WebKit it adds a style tag of its own, which our CSP reports. */
   picturing = false;
 
   constructor(page: Page) {
     this.page = page;
-    this.input = page.getByLabel('输入回答或问题');
   }
 
   open(query = DEFAULT_QUERY) {
-    return this.page.goto(`/${query}`);
+    return this.page.goto(`${this.english ? '/en/' : '/'}${query}`);
   }
 
   button(name: string | RegExp) {
@@ -45,7 +47,7 @@ export class H5 {
 
   async type(text: string) {
     await this.input.fill(text);
-    await this.button('发送').tap();
+    await this.button(this.english ? 'Send' : '发送').tap();
   }
 
   settled() {
@@ -68,9 +70,9 @@ export class H5 {
   }
 
   async pickBirth(year: string, month: string) {
-    await this.page.getByLabel('出生年份').selectOption(year);
-    await this.page.getByLabel('出生月份').selectOption(month);
-    await this.tap('确定');
+    await this.page.getByLabel(this.english ? 'Birth year' : '出生年份').selectOption(year);
+    await this.page.getByLabel(this.english ? 'Birth month' : '出生月份').selectOption(month);
+    await this.tap(this.english ? 'Confirm' : '确定');
   }
 
   progress(done: number) {
@@ -86,7 +88,7 @@ export class H5 {
   }
 
   async openStations() {
-    await this.tap('选站点约面试');
+    await this.tap(this.english ? 'Choose a station' : '选站点约面试');
     await expect(this.page.locator('.station').first()).toBeVisible();
   }
 
@@ -173,7 +175,8 @@ export const test = base.extend<{ h5: H5; ns: string; noSurprises: void }>({
       if (base.info().errors.length) return; // already failed; more noise would hide the reason
       if (!page.isClosed() && page.url().startsWith('http')) {
         await expect(page.locator('.ai-bar')).toBeInViewport();
-        await expect(page.locator('.ai-bar')).toHaveText(AI_NOTICE);
+        const expected = new URL(page.url()).pathname.startsWith('/en/') ? 'AI assistant · Talk to a person' : AI_NOTICE;
+        await expect(page.locator('.ai-bar')).toHaveText(expected);
       }
       expect(problems).toEqual([]);
     },

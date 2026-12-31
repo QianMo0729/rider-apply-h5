@@ -1,3 +1,4 @@
+import { t } from './core/locale.ts';
 import { Component, useEffect, type ReactNode } from 'react';
 import type { RiderApp } from './core/app.ts';
 import type { Config } from './core/types.ts';
@@ -67,10 +68,10 @@ class CrashGuard extends Component<{ children: ReactNode }, { failed: boolean }>
     return (
       <div className="page">
         <main className="body">
-          <h1>页面出错了</h1>
-          <p className="big">已填的内容还在，刷新一下就能继续。</p>
+          <h1>{t('页面出错了', 'Something went wrong')}</h1>
+          <p className="big">{t('已填的内容还在，刷新一下就能继续。', 'Your answers are saved. Refresh to continue.')}</p>
           <button type="button" className="btn go" onClick={() => window.location.reload()}>
-            刷新页面
+            {t('刷新页面', 'Refresh')}
           </button>
         </main>
       </div>

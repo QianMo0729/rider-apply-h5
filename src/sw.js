@@ -31,7 +31,8 @@ self.addEventListener('fetch', (event) => {
 
 /** Newest page when the network answers quickly, saved page when it is slow or gone. */
 async function page(request) {
-  const saved = await caches.match('/');
+  const path = new URL(request.url).pathname;
+  const saved = await caches.match(path === '/en' || path.startsWith('/en/') ? '/en/' : '/');
   if (!saved) return fetch(request);
   const timeout = new Promise((resolve) => setTimeout(resolve, 2500, saved));
   const fresh = fetch(request).then(

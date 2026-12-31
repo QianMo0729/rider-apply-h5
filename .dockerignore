@@ -9,6 +9,7 @@
 !deploy
 !docs
 !README.md
+!README.en.md
 !Dockerfile
 !mock/app
 !mock/requirements.txt

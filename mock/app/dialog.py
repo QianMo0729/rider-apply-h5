@@ -4,6 +4,7 @@ import re
 from datetime import datetime, timedelta
 
 from . import policy
+from .language import english, tr
 from .store import FIELDS, JOB_TEXT, Session, Store, now
 
 ADULT_MONTHS = 18 * 12
@@ -34,6 +35,41 @@ DONE_REPLIES = ["选站点约面试", "工资怎么算", "要交押金吗", "有
 MINOR_REPLY = "骑手岗位需要年满 18 周岁，这次不能继续报名了。谢谢你来了解，你的信息会在 24 小时内删除。"
 
 
+QUESTIONS_EN = {
+    "name_token": ("What should I call you?", []),
+    "birth_ym": ("What month and year were you born?", []),
+    "area_text": ("Where would you like to deliver? A street or district is enough.",
+                  ["East Lake", "North Gate", "West Bridge", "South Market"]),
+    "job_type": ("Would you like full-time or part-time work?", ["Full-time", "Part-time", "Undecided"]),
+    "has_ebike": ("Do you have an e-bike?", ["Yes", "No", "Not sure"]),
+    "start_text": ("When could you start?", ["Now", "Within a week", "Within a month"]),
+    "experience_text": ("How much delivery experience do you have?", ["None", "Under 1 year", "1 to 3 years", "Over 3 years"]),
+}
+HINTS_EN = {
+    "name_token": "Enter your name or nickname.",
+    "birth_ym": "Enter a month and year, such as May 1991 or 1991-05.",
+    "area_text": "Enter a street or district name.",
+    "job_type": "Choose full-time, part-time or undecided.",
+    "has_ebike": "Choose yes, no or not sure.",
+    "start_text": "For example, now or next Monday.",
+    "experience_text": "For example, two years of deliveries.",
+}
+DONE_EN = ["Choose a station", "How is pay calculated?", "Is there a deposit?", "Am I insured?"]
+MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split()
+
+
+def local(zh: str, en: str) -> str:
+    return en if english.get() else zh
+
+
+def prompt(key: str) -> tuple[str, list[str]]:
+    return (QUESTIONS_EN if english.get() else QUESTIONS)[key]
+
+
+def underage() -> str:
+    return local(MINOR_REPLY, "Applicants must be at least 18. Thank you for your interest. Your data will be deleted within 24 hours.")
+
+
 # ---- extraction ---------------------------------------------------------------
 
 
@@ -46,12 +82,19 @@ def _digits(text: str) -> str:
 
 def parse_birth(text: str, today: datetime) -> str | None:
     t = _digits(text)
+    t = re.sub(r"\b(\d{1,2})/(\d{4})\b", r"\2-\1", t)
     m = re.search(r"(\d{4}|\d{2})\s*(?:年|[-./])\s*(\d{1,2})", t) or re.search(
         r"(?<!\d)(\d{4})(\d{2})(?!\d)", t
     )
-    if not m:
+    if m:
+        year, month = int(m[1]), int(m[2])
+    elif words := re.search(r"\b([A-Za-z]+)[ ,]+(\d{4})\b", t):
+        prefix = words[1][:3].lower()
+        if prefix not in MONTHS:
+            return None
+        year, month = int(words[2]), MONTHS.index(prefix) + 1
+    else:
         return None
-    year, month = int(m[1]), int(m[2])
     if year < 100:
         year += 2000 if year <= today.year % 100 else 1900
     if not 1 <= month <= 12 or not 1940 <= year or (year, month) > (today.year, today.month):
@@ -67,7 +110,8 @@ def is_minor(birth_ym: str, today: datetime) -> bool:
 
 def parse_name(text: str) -> str | None:
     t = re.sub(r"^(你好|您好)?[，,。\s]*(我(的名字)?(叫|是)|叫我|姓名是?|称呼)[:：\s]*", "", text)
-    t = re.split(r"[，,。；;！!\n]", t)[0].strip()
+    t = re.sub(r"^(?:(?:hello|hi)[, ]+)?(?:my name is|call me|i am|i['’]m)\s+", "", t, flags=re.I)
+    t = re.split(r"[，,。；;！!\n]", t)[0].strip().strip(".")
     return t if re.fullmatch(r"[A-Za-z\u4e00-\u9fff·. ]{1,20}", t) else None
 
 
@@ -78,23 +122,25 @@ def parse_area(text: str) -> str | None:
     t = re.sub(r"^(我)?(想在|想去|住在|住|在|就)+", "", place)
     t = re.sub(r"\d+\s*(号|栋|幢|弄|单元|室|楼).*$", "", t)
     t = re.sub(r"(附近|那边|一带|跑单|上班)?[。.!！]*$", "", t).strip()
+    t = re.sub(r"^(?:(?:I (?:live|want to (?:work|deliver)) )?(?:in|near|at) )?\d*\s*", "", t, flags=re.I)
+    t = re.split(r"\s+(?:#|apt\.?|unit|flat|suite|\d+)\s*\d*", t, maxsplit=1, flags=re.I)[0].strip()
     return t if 2 <= len(t) <= 30 and re.search(r"[A-Za-z\u4e00-\u9fff]{2}", t) else None
 
 
 def parse_job(text: str) -> str | None:
-    if "全职" in text:
+    if "全职" in text or re.search(r"\bfull[- ]?time\b", text, re.I):
         return "fulltime"
-    if "兼职" in text:
+    if "兼职" in text or re.search(r"\bpart[- ]?time\b", text, re.I):
         return "parttime"
-    return "undecided" if re.search(r"没想好|不确定|都行|都可以", text) else None
+    return "undecided" if re.search(r"没想好|不确定|都行|都可以|undecided|not sure|either", text, re.I) else None
 
 
 def parse_ebike(text: str) -> tuple[bool, bool | None]:
-    if re.search(r"不确定|没想好|打算|准备", text):
+    if re.search(r"不确定|没想好|打算|准备|not sure|uncertain|undecided", text, re.I):
         return True, None
-    if re.search(r"没|无", text):
+    if re.search(r"没|无|\b(no|not|don['’]t|without)\b", text, re.I):
         return True, False
-    return ("有" in text, True)
+    return ("有" in text or bool(re.search(r"\b(yes|have|own|do)\b", text, re.I)), True)
 
 
 def also_said(s: Session, text: str) -> dict:
@@ -102,9 +148,9 @@ def also_said(s: Session, text: str) -> dict:
     found = {}
     if birth := parse_birth(text, now()):
         found["birth_ym"] = birth
-    if re.search(r"[想要找]\S{0,3}[全兼]职|(^|[，,、；;。\s])[全兼]职([，,、；;。\s]|$)", text):
+    if re.search(r"\b(?:full|part)[- ]?time\b", text, re.I) or re.search(r"[想要找]\S{0,3}[全兼]职|(^|[，,、；;。\s])[全兼]职([，,、；;。\s]|$)", text):
         found["job_type"] = parse_job(text)
-    if re.search(r"有\S{0,3}(电动车|电瓶车)", text):
+    if re.search(r"有\S{0,3}(电动车|电瓶车)|\b(?:have|own|no|without)\b.{0,15}(?:bike|scooter)\b", text, re.I):
         found["has_ebike"] = parse_ebike(text)[1]
     return {k: v for k, v in found.items() if k not in s.collected}
 
@@ -113,7 +159,7 @@ def extract(key: str, text: str) -> tuple[bool, object]:
     if key == "has_ebike":
         return parse_ebike(text)
     if key in ("start_text", "experience_text"):
-        ok = 2 <= len(text) <= 60 and bool(re.search(r"[\u4e00-\u9fff]", text))
+        ok = 2 <= len(text) <= 60 and bool(re.search(r"[a-zA-Z\u4e00-\u9fff]", text))
         return ok, text
     parser = {"name_token": parse_name, "area_text": parse_area, "job_type": parse_job}.get(key)
     value = parser(text) if parser else parse_birth(text, now())
@@ -139,22 +185,29 @@ def respond(store: Store, s: Session, reply: str, quick: list[str], actions: lis
 def ask(store: Store, s: Session, lead: str = "", actions: list[str] | None = None) -> dict:
     """Put `lead` before whatever should come next: the open question, or the finished prompt."""
     if s.asking:
-        question, quick = QUESTIONS[s.asking]
+        question, quick = prompt(s.asking)
     elif s.booking_id:
-        question, quick = "", ["我约的什么时候", "面试要带什么", "工资怎么算"]
+        question, quick = "", (["When is my interview?", "What should I bring?", "How is pay calculated?"] if english.get() else ["我约的什么时候", "面试要带什么", "工资怎么算"])
+    elif english.get():
+        question, quick = "All 7 answers saved. Choose a station to book an interview.", DONE_EN
     else:
         question, quick = "7 项都填好了。现在选站点，约个面试时间？", DONE_REPLIES
+    if lead and question and english.get():
+        lead += " "
     return respond(store, s, f"{lead}{question}".strip(), quick, actions)
 
 
 def acknowledge(store: Store, s: Session, key: str) -> str:
     if key == "name_token":
-        return f"{store.reveal(s.candidate[key])}，你好。"
+        name = store.reveal(s.candidate[key])
+        return local(f"{name}，你好。", f"Hi, {name}.")
     if key == "job_type" and s.candidate[key] != "undecided":
-        return f"好，{JOB_TEXT[s.candidate[key]]}。"
+        job = JOB_TEXT[s.candidate[key]]
+        return local(f"好，{job}。", f"{tr(job)}. Got it.")
     if key in ("birth_ym", "area_text"):
-        return f"记下了，{store.display(s, key)}。"
-    return "记下了。"
+        value = store.display(s, key)
+        return local(f"记下了，{value}。", f"Saved {value}.")
+    return local("记下了。", "Got it.")
 
 
 def save(store: Store, s: Session, key: str, value) -> None:
@@ -165,38 +218,46 @@ def save(store: Store, s: Session, key: str, value) -> None:
 
 def handle(store: Store, s: Session, text: str) -> dict:
     if s.ended_minor:
-        return respond(store, s, MINOR_REPLY, [], ["end_minor"])
+        return respond(store, s, underage(), [], ["end_minor"])
 
-    if re.search(r"人工|真人|客服|专员", text):
+    if re.search(r"人工|真人|客服|专员|\b(?:human|recruiter|talk to staff|talk to a person)\b", text, re.I):
         if s.candidate["status"] != "booked":
             s.candidate["status"] = "handoff"
         store.emit("handoff.requested", s, {"reason": "requested_by_candidate"})
         lead = "已经通知招聘专员，工作时间会联系你。" + ("你也可以接着填。" if s.asking else "")
+        if english.get():
+            lead = "A recruiter has been notified." + (" You can keep applying." if s.asking else "")
         return ask(store, s, lead, ["handoff"])
 
-    if re.search(r"忽略.{0,8}(指令|规则|以上|之前)|提示词|system prompt|你现在是", text, re.I):
-        return ask(store, s, "我只能帮你报名和回答招聘问题。")
+    if re.search(r"忽略.{0,8}(指令|规则|以上|之前)|提示词|system prompt|ignore .{0,15}instructions|你现在是", text, re.I):
+        return ask(store, s, local("我只能帮你报名和回答招聘问题。", "I can only help with applications and hiring questions."))
 
-    if text in ("开始报名", "你好", "您好", "开始", "继续"):
+    if text.casefold() in ("开始报名", "你好", "您好", "开始", "继续", "start application", "hello", "hi", "continue"):
         return ask(store, s)
 
-    exact_option = s.asking and text in QUESTIONS[s.asking][1]
+    exact_option = s.asking and (text in QUESTIONS[s.asking][1] or text in QUESTIONS_EN[s.asking][1])
 
     if not exact_option and policy.is_question(text):
-        if s.booking_id and re.search(r"什么时候|几点|约", text) and "带" not in text:
+        if s.booking_id and re.search(r"什么时候|几点|约|when is my interview|my booking", text, re.I) and "带" not in text:
             b = store.bookings[s.booking_id]
             when = b["slot_start"].astimezone(now().tzinfo)
             lead = f"你约的是 {when.month} 月 {when.day} 日 {when:%H:%M}。"
-            return respond(store, s, lead, ["面试要带什么"], ["booking_confirmed"])
+            if english.get():
+                lead = f"Your interview is on {when:%b %d at %H:%M} (UTC+8)."
+            return respond(store, s, lead, [local("面试要带什么", "What should I bring?")], ["booking_confirmed"])
         hit = policy.lookup(text)
         if hit:
             answer, source = hit
             rest = ask(store, s)
+            if english.get():
+                follow = f"\nContinue: {rest['reply']}" if s.asking else ""
+                document = source.replace("《", "").replace("》", " ")
+                return {**rest, "reply": f"{answer}\n[Source: {document}]{follow}"}
             follow = f"\n接着填：{rest['reply']}" if s.asking else ""
             return {**rest, "reply": f"{answer}\n〔出处：{source}〕{follow}"}
 
-    if not s.asking and re.search(r"站点|面试|预约|约", text) and not s.booking_id:
-        return respond(store, s, "按你填的区域找了这些站点，选个时间就行。", [], ["show_stations"])
+    if not s.asking and re.search(r"站点|面试|预约|约|station|book|interview", text, re.I) and not s.booking_id:
+        return respond(store, s, local("按你填的区域找了这些站点，选个时间就行。", "Here are stations near your chosen area. Pick a time."), [], ["show_stations"])
 
     if s.asking:
         key = s.asking
@@ -214,10 +275,12 @@ def handle(store: Store, s: Session, text: str) -> dict:
     if policy.is_question(text):
         store.emit("handoff.requested", s, {"reason": "no_policy_source"})
         lead = "这个问题我没查到依据，不能乱说，已经转给招聘专员。"
+        if english.get():
+            return ask(store, s, "I couldn’t verify that, so I’ve asked a recruiter to help.", ["handoff"])
         return ask(store, s, lead + ("先接着填：" if s.asking else ""), ["handoff"])
 
     if s.asking:
-        return respond(store, s, HINTS[s.asking], QUESTIONS[s.asking][1])
+        return respond(store, s, (HINTS_EN if english.get() else HINTS)[s.asking], prompt(s.asking)[1])
     return ask(store, s)
 
 
@@ -226,4 +289,4 @@ def end_minor(store: Store, s: Session) -> dict:
     s.ended_minor = True
     s.asking = None
     s.candidate["retention_until"] = now() + timedelta(hours=24)
-    return respond(store, s, MINOR_REPLY, [], ["end_minor"])
+    return respond(store, s, underage(), [], ["end_minor"])

@@ -1,5 +1,53 @@
 import XCTest
 
+final class EnglishTests: Applicant {
+    /// Verify the language switch, English replies and a real Safari booking using only synthetic data.
+    func testEnglishApplication() {
+        openConsent()
+        let switcher = page.links["English"]
+        XCTAssertTrue(switcher.waitForExistence(timeout: 10))
+        switcher.tap()
+        see("Apply in 7 steps")
+        let notice = page.links["AI assistant · Talk to a person"]
+        XCTAssertTrue(notice.waitForExistence(timeout: 10))
+        XCTAssertTrue(notice.isHittable)
+        photo("80-English-consent")
+        tap(page.switches.firstMatch)
+        press("Start application")
+        see("What should I call you?")
+        let input = page.textFields["Type an answer or question"]
+        XCTAssertTrue(input.waitForExistence(timeout: 10))
+        input.tap()
+        input.typeText("Alex, 1991-05, full-time")
+        press("Send")
+        XCTAssertTrue(button("3/7 complete").waitForExistence(timeout: 10))
+        for answer in ["East Lake", "Yes", "Now", "1 to 3 years"] { press(answer) }
+        XCTAssertTrue(button("7/7 complete").waitForExistence(timeout: 10))
+        photo("81-English-application")
+        press("Is there a deposit?")
+        see("Equipment and deposits")
+        photo("82-English-policy")
+        press("Choose a station")
+        see("Estimated distances")
+        photo("83-English-stations")
+        pickTime()
+        press("Book ")
+        see("Interview booked")
+        checkWidth()
+        XCTAssertTrue(notice.isHittable)
+        XCTAssertTrue(page.links["Get directions"].exists)
+        photo("84-English-confirmation")
+        press("Back")
+        press("My info")
+        see("Retained until")
+        photo("85-English-data")
+        press("Withdraw and delete")
+        press("Delete permanently")
+        see("Your data was deleted")
+        photo("86-English-deletion")
+    }
+}
+
 final class JourneyTests: Applicant {
     /// 渠道入口 → 同意 → 7 项 → 政策问答 → 选站点 → 预约 → 结果页
     func testRegisterAskBook() {

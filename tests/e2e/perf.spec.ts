@@ -21,7 +21,8 @@ test('4G 首屏不超过 2 秒，且 2 秒内可以操作', async ({ browser, ba
   type Result = { paint: number[]; largest: number[]; ready: number[]; kilobytes: number };
   const results: Record<string, Result> = {};
 
-  for (const [name, network] of Object.entries(NETWORKS)) {
+  for (const [name, network] of Object.entries(NETWORKS).flatMap(([label, net]) =>
+    [[label, net], [`EN ${label}`, net]] as const)) {
     const r: Result = { paint: [], largest: [], ready: [], kilobytes: 0 };
     results[name] = r;
     for (let i = 0; i < RUNS; i++) {
@@ -45,7 +46,7 @@ test('4G 首屏不超过 2 秒，且 2 秒内可以操作', async ({ browser, ba
         };
         look();
       });
-      await page.goto('/?source_channel=perf');
+      await page.goto(name.startsWith('EN ') ? '/en/?source_channel=perf' : '/?source_channel=perf');
       await page.waitForFunction(() => 'ready' in window);
       await page.waitForTimeout(200);
       const m = await page.evaluate(() => {
@@ -68,6 +69,7 @@ test('4G 首屏不超过 2 秒，且 2 秒内可以操作', async ({ browser, ba
 
   const report = {
     kind: '实验室模拟（Chromium 限速 + CPU 降速 4 倍），不是真机实测',
+    kind_en: 'Local Chromium emulation with network throttling and 4× CPU slowdown. No physical phone.',
     limitMs: LIMIT,
     runs: RUNS,
     browser: `Chromium ${browser.version()}`,
@@ -87,8 +89,10 @@ test('4G 首屏不超过 2 秒，且 2 秒内可以操作', async ({ browser, ba
   await writeFile('reports/performance.json', `${JSON.stringify(report, null, 2)}\n`);
 
   // The slowest run counts, not the average. Slow 4G is held to the same limit for the first screen.
-  const fast = results['Fast 4G']!;
-  expect(Math.max(...fast.largest)).toBeLessThanOrEqual(LIMIT);
-  expect(Math.max(...fast.ready)).toBeLessThanOrEqual(LIMIT);
-  expect(Math.max(...results['Slow 4G']!.largest)).toBeLessThanOrEqual(LIMIT);
+  for (const prefix of ['', 'EN ']) {
+    const fast = results[prefix + 'Fast 4G']!;
+    expect(Math.max(...fast.largest)).toBeLessThanOrEqual(LIMIT);
+    expect(Math.max(...fast.ready)).toBeLessThanOrEqual(LIMIT);
+    expect(Math.max(...results[prefix + 'Slow 4G']!.largest)).toBeLessThanOrEqual(LIMIT);
+  }
 });

@@ -46,13 +46,15 @@ test('各种写法的身份证号、银行卡号、手机号都能隐去', () =>
 });
 
 test('正常回答不会被误删', () => {
-  for (const input of ['1991年5月', '199105', '1991-05', '送过 2 年外卖，一天 40 单', '幸福路 12 号', '王小明']) {
+  for (const input of ['1991年5月', '199105', '1991-05', '送过 2 年外卖，一天 40 单', '幸福路 12 号', '王小明', 'My', 'Phone', 'Bank']) {
     assert.deepEqual(redact(input), { text: input, found: [], empty: false });
   }
 });
 
 test('只有号码的消息隐去后不发送', () => {
   assert.equal(redact('我的手机号是13800138000').empty, true);
+  assert.equal(redact('My phone number is 13800138000').empty, true);
+  assert.equal(redact('Call me Alex, 13800138000').empty, false);
   assert.equal(redact('叫我王小明，13800138000').empty, false);
 });
 

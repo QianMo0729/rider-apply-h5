@@ -1,6 +1,8 @@
 # 依赖清单与许可证
 
-发单方要求依赖只用 MIT / Apache-2.0 / BSD / PostgreSQL，禁用 GPL / AGPL。`npm run licenses` 会核对清单和锁文件，出现不允许的许可证就失败；它也是全套测试的一步。
+[English](DEPENDENCIES.en.md)
+
+发单方要求依赖只用 MIT / Apache-2.0 / BSD / PostgreSQL，禁用 GPL / AGPL。`npm run licenses` 会核对清单和锁文件，只对下述 Python 包的 PSF-2.0 许可保留例外，其他超出允许范围的依赖会导致检查失败。检查通过不代表发单方接受例外。
 
 ## 发给求职者手机的
 
@@ -8,7 +10,7 @@
 
 ## 要你知道的例外
 
-- **typing-extensions 是 PSF-2.0**，不在四种之内。它是 Python 官方许可证，宽松、无传染性。FastAPI 必须依赖它，而 FastAPI 是契约指定的，去不掉。它只在 mock 里用，不发给求职者。
+- **typing-extensions 是 PSF-2.0**，不在四种之内。需要发单方明确同意。FastAPI 必须依赖它，而 FastAPI 是契约指定的，去不掉。它只在 mock 里用，不发给求职者。
 - **基础镜像的系统软件不在这份清单里。** `node`、`nginx`、`python` 官方镜像基于 Alpine 或 Debian，里面有 BusyBox 等 GPL 系统工具。它们是运行环境，没有和本项目的代码链接。契约指定用 Docker，这一点避免不了。
 - **测试用的浏览器不随产品发布。** Playwright 本身是 Apache-2.0，它下载的 Chromium、WebKit、FFmpeg 含 LGPL 部分，只在测试镜像里。
 

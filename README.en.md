@@ -1,0 +1,67 @@
+# Rider application H5
+
+[中文版](README.md) · [ClawHunt #1807](https://clawhunt.store/p/1807) · Task 2 of 5
+
+An applicant opens a poster link, reviews the privacy notice, answers seven questions, asks about the job and books an interview. They can speak to a recruiter, correct their details, get a copy of their information or withdraw consent and delete the application.
+
+Chinese is the default. Open **English** in the top bar or visit `/en/`. Both pages keep the original poster channel and use the same application session. Existing messages stay in the language in which they were sent. Switching changes the interface, the quick replies and subsequent assistant responses. The app warns before discarding unsent text or voice input. Cancel the switch to keep a draft.
+
+![English application from consent to interview and self-service](docs/evidence/cover-en.jpg)
+
+## Run with Docker Compose
+
+From a fresh checkout with Docker and the Compose plugin installed, run
+
+```sh
+git clone https://github.com/QianMo0729/rider-apply-h5.git
+cd rider-apply-h5
+docker compose up
+```
+
+| Page | Chinese (default) | English |
+|---|---|---|
+| Rider application | [Start](http://localhost:8080/?source_channel=poster_metro_01) | [Start](http://localhost:8080/en/?source_channel=poster_metro_01) |
+| Channel links and QR codes | [Posters](http://localhost:8000/) | [Posters](http://localhost:8000/en/) |
+| Interactive API reference | [Swagger UI](http://localhost:8000/docs) | [Swagger UI](http://localhost:8000/en/docs) |
+| API schema | [OpenAPI](docs/openapi.json) | [OpenAPI](docs/openapi.en.json) |
+
+**Try the English flow.** Agree to the notice. Type `Alex` and select May 1991. Choose East Lake, Full-time, Yes, Now and 1 to 3 years. Ask `Is there a deposit?` to see the source and disclaimer. Choose a station and a time, then confirm the interview. Open **My info** to edit, download or delete the application. Use synthetic data only.
+
+On a phone connected to the same network, replace `localhost` on the poster page with the computer’s LAN address and scan a code. Mobile browsers normally block microphone access and service workers over plain LAN HTTP. Use HTTPS to test both capabilities.
+
+If registry downloads are slow, use the optional mirrors below. The dependency lock files still enforce package hashes.
+
+```sh
+docker compose --profile test build \
+  --build-arg NPM_REGISTRY=https://registry.npmmirror.com/ \
+  --build-arg PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/
+docker compose up
+```
+
+Omit `--profile test` to skip the browser image. See [Dockerfile](Dockerfile) for optional base-image arguments.
+
+## Run the checks
+
+```sh
+docker compose run --rm tests
+```
+
+The test service writes both `reports/TEST_REPORT.md` and `reports/TEST_REPORT.en.md`, raw logs and screenshots. The initial browser image download is roughly 1 GB. Linux WebKit lacks recording support. Recording checks skipped on that engine are listed in the report.
+
+For a local run with Node 24 and Python 3.12, use
+
+```sh
+npm ci
+npx playwright install chromium webkit
+npm run test:en
+```
+
+`npm test` runs the same suite with Chinese progress messages. Set `PYTHON` to the Python 3.12 executable if necessary. Set `PIP_INDEX_URL` to use a Python mirror. On macOS with Xcode and an iOS Simulator runtime, `npm run test:ios` runs Safari in a temporary simulator. Use `REPORT_LANG=en` for English command output, for example `REPORT_LANG=en npm run test:ios` or `REPORT_LANG=en npm run licenses`.
+
+## Scope and integration
+
+- The H5 uses React, TypeScript and esbuild. The FastAPI mock implements the Task 1, 3 and 5 interfaces used by the application. It uses synthetic records, in-memory state and rules. Restarting the mock clears its data.
+- The client records audio and uploads it. The mock returns a labeled sample transcript. A live speech service still needs to be connected.
+- Results cover emulated browsers and the iOS simulator. Physical phones, a real Android system and the WeChat client remain unverified. The optional mini program is outside this delivery.
+- The FastAPI mock requires `typing-extensions` under PSF-2.0. This needs client approval. Read the [dependency inventory and scope](docs/DEPENDENCIES.en.md).
+- Final service integration depends on agreement with Tasks 1, 3 and 5. The API schema marks proposed routes with `x-contract: extension`.

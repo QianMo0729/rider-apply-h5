@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
 import { transformSync } from 'esbuild';
-import { CONSENT_ITEMS, CONSENT_VERSION } from '../../src/core/consent.ts';
+import { CONSENT_ITEMS, CONSENT_VERSION, NOTICES } from '../../src/core/consent.ts';
 import { buildCopy } from '../../src/core/copy.ts';
 import { FIELDS, nextField, normalizeProgress } from '../../src/core/fields.ts';
 import { clock, dateTimeText, fullSlot, groupByDay, shortSlot } from '../../src/core/time.ts';
@@ -13,11 +13,20 @@ import type { ExportData } from '../../src/core/types.ts';
 // ---- consent -------------------------------------------------------------------
 
 /** Published wordings. Add a line for every new version; never edit an old one. */
-const PUBLISHED: Record<string, string> = { '1.0.0': 'e7133c4ed53488a9' };
+const PUBLISHED: Record<string, string> = { '1.0.0': 'e7133c4ed53488a9', '1.0.0-en': 'a582691f94fc8005' };
 
 test('告知内容改动必须升级版本号', () => {
   const hash = createHash('sha256').update(JSON.stringify(CONSENT_ITEMS)).digest('hex').slice(0, 16);
   assert.equal(hash, PUBLISHED[CONSENT_VERSION], `版本 ${CONSENT_VERSION} 的告知内容变了：请升级 CONSENT_VERSION，并登记新的哈希`);
+});
+
+test('English notice has its own version, seven data fields and the same privacy choices', () => {
+  const hash = createHash('sha256').update(JSON.stringify(NOTICES.en)).digest('hex').slice(0, 16);
+  assert.equal(hash, PUBLISHED['1.0.0-en']);
+  const content = NOTICES.en.map(({ text }) => text).join(' ').toLowerCase();
+  for (const key of ['name', 'birth month and year', 'area', 'job type', 'e-bike', 'start date', 'experience',
+    'phone optional', 'id or card numbers', 'face scans', 'gps', 'people decide', '90 days', '30 days',
+    'view', 'edit', 'download', 'withdraw consent', 'delete']) assert.ok(content.includes(key), key);
 });
 
 test('告知内容列全所收集的每一项', () => {

@@ -1,3 +1,4 @@
+import { t } from '../core/locale.ts';
 import { useEffect, useState } from 'react';
 import { distanceText, mapLink } from '../core/text.ts';
 import { clock, dateText, fullSlot, groupByDay, relativeDay, shortSlot, weekText } from '../core/time.ts';
@@ -20,41 +21,41 @@ export function StationList({ limit }: { limit?: number }) {
     if (status === 'error') {
       return (
         <div className="block" role="alert">
-          <p>站点没加载出来。</p>
+          <p>{t('站点没加载出来。', 'Stations couldn’t load.')}</p>
           <button type="button" className="btn plain" onClick={() => void retry()}>
-            重新加载
+            {t('重新加载', 'Retry')}
           </button>
         </div>
       );
     }
     return (
       <p className="waiting" role="status">
-        正在找附近的站点…
+        {t('正在找附近的站点…', 'Finding nearby stations…')}
       </p>
     );
   }
   if (!data.stations.length) {
     return (
       <div className="block">
-        <p>「{data.origin_text}」附近暂时没有招人的站点。</p>
+        <p>{t(`「${data.origin_text}」附近暂时没有招人的站点。`, `No stations near ${data.origin_text} are hiring right now.`)}</p>
         <button type="button" className="btn plain" onClick={() => navigate('/me/edit/area_text')}>
-          换个区域
+          {t('换个区域', 'Change area')}
         </button>
         <button type="button" className="btn plain" onClick={() => navigate('/human')}>
-          问问人工
+          {t('问问人工', 'Ask a recruiter')}
         </button>
       </div>
     );
   }
   return (
-    <section className="stations" aria-label="推荐站点">
-      <p className="small">距离按你填的「{data.origin_text}」估算</p>
+    <section className="stations" aria-label={t('推荐站点', 'Recommended stations')}>
+      <p className="small">{t(`距离按你填的「${data.origin_text}」估算`, `Estimated distances from ${data.origin_text}`)}</p>
       {data.stations.slice(0, limit).map((s) => (
         <StationRow key={s.id} s={s} />
       ))}
       {limit && data.stations.length > limit && (
         <button type="button" className="btn plain" onClick={() => navigate('/stations')}>
-          看全部 {data.stations.length} 个站点
+          {t(`看全部 ${data.stations.length} 个站点`, `View all ${data.stations.length} stations`)}
         </button>
       )}
     </section>
@@ -67,7 +68,7 @@ function StationRow({ s }: { s: StationOption }) {
     <article className="station">
       <h2>{s.name}</h2>
       <p>
-        <b>{distanceText(s.distance_m)}</b>，在招 <b>{s.open_quota}</b> 人
+        <b>{distanceText(s.distance_m)}</b>{t('，在招 ', ' · ')}<b>{s.open_quota}</b>{t(' 人', ' openings')}
       </p>
       <div className="quick times">
         {open.slice(0, 2).map((x) => (
@@ -81,10 +82,10 @@ function StationRow({ s }: { s: StationOption }) {
         ))}
         {open.length ? (
           <button type="button" onClick={() => navigate(`/book/${s.id}`)}>
-            更多时间
+            {t('更多时间', 'More times')}
           </button>
         ) : (
-          <p>暂时约满了</p>
+          <p>{t('暂时约满了', 'Fully booked')}</p>
         )}
       </div>
     </article>
@@ -93,7 +94,7 @@ function StationRow({ s }: { s: StationOption }) {
 
 export function StationsPage() {
   return (
-    <Page title="选个站点" back="/chat">
+    <Page title={t('选个站点', 'Choose a station')} back="/chat">
       <StationList />
     </Page>
   );
@@ -110,25 +111,25 @@ export function BookPage({ stationId, at }: { stationId: string; at: string | nu
   const slot = station?.slots.find((s) => s.slot_start === picked && s.remaining > 0)?.slot_start;
 
   const confirm = async () => {
-    if (!slot) return setError('先选一个时间。');
+    if (!slot) return setError(t('先选一个时间。', 'Choose a time first.'));
     if (await go(slot)) goTo('/booking');
   };
 
   if (!station) {
     return (
-      <Page title="选时间" back="/stations">
+      <Page title={t('选时间', 'Choose a time')} back="/stations">
         {status === 'loading' || status === 'idle' ? (
           <p className="waiting" role="status">
-            正在加载可约时间…
+            {t('正在加载可约时间…', 'Finding available times…')}
           </p>
         ) : (
           <div className="block" role="alert">
-            <p>{status === 'error' ? '时间没加载出来。' : '没有找到这个站点。'}</p>
+            <p>{status === 'error' ? t('时间没加载出来。', 'Times couldn’t load.') : t('没有找到这个站点。', 'Station not found.')}</p>
             <button type="button" className="btn go" onClick={() => void retry()}>
-              重新加载
+              {t('重新加载', 'Retry')}
             </button>
             <button type="button" className="btn plain" onClick={() => navigate('/stations', { replace: true })}>
-              看其他站点
+              {t('看其他站点', 'Other stations')}
             </button>
           </div>
         )}
@@ -138,28 +139,28 @@ export function BookPage({ stationId, at }: { stationId: string; at: string | nu
 
   return (
     <Page
-      title={moving ? '改时间' : '选时间'}
+      title={moving ? t('改时间', 'Reschedule') : t('选时间', 'Choose a time')}
       back="/chat"
       stick
       foot={
         <>
           <ErrorText>{error}</ErrorText>
           <button type="button" className="btn go" aria-disabled={!slot || busy} onClick={() => void confirm()}>
-            {busy ? '正在提交…' : slot ? `${moving ? '改到' : '约'} ${fullSlot(slot, now)}` : '先选一个时间'}
+            {busy ? t('正在提交…', 'Submitting…') : slot ? `${moving ? t('改到', 'Move to') : t('约', 'Book')} ${fullSlot(slot, now)}` : t('先选一个时间', 'Choose a time first')}
           </button>
         </>
       }
     >
       <h2>{station.name}</h2>
       <p>
-        <b>{distanceText(station.distance_m)}</b>，在招 <b>{station.open_quota}</b> 人。{station.address}
+        <b>{distanceText(station.distance_m)}</b>{t('，在招 ', ' · ')}<b>{station.open_quota}</b>{t(' 人。', ' openings · ')}{station.address}
       </p>
       {moving && (
         <p>
-          现在约的是 {moving.station.name}，{fullSlot(moving.slot_start, now)}
+          {t('现在约的是 ', 'Current interview · ')}{moving.station.name}{t('，', ', ')}{fullSlot(moving.slot_start, now)}
         </p>
       )}
-      {!station.slots.some((s) => s.remaining > 0) && <p className="big">这个站点暂时约满了，换一个站点看看。</p>}
+      {!station.slots.some((s) => s.remaining > 0) && <p className="big">{t('这个站点暂时约满了，换一个站点看看。', 'This station is full. Try another station.')}</p>}
       {groupByDay(station.slots).map(({ day, slots }) => (
         <section className="day" key={day}>
           <h3>
@@ -177,14 +178,14 @@ export function BookPage({ stationId, at }: { stationId: string; at: string | nu
                   setError('');
                 }}
               >
-                <span className="number">{clock(s.slot_start)}</span> <small>{s.remaining ? `剩 ${s.remaining} 位` : '已满'}</small>
+                <span className="number">{clock(s.slot_start)}</span> <small>{s.remaining ? t(`剩 ${s.remaining} 位`, `${s.remaining} left`) : t('已满', 'Full')}</small>
               </button>
             ))}
           </div>
         </section>
       ))}
       <button type="button" className="link" onClick={() => navigate('/stations')}>
-        换个站点
+        {t('换个站点', 'Change station')}
       </button>
     </Page>
   );
@@ -200,10 +201,10 @@ export function BookingPage() {
 
   if (!b) {
     return (
-      <Page title="面试安排" up="/chat">
-        <p className="big">还没有预约面试。</p>
+      <Page title={t('面试安排', 'Interview details')} up="/chat">
+        <p className="big">{t('还没有预约面试。', 'You haven’t booked an interview yet.')}</p>
         <button type="button" className="btn go" onClick={() => navigate('/chat')}>
-          回去继续
+          {t('回去继续', 'Continue')}
         </button>
       </Page>
     );
@@ -212,30 +213,30 @@ export function BookingPage() {
   if (b.status !== 'booked') {
     return (
       <Page
-        title={b.status === 'cancelled' ? '面试已取消' : '面试已结束'}
+        title={b.status === 'cancelled' ? t('面试已取消', 'Interview cancelled') : t('面试已结束', 'Interview ended')}
         up="/chat"
         foot={
           <button type="button" className="btn go" onClick={() => navigate('/stations')}>
-            重新约一个
+            {t('重新约一个', 'Book again')}
           </button>
         }
       >
         <p className="big">
-          {b.station.name}，{fullSlot(b.slot_start, Date.now())}
+          {b.station.name}{t('，', ', ')}{fullSlot(b.slot_start, Date.now())}
         </p>
-        <p>{b.status === 'cancelled' ? '这次面试不用去了。报名信息还在，随时可以重新约。' : '想再约一次，可以重新选时间。'}</p>
+        <p>{b.status === 'cancelled' ? t('这次面试不用去了。报名信息还在，随时可以重新约。', 'You don’t need to attend. Your application is saved. Book again at any time.') : t('想再约一次，可以重新选时间。', 'Choose another time to book again.')}</p>
       </Page>
     );
   }
 
   return (
     <Page
-      title="面试约好了"
+      title={t('面试约好了', 'Interview booked')}
       up="/chat"
       foot={
         asking ? (
           <>
-            <p className="big">取消 {fullSlot(b.slot_start, Date.now())} 的面试？</p>
+            <p className="big">{t('取消 ', 'Cancel the interview on ')}{fullSlot(b.slot_start, Date.now())}{t(' 的面试？', '?')}</p>
             <ErrorText>{error}</ErrorText>
             <button
               type="button"
@@ -243,31 +244,31 @@ export function BookingPage() {
               aria-disabled={busy}
               onClick={() => void go().then((ok) => ok && setAsking(false))}
             >
-              {busy ? '正在取消…' : '确定取消'}
+              {busy ? t('正在取消…', 'Cancelling…') : t('确定取消', 'Yes, cancel')}
             </button>
             <button type="button" className="btn plain" onClick={() => setAsking(false)}>
-              不取消
+              {t('不取消', 'Keep interview')}
             </button>
           </>
         ) : (
           <>
             <a className="btn go" href={mapLink(config.mapUrl, b.station)} target="_blank" rel="noreferrer">
               <Icon name="map" />
-              导航去站点
+              {t('导航去站点', 'Get directions')}
             </a>
             <div className="pair">
               <button type="button" className="btn plain" onClick={() => navigate(`/book/${b.station_id}`)}>
-                改时间
+                {t('改时间', 'Reschedule')}
               </button>
               <button type="button" className="btn plain" onClick={() => setAsking(true)}>
-                取消面试
+                {t('取消面试', 'Cancel interview')}
               </button>
             </div>
           </>
         )
       }
     >
-      <section className="sign" aria-label="面试时间和地点">
+      <section className="sign" aria-label={t('面试时间和地点', 'Interview time and place')}>
         <p>{[relativeDay(b.slot_start, Date.now()), dateText(b.slot_start), weekText(b.slot_start)].filter(Boolean).join(' ')}</p>
         <p className="sign-time">{clock(b.slot_start)}</p>
         <p className="sign-to">
@@ -275,9 +276,9 @@ export function BookingPage() {
         </p>
         <p>{b.address}</p>
       </section>
-      <CallButton phone={b.manager_virtual_phone} label="打给站长" />
-      <p className="small">这是虚拟号，双方都看不到对方的真实号码。</p>
-      <h2>到站须知</h2>
+      <CallButton phone={b.manager_virtual_phone} label={t('打给站长', 'Call station manager')} />
+      <p className="small">{t('这是虚拟号，双方都看不到对方的真实号码。', 'This relay number keeps both phone numbers private.')}</p>
+      <h2>{t('到站须知', 'Before you arrive')}</h2>
       <ol className="steps">
         {b.arrival_notes.map((n) => (
           <li key={n}>{n}</li>
@@ -287,10 +288,10 @@ export function BookingPage() {
         type="button"
         className="link"
         onClick={() =>
-          void copyText(`${b.station.name} ${b.address}`).then((ok) => setCopied(ok ? '地址已复制' : '没复制上，请长按地址'))
+          void copyText(`${b.station.name} ${b.address}`).then((ok) => setCopied(ok ? t('地址已复制', 'Address copied') : t('没复制上，请长按地址', 'Press and hold the address to copy it.')))
         }
       >
-        地图打不开？复制地址
+        {t('地图打不开？复制地址', 'Copy address')}
       </button>
       {copied && <p role="status">{copied}</p>}
     </Page>

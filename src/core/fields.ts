@@ -1,3 +1,4 @@
+import { t } from './locale.ts';
 import type { Progress, ProgressField } from './types.ts';
 
 export type FieldKey =
@@ -12,7 +13,7 @@ export type FieldKey =
 export interface Field {
   key: FieldKey;
   label: string;
-  /** Two characters, so seven stops fit across a 375px screen at 150% text. */
+  /** Use compact labels for the seven steps. The accessible name includes full labels. */
   short: string;
   options?: { text: string; value: string | boolean | null }[];
 }
@@ -20,35 +21,35 @@ export interface Field {
 const same = (...texts: string[]) => texts.map((text) => ({ text, value: text }));
 
 export const FIELDS: Field[] = [
-  { key: 'name_token', label: '称呼', short: '称呼' },
-  { key: 'birth_ym', label: '出生年月', short: '年月' },
-  { key: 'area_text', label: '意向区域', short: '区域' },
+  { key: 'name_token', label: t('称呼', 'Name'), short: t('称呼', 'Name') },
+  { key: 'birth_ym', label: t('出生年月', 'Birth month and year'), short: t('年月', 'DOB') },
+  { key: 'area_text', label: t('意向区域', 'Area'), short: t('区域', 'Area') },
   {
     key: 'job_type',
-    label: '岗位意向',
-    short: '岗位',
+    label: t('岗位意向', 'Job type'),
+    short: t('岗位', 'Job'),
     options: [
-      { text: '全职', value: 'fulltime' },
-      { text: '兼职', value: 'parttime' },
-      { text: '还没想好', value: 'undecided' },
+      { text: t('全职', 'Full-time'), value: 'fulltime' },
+      { text: t('兼职', 'Part-time'), value: 'parttime' },
+      { text: t('还没想好', 'Undecided'), value: 'undecided' },
     ],
   },
   {
     key: 'has_ebike',
-    label: '电动车',
-    short: '车辆',
+    label: t('电动车', 'E-bike'),
+    short: t('车辆', 'Bike'),
     options: [
-      { text: '有', value: true },
-      { text: '没有', value: false },
-      { text: '还不确定', value: null },
+      { text: t('有', 'Yes'), value: true },
+      { text: t('没有', 'No'), value: false },
+      { text: t('还不确定', 'Not sure'), value: null },
     ],
   },
-  { key: 'start_text', label: '到岗时间', short: '到岗', options: same('马上可以', '一周内', '一个月内') },
+  { key: 'start_text', label: t('到岗时间', 'Start date'), short: t('到岗', 'Start'), options: same(t('马上可以', 'Now'), t('一周内', 'Within a week'), t('一个月内', 'Within a month')) },
   {
     key: 'experience_text',
-    label: '配送经验',
-    short: '经验',
-    options: same('没做过', '不到 1 年', '1 到 3 年', '3 年以上'),
+    label: t('配送经验', 'Experience'),
+    short: t('经验', 'Exp.'),
+    options: same(t('没做过', 'None'), t('不到 1 年', 'Under 1 year'), t('1 到 3 年', '1 to 3 years'), t('3 年以上', 'Over 3 years')),
   },
 ];
 

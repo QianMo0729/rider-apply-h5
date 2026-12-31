@@ -37,7 +37,7 @@ function proxy(req, res) {
   upstream.on('error', () => {
     if (res.headersSent) return res.destroy();
     res.writeHead(502, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ code: 'bad_gateway', message: '服务暂时连不上，请稍后再试' }));
+    res.end(JSON.stringify({ code: 'bad_gateway', message: /^en\b/i.test(req.headers['accept-language'] ?? '') ? 'Service unavailable. Try again later.' : '服务暂时连不上，请稍后再试' }));
   });
   req.pipe(upstream);
 }
@@ -46,12 +46,12 @@ const server = createServer(async (req, res) => {
   const { pathname } = new URL(req.url, 'http://local');
   if (pathname.startsWith('/api/v1/')) return proxy(req, res);
   try {
-    const file = /^\/(assets\/[\w.-]+|sw\.js|icon\.svg|licenses\.txt)$/.test(pathname) ? pathname.slice(1) : 'index.html';
+    const file = /^\/en\/?$/.test(pathname) ? 'en/index.html' : /^\/(assets\/[\w.-]+|sw\.js|icon\.svg|licenses\.txt)$/.test(pathname) ? pathname.slice(1) : 'index.html';
     if (file === 'index.html' && extname(pathname)) {
       res.writeHead(404).end();
       return;
     }
-    if (rebuild && file === 'index.html') await build();
+    if (rebuild && file.endsWith('index.html')) await build();
     const body = await readFile(join(dist, file));
     const gzip = /\bgzip\b/.test(req.headers['accept-encoding'] ?? '');
     res.writeHead(200, {
@@ -70,5 +70,6 @@ const server = createServer(async (req, res) => {
 server.listen(port, () => {
   const lan = Object.values(networkInterfaces()).flat().find((n) => n?.family === 'IPv4' && !n.internal)?.address;
   console.log(`H5   http://localhost:${port}/?source_channel=local_dev`);
-  if (lan) console.log(`手机 http://${lan}:${port}/?source_channel=local_dev`);
+  console.log(`English   http://localhost:${port}/en/?source_channel=local_dev`);
+  if (lan) console.log(`手机 / Mobile http://${lan}:${port}/?source_channel=local_dev`);
 });

@@ -1,5 +1,9 @@
 # 骑手报名 H5
 
+[English README](README.en.md) · [英文演示入口](http://localhost:8080/en/?source_channel=poster_metro_01)
+
+**默认中文。** 点击每页顶部的 **English** 切换英文，点击 **中文** 切回。已提交的回答、会话和来源渠道沿用原记录，历史对话保留原文，新回复和快捷选项使用当前语言。有未发出的文字或录音时，页面会先提醒。确认切换后会丢弃草稿。
+
 求职者扫海报上的码，看完告知内容点同意，和 AI 助手对话填完 7 项，问清政策，选站点约面试。自己能查看、更正、下载、撤回删除信息，随时能转人工。
 
 对应 [ClawHunt #1807](https://clawhunt.store/p/1807)，按共用接口契约 v1 开发。任务 1（会话）、任务 3（预约）、任务 5（同意与权利）用自带的 mock 代替。
@@ -19,8 +23,11 @@ docker compose up
 | http://localhost:8080/?source_channel=poster_metro_01 | H5，地址里带渠道参数 |
 | http://localhost:8000 | 渠道二维码，用手机扫码进入 |
 | http://localhost:8000/docs | mock 的接口文档 |
+| http://localhost:8080/en/?source_channel=poster_metro_01 | 英文报名页 |
+| http://localhost:8000/en/ | 英文渠道二维码页 |
+| http://localhost:8000/en/docs | 英文 API 文档 |
 
-用手机看：手机和电脑连同一个网络，用电脑的局域网地址打开二维码页，例如 `http://192.168.1.20:8000`，再扫码。这种地址是 http，手机浏览器不开放麦克风，所以语音会提示改用打字；其他功能正常。
+用手机看：手机和电脑连同一个网络，用电脑的局域网地址打开二维码页，例如 `http://192.168.1.20:8000`，再扫码。这种地址是 http，手机浏览器通常会限制麦克风和离线重开。测试这两项请先配 HTTPS。
 
 国内下载慢，就先换源构建，再 `docker compose up`：
 
@@ -30,7 +37,7 @@ docker compose --profile test build \
   --build-arg PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/
 ```
 
-每个包都核对哈希，换源不影响安全。基础镜像也能换，参数名见 [Dockerfile](Dockerfile) 开头。不跑测试就去掉 `--profile test`，少下载 1 GB。
+下载依赖时仍会校验锁文件中的哈希。基础镜像也能换，参数名见 [Dockerfile](Dockerfile) 开头。不跑测试就去掉 `--profile test`，少下载 1 GB。
 
 ## 测试
 
@@ -40,9 +47,9 @@ docker compose --profile test build \
 docker compose run --rm tests
 ```
 
-第一次会下载约 1 GB 的浏览器镜像，解开后约 3.6 GB；之后每次约 4 分钟。结果在 `reports/TEST_REPORT.md`，截图和日志也在 `reports/`。
+第一次会下载约 1 GB 的浏览器镜像，解开后约 3.6 GB；具体耗时取决于机器配置。中文和英文报告分别写入 `reports/TEST_REPORT.md`、`reports/TEST_REPORT.en.md`，截图和原始日志也在 `reports/`。
 
-本机有 Node 24 和 Python 3.12 的话，这样更快，一分多钟：
+本机有 Node 24 和 Python 3.12 的话，也可在本机运行：
 
 ```bash
 npm ci
@@ -70,6 +77,7 @@ npm test
 
 ## 先知道这几件事
 
+- **许可例外需发单方同意。** FastAPI 模拟服务依赖 `typing-extensions`（PSF-2.0），超出原许可清单，浏览器端不打包此依赖。
 - **没有在真手机和真微信里测过。** 测试用的是电脑上的 Chromium、WebKit 和 iOS 模拟器里的 Safari。微信只模拟了 UA 和文字放大方式。
 - **没有交付微信小程序。** 它在需求里是加分项。
 - **语音识别是模拟的。** 录音、上传是真的，识别结果由 mock 给出，页面上会注明。真实录音没有用真麦克风测过。
@@ -77,6 +85,8 @@ npm test
 - **契约没写明的接口由我提了方案，** 要和其他任务的开发者确认，清单在 [INTEGRATION.md](docs/INTEGRATION.md)。
 
 ## English quick start
+
+[Full English guide](README.en.md) · [Open the English H5 after startup](http://localhost:8080/en/?source_channel=poster_metro_01)
 
 Mobile web app for delivery-rider applicants: consent, a seven-field chat registration, policy answers with sources, interview booking, and self-service over personal data. Services from the sibling tasks are mocked per shared contract v1.
 

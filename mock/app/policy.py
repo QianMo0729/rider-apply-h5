@@ -2,6 +2,8 @@
 
 import re
 
+from .language import english
+
 QA = "《招聘政策问答（示例）》v1.3"
 GEAR = "《装备与押金说明（示例）》v2.0"
 COVER = "《骑手保障说明（示例）》v1.1"
@@ -24,6 +26,24 @@ ENTRIES: list[tuple[str, str, str]] = [
     (r"合同|协议|签约", "到站后签书面协议，签之前可以拿回去细看。", QA),
 ]
 
+# Keep the English and Chinese policy facts together by topic. Sources refer to demo documents only.
+PAY_EN = "《Recruitment FAQ (demo)》v1.3"
+GEAR_EN = "《Equipment and deposits (demo)》v2.0"
+COVER_EN = "《Rider insurance (demo)》v1.1"
+VISIT_EN = "《Interview guide (demo)》v1.0"
+EN_ENTRIES = [
+    (r"deposit|upfront|registration fee", "There is no deposit. The station provides a uniform and helmet. Return them when you leave.", GEAR_EN),
+    (r"insur|accident|injur|coverage", "The station arranges accident insurance before you start work. See the policy for coverage.", COVER_EN),
+    (r"\bpay\b|paid|earn|income|salary|wage|commission|per order", "Pay is based on completed deliveries and settled monthly. Your agreement sets the rate. Earnings aren’t guaranteed.", PAY_EN),
+    (r"health certificate", "You can interview without one. You’ll need it before you start. The station will explain where to get it.", VISIT_EN),
+    (r"bring|documents?|photo id|identification", "Bring your original ID for the manager to check in person. Don’t send a photo or ID number here.", VISIT_EN),
+    (r"hours?|shifts?|schedule|overtime|breaks?", "The station schedules full-time riders. Part-time riders can choose time slots. Confirm times at the station.", PAY_EN),
+    (r"bike|scooter|vehicle|rent|helmet|uniform|equipment", "You can apply without an e-bike. The station can help with a rental. Your rental agreement sets the price.", GEAR_EN),
+    (r"\bage\b|how old|minimum age", "Applicants must be at least 18.", PAY_EN),
+    (r"housing|accommodation|meals|lodging|dorm", "Meals and housing aren’t included. Some stations can help you find a place. Ask the manager.", PAY_EN),
+    (r"contract|agreement|signing", "You’ll receive a written agreement at the station. Take it home to review before you sign.", PAY_EN),
+]
+
 QUESTION = re.compile(
     r"[?？]|怎么|什么|啥|咋|谁|哪|多少|干嘛|如何|是否|能否|有没有|(\S)不\1|几[点岁号]"
     r"|(?<![没做干送])多久|(吗|呢|么)[。！!]?$"
@@ -33,11 +53,14 @@ ANY = re.compile(r"(什么|啥|哪|几)\S{0,3}(都|也)(行|可以|能|成|好|�
 
 
 def is_question(text: str) -> bool:
-    return bool(QUESTION.search(ANY.sub("", text)))
+    return bool(QUESTION.search(ANY.sub("", text)) or re.match(
+        r"^(?:what|how|where|when|who|why|which|can|could|is|are|does|do|will|would|am|should|may i)\b", text.strip(), re.I
+    ))
 
 
 def lookup(text: str) -> tuple[str, str] | None:
-    for pattern, answer, source in ENTRIES:
-        if re.search(pattern, text):
+    for i, (pattern, _, _) in enumerate(ENTRIES):
+        if re.search(pattern, text) or re.search(EN_ENTRIES[i][0], text, re.I):
+            _, answer, source = (EN_ENTRIES if english.get() else ENTRIES)[i]
             return answer, source
     return None

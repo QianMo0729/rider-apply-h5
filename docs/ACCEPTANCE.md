@@ -1,6 +1,6 @@
 # 逐条验收表
 
-**结论：** 原始需求的验收标准 0–7 都做到了。任务范围里只有微信小程序没做，它是加分项。语音识别是模拟的，真手机和真微信还没测，见最后两节。
+标准 0–7 有模拟环境的验证记录。仅交付 H5，小程序加分项未做。语音识别是模拟的，许可有一项例外待确认，真手机和真微信还没测，见最后两节。
 
 「通过」指有自动化用例，每次跑全套测试都会重新核对。`文件：用例名` 是用例在[测试报告](TEST_REPORT.md)里的名字。这里引用的用例只要有一条不存在或没通过，全套测试就算失败。
 
@@ -10,7 +10,7 @@
 
 | # | 标准 | 结果 | 依据 |
 |---|---|---|---|
-| 0 | 带可运行成果：源码仓库 + 启动说明 | 通过 | [README](../README.md) 的「启动」。从全新克隆启动的记录见[验证记录](VERIFICATION.md)第 1 步 |
+| 0 | 带可运行成果：源码仓库 + 启动说明 | 通过 | [README](../README.md) 的「启动」。从干净源码副本启动的记录见[验证记录](VERIFICATION.md)第 1 步 |
 | 1 | 一条命令启动 H5 + mock，走完渠道入口 → 同意 → 7 项 → 政策问答 → 选站点 → 预约 → 结果页 | 通过 | `docker compose up`<br>`journey：系统浏览器 › 完整流程：渠道入口 → 同意 → 7 项 → 政策问答 → 选站点 → 预约 → 结果页`<br>真实 iOS Safari 里也走通了：[结果](evidence/ios/RESULT.md) |
 | 2 | 不勾选同意无法开始 | 通过 | `consent：告知同意 › 没勾选同意不能开始，直接打开内页也会回到告知页`<br>`consent：告知同意 › 勾选后又取消，仍然不能开始` |
 | 2 | 拒绝同意的出口可用 | 通过 | `consent：告知同意 › 不同意有出口：可以打电话，什么都不收集，也能回来` |
@@ -27,6 +27,22 @@
 - **系统字号**：iPhone「设置」里的文字大小。Safari 不会自己把它用到网页上，是本项目读出来并跟着放大的，最多到 150%。浏览器自己的字号设置效果相同。
 - **页面缩放**：Safari 和 Chrome 菜单里的缩放。
 - **微信字号**：微信和安卓内嵌网页的做法，只有字变大，间距不变。
+
+### 中英文一致性
+
+中文是默认语言。顶部语言按钮和两个独立入口使用同一个报名记录，已提交的对话保留原文。可查阅[英文接口说明](openapi.en.json)。
+
+| 项目 | 核验依据 |
+|---|---|
+| 默认中文，双向切换保留渠道、同意版本、会话和回答 | `languages：Chinese is the default. Both languages keep the channel, consent version, session and answers` |
+| 切换前提醒，不保存草稿 | `languages：Switching languages warns about unsent data in both languages without saving a draft` |
+| 英文告知一屏可见，需主动同意 | `languages：English consent fits one screen and requires explicit agreement` |
+| 英文政策出处、预约、改约、更正、导出和删除 | `languages：English chat, cited policies, booking, correction, export and erasure` |
+| 年龄限制与立即删除 | `languages：English application stops on the age check and offers immediate erasure` |
+| 英文离线恢复、重发一次 | `languages：Offline in English › English shell reloads offline and retries a pending answer only once` |
+| 英文同样逐屏校验字号、触控和 AI 标识 | `layout：English *px *, 27 screens with AI notice and no clipping`（15 条） |
+| 英文模拟转写在发送前标明 | `voice：English voice input labels the mock transcript before the applicant sends it` |
+| 两份接口文档、二维码和并发语言隔离 | `契约：English and Chinese API references have identical paths, operations and schemas`<br>`契约：Channel QR pages preserve all three channel IDs in both languages`<br>`契约：Concurrent English and Chinese requests keep independent prompts, errors and transcripts` |
 
 ## 二、任务范围
 
@@ -88,7 +104,7 @@
 | 要求 | 结果 | 依据 |
 |---|---|---|
 | 户外看得清、字大 | 通过 | `单元：所有文字对比度不低于 7:1，阳光下能看清`<br>`单元：没有渐变，没有过小的字`<br>第一节第 5 条的用例还会在每个画面上量实际显示的对比度 |
-| 单手操作 | 通过 | 主要按钮在屏幕下方，没有弹窗。第一节第 5 条的用例会检查每个按钮不小于 44 像素、不重叠、点得到 |
+| 单手操作 | 通过 | 主要按钮在屏幕下方。切换语言可能丢失未提交的内容或会话时会先询问。第一节第 5 条的用例会检查每个按钮不小于 44 像素、不重叠、点得到 |
 | 每个按钮都有用，每页都走得通 | 通过 | `buttons：对话页的按钮都通到该去的页面，返回后对话还在`<br>`buttons：我的信息页：没填的都能去填，其他按钮都通到该去的页面`<br>`buttons：预约后的按钮：导航、打给站长、复制地址、查看安排都有效`<br>`契约：给出的每个快捷回答都能识别` |
 | 键盘 | 通过 | `layout：转屏和键盘 › 安卓弹出键盘：AI 标识、问题和输入框都看得到`<br>`layout：转屏和键盘 › iOS 弹出键盘：页面被顶起时，内容跟着可见区域走`<br>`layout：转屏和键盘 › 键盘开着点按钮，按下到生效之间页面不动，一次就成功：*`（2 条） |
 | 转屏和刘海安全区 | 通过 | `layout：转屏和键盘 › 横屏 *：主要画面可用，转屏不丢内容`（3 条）<br>安全区在 iOS 模拟器横屏时看过：[照片](evidence/ios/safari.jpg) |
@@ -100,7 +116,7 @@
 
 - **没有微信小程序。** 只交付了 H5。
 - **没有真机结果。** 上面每一条都来自模拟环境。
-- **语音识别是模拟的。** 测试用合成的声音代替麦克风。Playwright 的 Linux 版 WebKit 没有录音功能，所以 Docker 里有 5 条语音用例只在 Chromium 上跑，跳过的在报告里列出。
+- **语音识别是模拟的。** 测试用合成的声音代替麦克风。Playwright 的 Linux 版 WebKit 没有录音功能，因此部分语音用例在 Docker 里只在 Chromium 上跑，跳过的在报告里列出。
 - **首屏性能是本机限速测的。** 没有域名解析和 HTTPS 握手，真实 4G 会更慢。
 - **AI 标识有两个很短的例外。** iPhone 自带的年份菜单展开时会盖住它，键盘弹出和收起的动画里它会移位不到半秒。这两样由 iOS 控制，网页改不了。
 - **mock 重启就清空数据。** 它只用来联调，不能当后端。
@@ -109,10 +125,10 @@
 
 上线前请用一部 iPhone 和一部安卓手机，各在系统浏览器和微信里过一遍。要先配好 HTTPS，否则麦克风和断网重开用不了。
 
-- [ ] 扫码进入，走完报名、问政策、约面试、改约、取消。
+- [ ] 分别从中英文渠道码扫码进入，切换语言核对渠道和进度，走完报名、问政策、约面试、改约、取消。
 - [ ] 微信字体调到最大，系统字体调到 150%，每页都看得全，AI 标识在顶部。
 - [ ] 打字时键盘不挡输入框，点一次「发送」就发出去。
-- [ ] 点「说话」，允许麦克风，说一句，文字正确。再试一次不允许，会提示改用打字。
+- [ ] 接入正式语音服务后点「说话」，允许麦克风，说一句，文字正确。再试一次不允许，会提示改用打字。
 - [ ] 报名到一半开飞行模式 10 秒再关，对话和进度都在。
 - [ ] 「导航」「打电话」能打开地图和拨号。
 - [ ] iPhone 上「下载文件」后，在「文件」App 里能找到并打开；微信里「复制全部文字」能粘贴。

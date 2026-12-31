@@ -2,7 +2,7 @@
   "name": "rider-apply-h5",
   "version": "1.0.0",
   "private": true,
-  "description": "骑手招聘求职者端 H5：告知同意、对话报名、政策问答、站点预约、个人信息自助",
+  "description": "骑手招聘求职者端 H5：告知同意、对话报名、政策问答、站点预约、个人信息自助 / Rider application with consent, chat, policies, interviews and data rights",
   "license": "UNLICENSED",
   "type": "module",
   "engines": {
@@ -14,13 +14,14 @@
     "start": "node scripts/dev.mjs --dist",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tests",
     "test": "node scripts/test.mjs",
+    "test:en": "node scripts/test.mjs --en",
     "test:unit": "node --test 'tests/unit/*.test.ts'",
     "test:contract": "node --test 'tests/contract/*.test.ts'",
     "test:e2e": "playwright test",
     "test:ios": "node scripts/ios.mjs",
     "evidence": "node scripts/evidence.mjs",
     "licenses": "node scripts/licenses.mjs",
-    "openapi": "cd mock && .venv/bin/python -m app.export > ../docs/openapi.json"
+    "openapi": "cd mock && .venv/bin/python -m app.export > ../docs/openapi.json && .venv/bin/python -m app.export --lang en > ../docs/openapi.en.json"
   },
   "dependencies": {
     "esbuild": "0.28.2",

@@ -39,7 +39,7 @@ async function enlarge(page: Page, { width, height }: { width: number; height: n
     return;
   }
   await page.route(
-    (url) => url.pathname === '/',
+    (url) => url.pathname === '/' || url.pathname === '/en/',
     async (route) => {
       const response = await route.fetch();
       const html = await response.text();
@@ -55,87 +55,89 @@ async function enlarge(page: Page, { width, height }: { width: number; height: n
 const folder = (width: number, text: string) => `${width}-${text.replace('%', '')}`;
 
 /** Goes through every screen and state once, checking and photographing each. */
-async function tour(h5: H5, look: (name: string) => Promise<void>) {
+async function tour(h5: H5, look: (name: string) => Promise<void>, en = false) {
   const { page } = h5;
+  const l = (zh: string, english: string) => en ? english : zh;
+  h5.english = en;
   await h5.open();
-  await look('01-告知同意');
+  await look(l('01-告知同意', '01-consent'));
   await page.locator('.page').evaluate((el) => el.scrollTo(0, el.scrollHeight));
-  await expect(page.getByText('下面还有，往下滑')).toHaveCount(0);
-  await h5.button('开始报名').tap({ force: true });
-  await expect(page.getByText('先勾选上面的「同意」，才能开始。')).toBeVisible();
-  await look('02-没勾选同意');
-  await h5.button('不同意，打电话咨询').tap();
-  await look('03-不同意');
-  await h5.button('回去再看一遍').tap();
-  await page.getByText('同意以上内容').tap();
-  await h5.button('开始报名').tap();
-  await expect(page.getByText('怎么称呼你？')).toBeVisible();
+  await expect(page.getByText(l('下面还有，往下滑', 'Scroll for more'))).toHaveCount(0);
+  await h5.button(l('开始报名', 'Start application')).tap({ force: true });
+  await expect(page.getByText(l('先勾选上面的「同意」，才能开始。', 'Check the consent box to start.'))).toBeVisible();
+  await look(l('02-没勾选同意', '02-consent-error'));
+  await h5.button(l('不同意，打电话咨询', 'Decline and call us')).tap();
+  await look(l('03-不同意', '03-declined'));
+  await h5.button(l('回去再看一遍', 'Read the notice again')).tap();
+  await page.getByText(l('同意以上内容', 'I’ve read and agree')).tap();
+  await h5.button(l('开始报名', 'Start application')).tap();
+  await expect(page.getByText(l('怎么称呼你？', 'What should I call you?'))).toBeVisible();
   await h5.settled();
-  await look('04-开始对话');
-  await h5.say('王小明');
-  await look('05-出生年月');
+  await look(l('04-开始对话', '04-welcome'));
+  await h5.say(l('王小明', 'Alex'));
+  await look(l('05-出生年月', '05-birth-month'));
   await h5.pickBirth('1991', '5');
-  await look('06-快捷回答');
-  await h5.button('问政策').tap();
-  await look('07-常见问题');
-  await h5.tap('没有车行吗');
-  await look('08-政策回答');
-  for (const answer of ['东湖街道', '还没想好', '还不确定', '一个月内']) await h5.tap(answer);
-  await look('09-配送经验');
-  await h5.tap('不到 1 年');
-  await look('10-填完7项');
-  await h5.say('你们老板是谁？');
-  await look('11-转人工提示');
+  await look(l('06-快捷回答', '06-quick-replies'));
+  await h5.button(l('问政策', 'Policies')).tap();
+  await look(l('07-常见问题', '07-questions'));
+  await h5.tap(l('没有车行吗', 'Can I rent a bike?'));
+  await look(l('08-政策回答', '08-policy-answer'));
+  for (const answer of [l('东湖街道', 'East Lake'), l('还没想好', 'Undecided'), l('还不确定', 'Not sure'), l('一个月内', 'Within a month')]) await h5.tap(answer);
+  await look(l('09-配送经验', '09-experience'));
+  await h5.tap(l('不到 1 年', 'Under 1 year'));
+  await look(l('10-填完7项', '10-complete'));
+  await h5.say(l('你们老板是谁？', 'Who owns this company?'));
+  await look(l('11-转人工提示', '11-handoff'));
   await h5.openStations();
-  await look('12-站点卡片');
-  await h5.button(/^看全部/).tap();
-  await look('13-全部站点');
-  await page.locator('.station').first().getByRole('button', { name: '更多时间' }).tap();
-  await look('14-选时间');
+  await look(l('12-站点卡片', '12-stations'));
+  await h5.button(en ? /^View all/ : /^看全部/).tap();
+  await look(l('13-全部站点', '13-all-stations'));
+  await page.locator('.station').first().getByRole('button', { name: l('更多时间', 'More times') }).tap();
+  await look(l('14-选时间', '14-pick-time'));
   await page.locator('.day').first().getByRole('button').first().tap();
-  await look('15-已选时间');
-  await h5.button(/^约 /).tap();
-  await expect(h5.heading('面试约好了')).toBeVisible();
-  await look('16-预约成功');
-  await h5.button('取消面试').tap();
-  await look('17-确认取消');
-  await h5.button('不取消').tap();
+  await look(l('15-已选时间', '15-confirm-time'));
+  await h5.button(en ? /^Book / : /^约 /).tap();
+  await expect(h5.heading(l('面试约好了', 'Interview booked'))).toBeVisible();
+  await look(l('16-预约成功', '16-booked'));
+  await h5.button(l('取消面试', 'Cancel interview')).tap();
+  await look(l('17-确认取消', '17-cancel-prompt'));
+  await h5.button(l('不取消', 'Keep interview')).tap();
   await h5.go('/human');
-  await page.getByLabel(/手机号/).fill('138');
-  await h5.button('让专员打给我').tap();
+  await page.getByLabel(en ? /Mobile number/ : /手机号/).fill('138');
+  await h5.button(l('让专员打给我', 'Request a callback')).tap();
   await expect(page.getByRole('alert')).toBeVisible();
-  await look('18-找人工');
+  await look(l('18-找人工', '18-call'));
   await h5.go('/me');
-  await expect(page.getByText(/信息保存到/)).toBeVisible();
-  await look('19-我的信息');
+  await expect(page.getByText(en ? /Retained until/ : /信息保存到/)).toBeVisible();
+  await look(l('19-我的信息', '19-my-info'));
   await h5.go('/me/edit/birth_ym');
-  await look('20-更正出生年月');
+  await look(l('20-更正出生年月', '20-edit-birth'));
   await h5.go('/me/edit/start_text');
-  await look('21-更正到岗时间');
+  await look(l('21-更正到岗时间', '21-edit-start'));
   await h5.go('/me/edit/name_token');
-  await look('22-更正称呼');
+  await look(l('22-更正称呼', '22-edit-name'));
   await h5.go('/me/copy');
   await expect(page.locator('pre')).toBeVisible();
-  await look('23-信息副本');
+  await look(l('23-信息副本', '23-copy'));
   await h5.go('/me/delete');
-  await look('24-确认删除');
+  await look(l('24-确认删除', '24-withdraw'));
   await h5.go('/booking');
-  await h5.button('取消面试').tap();
-  await h5.button('确定取消').tap();
-  await expect(h5.heading('面试已取消')).toBeVisible();
-  await look('25-已取消');
+  await h5.button(l('取消面试', 'Cancel interview')).tap();
+  await h5.button(l('确定取消', 'Yes, cancel')).tap();
+  await expect(h5.heading(l('面试已取消', 'Interview cancelled'))).toBeVisible();
+  await look(l('25-已取消', '25-cancelled'));
   await h5.go('/chat');
   await page.context().setOffline(true);
-  await h5.type('面试要带什么');
-  await expect(page.getByText('还没发出，连上网自动发')).toBeVisible();
-  await expect(page.getByText('网络断了，已填的都在。连上后自动继续。')).toBeVisible();
-  await look('26-断网');
+  await h5.type(l('面试要带什么', 'What should I bring?'));
+  await expect(page.getByText(l('还没发出，连上网自动发', 'Will send when online'))).toBeVisible();
+  await expect(page.getByText(l('网络断了，已填的都在。连上后自动继续。', 'Offline. Progress saved. Reconnecting…'))).toBeVisible();
+  await look(l('26-断网', '26-offline'));
   await page.context().setOffline(false);
-  await expect(page.locator('.policy').last()).toContainText('带身份证原件');
+  await expect(page.locator('.policy').last()).toContainText(l('带身份证原件', 'Bring your original ID'));
   await h5.go('/me/delete');
-  await h5.button('确定删除，不能恢复').tap();
-  await expect(h5.heading('已撤回，信息已删除')).toBeVisible();
-  await look('27-已删除');
+  await h5.button(l('确定删除，不能恢复', 'Delete permanently')).tap();
+  await expect(h5.heading(l('已撤回，信息已删除', 'Your data was deleted'))).toBeVisible();
+  await look(l('27-已删除', '27-deleted'));
 }
 
 const TOURS = [
@@ -143,8 +145,11 @@ const TOURS = [
   // The iPhone's setting has steps in between: 19, 21 and 23 points instead of 17. The narrowest screen is the hardest.
   ...[112, 124, 135].map((percent) => ({ ...SCREENS[0]!, text: `${percent}%系统字号`, change: rem(percent) })),
 ];
-for (const { width, height, text, change } of TOURS) {
-  test(`${width}px 宽、${text}：27 个画面无溢出、重叠、裁切，AI 标识始终可见`, async ({ page, h5 }, info) => {
+for (const { width, height, text, change, en } of TOURS.flatMap((tour) =>
+  [false, true].map((en) => ({ ...tour, en })))) {
+  const sizeName = text.replace('页面缩放', ' zoom').replace('微信字号', ' WeChat text').replace('系统字号', ' system text');
+  const screen = en ? `en/${width}-${sizeName.replace('%', '').replaceAll(' ', '-')}` : folder(width, text);
+  test(en ? `English ${width}px ${sizeName}, 27 screens with AI notice and no clipping` : `${width}px 宽、${text}：27 个画面无溢出、重叠、裁切，AI 标识始终可见`, async ({ page, h5 }, info) => {
     await enlarge(page, { width, height }, change);
     const found: string[] = [];
     let screens = 0;
@@ -152,11 +157,20 @@ for (const { width, height, text, change } of TOURS) {
       screens++;
       await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
       for (const problem of await page.evaluate(layoutProblems)) found.push(`${name}：${problem}`);
+      if (en) {
+        const text = await page.locator('#root').evaluate((root) => [
+          (root as HTMLElement).innerText,
+          ...Array.from(root.querySelectorAll('[aria-label], [placeholder], [title]'), (el) =>
+            ['aria-label', 'placeholder', 'title'].map((attr) => el.getAttribute(attr) ?? '').join(' ')),
+        ].join('\n'));
+        const untranslated = text.match(/.{0,12}[\u4e00-\u9fff，。：、；《》].{0,12}/);
+        if (untranslated) found.push(`${name} untranslated: ${untranslated[0]}`);
+      }
       h5.picturing = true;
-      const path = `reports/screenshots/${info.project.name}/${folder(width, text)}/${name}.png`;
+      const path = `reports/screenshots/${info.project.name}/${screen}/${name}.png`;
       await page.screenshot({ path, caret: 'initial' });
       h5.picturing = false;
-    });
+    }, en);
     expect(found).toEqual([]);
     expect(screens).toBe(27);
     // Compared with the width of the screen, which is what counts as large.

@@ -5,11 +5,14 @@ import os
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.openapi.docs import get_redoc_html, get_swagger_ui_html
 from fastapi.openapi.utils import get_openapi
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
 from . import agent, booking, rights, tools
+from .language import english, tr
+from .openapi_en import translate_schema
 from .store import ApiException
 
 LATENCY = int(os.getenv("MOCK_LATENCY_MS", "250")) / 1000
@@ -29,7 +32,7 @@ app.include_router(tools.router)
 
 
 def error(status: int, code: str, message: str) -> JSONResponse:
-    return JSONResponse({"code": code, "message": message}, status_code=status)
+    return JSONResponse({"code": code, "message": tr(message)}, status_code=status)
 
 
 @app.exception_handler(ApiException)
@@ -40,7 +43,7 @@ async def on_api_error(_: Request, exc: ApiException):
 @app.exception_handler(RequestValidationError)
 async def on_invalid(_: Request, exc: RequestValidationError):
     where = ".".join(str(p) for p in exc.errors()[0]["loc"] if p != "body")
-    return error(422, "validation_error", f"参数不合法：{where or '请求体'}")
+    return error(422, "validation_error", f"{tr('参数不合法')}{': ' if english.get() else '：'}{where or tr('请求体')}")
 
 
 @app.exception_handler(HTTPException)
@@ -56,9 +59,21 @@ async def on_crash(_: Request, __: Exception):
 
 @app.middleware("http")
 async def simulated_latency(request: Request, call_next):
-    if LATENCY and request.url.path.startswith("/api/"):
-        await asyncio.sleep(LATENCY)
-    return await call_next(request)
+    path = request.url.path
+    # The H5 always sends the current page language. Posters use their own explicit language URL.
+    requested = request.headers.get("accept-language", "").split(",")[0].split(";")[0].strip().lower()
+    use_en = path == "/en/" or (path.startswith("/api/") and requested.split("-")[0] == "en")
+    reset = english.set(use_en)
+    try:
+        if LATENCY and path.startswith("/api/"):
+            await asyncio.sleep(LATENCY)
+        response = await call_next(request)
+        if path.startswith("/api/"):
+            response.headers["Content-Language"] = "en" if use_en else "zh-CN"
+            response.headers.add_vary_header("Accept-Language")
+        return response
+    finally:
+        english.reset(reset)
 
 
 def openapi() -> dict:
@@ -77,3 +92,18 @@ def openapi() -> dict:
 
 
 app.openapi = openapi
+
+
+@app.get("/en/openapi.json", include_in_schema=False)
+def english_schema():
+    return translate_schema(app.openapi())
+
+
+@app.get("/en/docs", include_in_schema=False)
+def english_docs():
+    return get_swagger_ui_html(openapi_url="/en/openapi.json", title="Rider application · API")
+
+
+@app.get("/en/redoc", include_in_schema=False)
+def english_reference():
+    return get_redoc_html(openapi_url="/en/openapi.json", title="Rider application · API reference")

@@ -7,10 +7,20 @@ from fastapi import APIRouter, Request
 from . import dialog
 from .deps import CurrentSession, IdempotencyKey, Namespace, errors, once, spec
 from .models import MessageIn, MessageOut, SessionCreate, SessionCreated, Transcript
+from .language import english
 from .store import ApiException, now, store
 
 router = APIRouter(prefix="/api/v1")
 MAX_AUDIO = 2 * 1024 * 1024
+SPOKEN_EN = {
+    "name_token": "My name is Alex",
+    "birth_ym": "May 1991",
+    "area_text": "East Lake",
+    "job_type": "Full-time",
+    "has_ebike": "Yes",
+    "start_text": "Next Monday",
+    "experience_text": "Two years of delivery work",
+}
 SPOKEN = {
     "name_token": "我叫王小明",
     "birth_ym": "九一年五月",
@@ -85,4 +95,6 @@ async def transcribe(request: Request, s: CurrentSession):
         raise ApiException(422, "audio_too_large", "录音太长，说短一点再试")
     if len(audio) < 800:
         raise ApiException(422, "speech_not_recognized", "没听清，再说一次或者直接打字")
+    if english.get():
+        return {"text": SPOKEN_EN.get(s.asking or "", "How is pay calculated?"), "simulated": True}
     return {"text": SPOKEN.get(s.asking or "", "工资怎么算"), "simulated": True}

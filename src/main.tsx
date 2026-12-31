@@ -3,10 +3,32 @@ import { App } from './app.tsx';
 import { keepOffline, localStore, purgeBrowser, readConfig, trackTextSize, trackViewport, uuid } from './browser.ts';
 import { createApi } from './core/api.ts';
 import { RiderApp, STORAGE_KEY } from './core/app.ts';
+import { t } from './core/locale.ts';
 
 const app = new RiderApp({ api: createApi, storage: localStore(), uuid, purge: purgeBrowser });
 const root = document.getElementById('root')!;
 const ui = <App app={app} config={readConfig()} />;
+
+// Preserve the channel and the current step when changing language after hash-only navigation.
+const switcher = document.querySelector<HTMLAnchorElement>('.language')!;
+const targetPath = switcher.pathname;
+switcher.addEventListener('click', (event) => {
+  event.preventDefault();
+  const state = app.getState();
+  // Do not put unsent personal details in browser storage or a URL to carry them between pages.
+  const unsent = [...root.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input:not([type=checkbox]),select')]
+    .some((field) => field.value.trim()) || root.querySelector('.voice');
+  if (state.session && !state.canStore) {
+    if (!window.confirm(t(
+      '此浏览器无法保存进度。切换语言将重新开始，是否继续？',
+      'This browser cannot save your application. Switching languages will restart it. Continue?',
+    ))) return;
+  } else if (unsent && !window.confirm(t(
+    '切换语言会丢弃尚未提交的内容，是否继续？',
+    'Switching languages will discard unsent changes. Continue?',
+  ))) return;
+  location.replace(targetPath + location.search + location.hash);
+});
 
 trackViewport();
 trackTextSize();

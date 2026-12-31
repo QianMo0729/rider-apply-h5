@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="%LANG%">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
@@ -8,7 +8,7 @@
     <meta name="format-detection" content="telephone=no" />
     <meta name="referrer" content="no-referrer" />
     <meta http-equiv="Content-Security-Policy" content="%CSP%" />
-    <title>骑手报名</title>
+    <title>%TITLE%</title>
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <style>%CSS%</style>
     <script>%BOOT%</script>
@@ -17,10 +17,13 @@
   <body>
     <div id="frame">
       <!-- Outside the React root on purpose: visible from the first paint, and still there if the script fails. -->
-      <a class="ai-bar" href="#/human"><span><b>本服务由 AI 提供 · </b><b>可随时转人工</b></span></a>
+      <div class="topbar">
+        <a class="ai-bar" href="#/human"><span><b>%NOTICE% · </b><b>%HUMAN%</b></span></a>
+        <a class="language" lang="%OTHERLANG%" hreflang="%OTHERLANG%" href="%OTHERPATH%">%OTHER%</a>
+      </div>
       <div id="root">%HTML%</div>
     </div>
-    <noscript><p class="banner">请在浏览器设置里打开 JavaScript，或拨打 %HOTLINE% 报名。</p></noscript>
+    <noscript><p class="banner">%NOSCRIPT%</p></noscript>
     <script type="application/json" id="config">%CONFIG%</script>
   </body>
 </html>

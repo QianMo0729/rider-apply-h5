@@ -8,6 +8,7 @@ from fastapi import APIRouter
 
 from .deps import CurrentSession, IdempotencyKey, errors, not_found, once, spec
 from .models import BookingCreate, BookingOut, StationList
+from .language import tr
 from .store import CST, ApiException, Session, now, store
 
 router = APIRouter(prefix="/api/v1", tags=["任务 3 · 站点与预约"])
@@ -24,6 +25,7 @@ STATIONS = {
     ]
 }
 AREAS = {"东湖": (40.500, 102.000), "北门": (40.530, 101.990), "西桥": (40.495, 101.950), "南市": (40.465, 102.005), "高新": (40.512, 102.055)}
+AREAS.update({en: AREAS[zh] for zh, en in zip(tuple(AREAS), ("east lake", "north gate", "west bridge", "south market", "tech park"))})
 CENTER = (40.500, 101.990)
 HOURS = (10, 14, 16)
 CAPACITY = 3
@@ -43,7 +45,7 @@ def distance_m(a: tuple[float, float], b: tuple[float, float]) -> int:
 
 def origin(s: Session) -> tuple[float, float]:
     area = s.candidate["area_text"] or ""
-    return next((xy for key, xy in AREAS.items() if key in area), CENTER)
+    return next((xy for key, xy in AREAS.items() if key in area.casefold()), CENTER)
 
 
 def slot_times() -> list[datetime]:
@@ -66,7 +68,10 @@ def quota(s: Session, station_id: str) -> int:
 
 def station_view(s: Session, station_id: str) -> dict:
     st = STATIONS[station_id]
-    return {**st, "open_quota": quota(s, station_id), "distance_m": distance_m(origin(s), (st["lat"], st["lng"]))}
+    return {
+        **st, "name": tr(st["name"]), "address": tr(st["address"]),
+        "open_quota": quota(s, station_id), "distance_m": distance_m(origin(s), (st["lat"], st["lng"])),
+    }
 
 
 def booking_view(s: Session, b: dict) -> dict:
@@ -78,7 +83,7 @@ def booking_view(s: Session, b: dict) -> dict:
         "address": st["address"],
         "distance_m": st["distance_m"],
         "manager_virtual_phone": f"000-1807-{index:04d}",
-        "arrival_notes": NOTES,
+        "arrival_notes": [tr(note) for note in NOTES],
     }
 
 
@@ -135,7 +140,7 @@ def recommend(s: CurrentSession):
             for sid in STATIONS
         ]
     stations.sort(key=lambda x: (x["open_quota"] == 0, x["distance_m"]))
-    return {"origin_text": s.candidate["area_text"] or "你填的区域", "stations": stations}
+    return {"origin_text": s.candidate["area_text"] or tr("你填的区域"), "stations": stations}
 
 
 @router.post(

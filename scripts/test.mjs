@@ -9,8 +9,10 @@ import { createServer } from 'node:net';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { python } from './python.mjs';
+import { STEP_EN } from './report.en.mjs';
 import { writeReport } from './report.mjs';
 
+if (process.argv.includes('--en')) process.env.REPORT_LANG = 'en';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const reports = join(root, 'reports');
 const services = [];
@@ -41,7 +43,7 @@ async function step(id, title, command, args, env = {}) {
   const [code] = await once(child, 'close');
   const seconds = Math.round((Date.now() - started) / 100) / 10;
   steps.push({ id, title, command: shown(command, args), ok: code === 0, seconds });
-  console.log(`${code === 0 ? '✓' : '✗'} ${title}  ${seconds}s`);
+  console.log(`${code === 0 ? '✓' : '✗'} ${process.env.REPORT_LANG === 'en' ? STEP_EN[id] : title}  ${seconds}s`);
   if (code !== 0) console.log((await readFile(join(reports, 'logs', `${id}.log`), 'utf8')).split('\n').slice(-60).join('\n'));
   return code === 0;
 }
@@ -55,7 +57,7 @@ async function healthy(url) {
     }
     await new Promise((r) => setTimeout(r, 150));
   }
-  throw new Error(`${url} 没有启动，请看 reports/logs`);
+  throw new Error(`${url} 没有启动，请看 reports/logs / Service did not start. See reports/logs.`);
 }
 
 async function startServices() {
@@ -106,7 +108,10 @@ try {
   // Measured alone: other tests running at the same time would distort the timing.
   await step('perf', '首屏性能（4G 模拟）', node, [playwright, 'test', '--project=perf', '--output=reports/perf-artifacts'], { ...origins, E2E_JSON: 'reports/perf.json' });
   const summary = await writeReport({ steps, seconds: Math.round((Date.now() - started) / 1000), origins });
-  console.log(`\n${summary}\n报告：reports/TEST_REPORT.md`);
+  const links = process.env.REPORT_LANG === 'en'
+    ? 'English report: reports/TEST_REPORT.en.md · Chinese report: reports/TEST_REPORT.md'
+    : '报告：reports/TEST_REPORT.md · English report: reports/TEST_REPORT.en.md';
+  console.log(`\n${summary}\n${links}`);
   process.exitCode = steps.every((s) => s.ok) ? 0 : 1;
 } finally {
   for (const child of services) child.kill();

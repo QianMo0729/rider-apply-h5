@@ -1,14 +1,17 @@
+import { t } from './locale.ts';
 import type { Source } from './types.ts';
 
 // ---- Policy sources ---------------------------------------------------------
 
-const MARK = /[〔（(【[]?\s*(?:出处|来源|依据)\s*[:：]\s*《([^》]+)》\s*(?:版本\s*)?([^〕）)】\]\n]*)[〕）)】\]]?/g;
+const MARK = /[〔（(【[]?\s*(?:出处|来源|依据|Source)\s*[:：]\s*《([^》]+)》\s*(?:版本\s*)?([^〕）)】\]\n]*)[〕）)】\]]?/g;
 
 /**
  * Contract v1 has no field for policy sources, so Task 1 can only put them in the reply text.
  * Split that text into the answer, its sources and whatever follows (usually the open question).
  */
 export function splitReply(reply: string, sources?: Source[]) {
+  // English sources use plain brackets so the text is readable in an exported transcript, too.
+  reply = reply.replace(/\[Source: ([^\]\n]+?) (v[\d.]+)\]/gi, '[Source: 《$1》$2]');
   const found: Source[] = [];
   let first = -1;
   let last = -1;
@@ -32,9 +35,9 @@ export type Sensitive = 'id' | 'bank' | 'phone';
 // Each pattern captures the character before the number. A lookbehind would be shorter,
 // but iOS before 16.4 cannot parse one and the whole script would fail to load.
 const PATTERNS: [Sensitive, RegExp, string][] = [
-  ['id', /(^|\D)\d{6}[ -]?(?:19|20)\d{2}[ -]?\d{4}[ -]?\d{3}[\dXx](?!\d)/g, '〔身份证号已隐去〕'],
-  ['bank', /(^|\D)(?:\d[ -]?){15,18}\d(?!\d)/g, '〔银行卡号已隐去〕'],
-  ['phone', /(^|\D)(?:\+?86[ -]?)?1[3-9]\d(?:[ -]?\d{4}){2}(?!\d)/g, '〔手机号已隐去〕'],
+  ['id', /(^|\D)\d{6}[ -]?(?:19|20)\d{2}[ -]?\d{4}[ -]?\d{3}[\dXx](?!\d)/g, t('〔身份证号已隐去〕', '[ID number removed]')],
+  ['bank', /(^|\D)(?:\d[ -]?){15,18}\d(?!\d)/g, t('〔银行卡号已隐去〕', '[bank card removed]')],
+  ['phone', /(^|\D)(?:\+?86[ -]?)?1[3-9]\d(?:[ -]?\d{4}){2}(?!\d)/g, t('〔手机号已隐去〕', '[phone removed]')],
 ];
 
 /** Chinese keyboards can type １３８; convert digits only, so punctuation stays as written. */
@@ -49,7 +52,11 @@ export function redact(input: string): { text: string; found: Sensitive[]; empty
     if (next !== text) found.push(kind);
     text = next;
   }
-  const rest = text.replace(/〔[^〕]*已隐去〕/g, '').replace(/[\s，,。.、:：]|我的|手机号?|电话|身份证号?|银行卡号?|是/g, '');
+  if (!found.length) return { text, found, empty: text === '' };
+  const rest = text
+    .replace(/〔[^〕]*已隐去〕|\[(?:ID number|bank card|phone) removed\]/g, '')
+    .replace(/\b(?:my|is|phone|number|id|bank|card)\b/gi, '')
+    .replace(/[\s，,。.、:：]|我的|手机号?|电话|身份证号?|银行卡号?|是/g, '');
   return { text, found, empty: rest === '' };
 }
 
@@ -67,7 +74,7 @@ export function readChannel(search: string): string {
 // ---- Distance and links -----------------------------------------------------------
 
 export const distanceText = (m: number) =>
-  m < 950 ? `${Math.max(50, Math.round(m / 50) * 50)} 米` : `${(m / 1000).toFixed(1)} 公里`;
+  m < 950 ? `${Math.max(50, Math.round(m / 50) * 50)} ${t('米', 'm')}` : `${(m / 1000).toFixed(1)} ${t('公里', 'km')}`;
 
 export const mapLink = (template: string, s: { lat: number; lng: number; name: string }) =>
   template

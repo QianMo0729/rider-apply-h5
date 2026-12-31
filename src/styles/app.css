@@ -139,13 +139,35 @@ h1:focus-visible {
   flex-direction: column;
 }
 
-.ai-bar {
+.topbar {
+  display: flex;
   flex: none;
+  align-items: stretch;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.language {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: env(safe-area-inset-top) calc(0.75rem + env(safe-area-inset-right)) 0 0.75rem;
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  text-underline-offset: 0.22em;
+}
+
+.ai-bar {
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   min-height: calc(2.75rem + env(safe-area-inset-top));
-  padding: calc(0.375rem + env(safe-area-inset-top)) calc(var(--pad) + env(safe-area-inset-right)) 0.375rem
+  padding: calc(0.375rem + env(safe-area-inset-top)) 0.5rem 0.375rem
     calc(var(--pad) + env(safe-area-inset-left));
   background: var(--ink);
   color: #fff;
@@ -155,21 +177,27 @@ h1:focus-visible {
   text-decoration: none;
 }
 
-.ai-bar b {
-  display: inline-block;
-  font-weight: inherit;
-  white-space: pre;
+.ai-bar span {
+  min-width: 0;
+  text-wrap: balance;
 }
 
-.ai-bar::after {
+.ai-bar b {
+  font-weight: inherit;
+  white-space: normal;
+}
+
+@media (max-width: 370px) {
+  .ai-bar { padding-left: calc(0.625rem + env(safe-area-inset-left)); }
+  .language { padding-inline: 0.5rem; }
+}
+
+.language::before {
   content: '';
-  flex: none;
-  width: 0.55em;
-  height: 0.55em;
-  margin-left: 0.75em;
-  border: solid currentColor;
-  border-width: 0.15em 0.15em 0 0;
-  transform: rotate(45deg);
+  width: 1px;
+  height: 1.05em;
+  background: #a2afa7;
+  margin-right: 0.625rem;
 }
 
 .page {
@@ -989,6 +1017,35 @@ h1:focus-visible {
   visibility: hidden;
 }
 
+/* English words need more room than a pair of Chinese characters. */
+:lang(en).consent .terms { font-size: 1rem; line-height: 1.28; }
+:lang(en).consent .terms > div { column-gap: 0.5rem; padding: 0.25rem 0; }
+:lang(en).consent .terms dt { min-width: 3.2em; }
+:lang(en).consent .agree { font-size: 1rem; line-height: 1.25; }
+:lang(en).consent .lead { font-size: 1rem; line-height: 1.25; }
+:lang(en).route { column-gap: 0.45rem; }
+:lang(en).stops { column-gap: 0.15rem; }
+:lang(en).tools button {
+  font-size: 1rem;
+  line-height: 1.2;
+  min-width: 3rem;
+  padding-inline: 0.12rem;
+  overflow-wrap: normal;
+  text-wrap: balance;
+}
+:lang(en).tools { flex-wrap: wrap; }
+:lang(en).count { line-height: 1.1; }
+:lang(en).count b { font-size: 1.375rem; }
+:lang(en).rows > div { grid-template-columns: minmax(5.5rem, 33%) minmax(0, 1fr) max-content; }
+:lang(en).birth-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+:lang(en).head h1 { text-wrap: balance; }
+@media (max-height: 42rem) and (orientation: portrait) {
+  :lang(en).consent .terms > div { padding: 0.125rem 0; }
+  :lang(en).consent .body > * + * { margin-top: 0.25rem; }
+  :lang(en).consent .body { padding-bottom: 0.125rem; }
+  :lang(en).consent .head { padding-bottom: 0.125rem; }
+}
+
 /* ---- enlarged text: one scrolling column, so nothing is squeezed between fixed areas ---- */
 
 /* The letters grow, the space around them does not have to. The conversation needs the room. */
@@ -1056,6 +1113,11 @@ h1:focus-visible {
   font-size: 0.8125rem; /* still about 20px on screen, with room between the labels */
 }
 
+.big-text:lang(en) .stops {
+  flex-basis: 100%;
+  grid-template-columns: repeat(7, minmax(max-content, 1fr));
+  column-gap: 0.2em;
+}
 .big-text .mic span {
   display: none;
 }

@@ -11,6 +11,8 @@ services:
       - "${H5_PORT:-8080}:80"
     environment:
       COMPANY_NAME: ${COMPANY_NAME:-示例招聘方}
+      COMPANY_NAME_EN: ${COMPANY_NAME_EN:-Demo Riders}
+      HOTLINE_HOURS_EN: ${HOTLINE_HOURS_EN:-Daily 09:00–18:00 (UTC+8)}
       HOTLINE: ${HOTLINE:-000-0000-1807}
       HOTLINE_HOURS: ${HOTLINE_HOURS:-每天 9:00–18:00}
       VOICE: ${VOICE:-server}
@@ -33,6 +35,7 @@ services:
       - "${MOCK_PORT:-8000}:8000"
     environment:
       MOCK_LATENCY_MS: ${MOCK_LATENCY_MS:-250}
+      ACCEPTED_CONSENT_VERSIONS: ${ACCEPTED_CONSENT_VERSIONS:-1.0.0,1.0.0-en}
       H5_PORT: ${H5_PORT:-8080}
       H5_PUBLIC_URL: ${H5_PUBLIC_URL:-}
 

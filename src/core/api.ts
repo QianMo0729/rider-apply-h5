@@ -1,3 +1,4 @@
+import { language, t } from './locale.ts';
 import { normalizeProgress } from './fields.ts';
 import type {
   Action,
@@ -49,7 +50,7 @@ export interface ApiOptions {
   sleep?: (ms: number) => Promise<void>;
 }
 
-const NETWORK_MESSAGE = '网络没连上，请再试一次';
+const NETWORK_MESSAGE = t('网络没连上，请再试一次', 'Check your connection and try again.');
 
 export function createApi(options: ApiOptions) {
   const base = options.base ?? '/api/v1';
@@ -60,7 +61,7 @@ export function createApi(options: ApiOptions) {
     const report = options.onRequest?.();
     const abort = new AbortController();
     const timer = setTimeout(() => abort.abort(), r.timeout ?? 12_000);
-    const headers: Record<string, string> = { Accept: 'application/json' };
+    const headers: Record<string, string> = { Accept: 'application/json', 'Accept-Language': language };
     const token = options.token();
     if (token) headers.Authorization = `Bearer ${token}`;
     if (r.key) headers['Idempotency-Key'] = r.key;
@@ -85,7 +86,7 @@ export function createApi(options: ApiOptions) {
       report?.(true);
       if (res.ok) return data as T;
       const e = (data ?? {}) as { code?: string; message?: string };
-      throw new ApiFailure('http', res.status, e.code ?? `http_${res.status}`, e.message ?? '服务出错了，请稍后再试');
+      throw new ApiFailure('http', res.status, e.code ?? `http_${res.status}`, e.message ?? t('服务出错了，请稍后再试', 'Service unavailable. Try again later.'));
     } catch (e) {
       if (e instanceof ApiFailure) throw e;
       report?.(false);

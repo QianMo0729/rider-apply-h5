@@ -12,9 +12,11 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from uuid import UUID, uuid4
 
+from .language import english, tr
+
 CST = timezone(timedelta(hours=8))
 RETENTION_DAYS = 90
-ACCEPTED_CONSENT_VERSIONS = set(os.getenv("ACCEPTED_CONSENT_VERSIONS", "1.0.0").split(","))
+ACCEPTED_CONSENT_VERSIONS = set(os.getenv("ACCEPTED_CONSENT_VERSIONS", "1.0.0,1.0.0-en").split(","))
 WEBHOOK_SECRET = os.getenv("WEBHOOK_SECRET", "mock-webhook-secret").encode()
 
 FIELDS: list[tuple[str, str]] = [
@@ -117,11 +119,11 @@ class Store:
         if key == "name_token":
             return mask_name(self.vault[v]["value"])
         if key == "birth_ym":
-            return f"{v[:4]} 年 {int(v[5:])} 月"
+            return v if english.get() else f"{v[:4]} 年 {int(v[5:])} 月"
         if key == "job_type":
-            return JOB_TEXT[v]
+            return tr(JOB_TEXT[v])
         if key == "has_ebike":
-            return {True: "有", False: "没有", None: "还不确定"}[v]
+            return tr({True: "有", False: "没有", None: "还不确定"}[v])
         return v
 
     def progress(self, s: Session) -> dict:
@@ -129,7 +131,7 @@ class Store:
             "done": len(s.collected),
             "total": len(FIELDS),
             "fields": [
-                {"key": k, "label": label, "value": self.display(s, k)}
+                {"key": k, "label": tr(label), "value": self.display(s, k)}
                 for k, label in FIELDS
                 if k in s.collected
             ],

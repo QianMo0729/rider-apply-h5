@@ -1,3 +1,4 @@
+import { t } from './core/locale.ts';
 import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import type { RiderApp } from './core/app.ts';
 import { telLink } from './core/text.ts';
@@ -83,7 +84,7 @@ export function Page(props: {
             {(props.back || props.up) && (
               <button type="button" className="back" onClick={() => (props.up ? goTo(props.up) : goBack(props.back!))}>
                 <Icon name="back" />
-                返回
+                {t('返回', 'Back')}
               </button>
             )}
             <h1 ref={heading} tabIndex={-1}>
@@ -116,7 +117,7 @@ export function MoreBelow(props: { box: RefObject<HTMLElement | null>; end: RefO
   const down = () => props.box.current!.scrollBy({ top: props.box.current!.clientHeight * 0.8, behavior: 'smooth' });
   return (
     <button type="button" className="below" aria-hidden="true" tabIndex={-1} onClick={down}>
-      下面还有，往下滑
+      {t('下面还有，往下滑', 'Scroll for more')}
       <Icon name="down" />
     </button>
   );
@@ -128,11 +129,11 @@ export function LinkBanner() {
   const text =
     state.link === 'down'
       ? state.session
-        ? '网络断了，已填的都在。连上后自动继续。'
-        : '网络断了，连上后再点开始。'
+        ? t('网络断了，已填的都在。连上后自动继续。', 'Offline. Progress saved. Reconnecting…')
+        : t('网络断了，连上后再点开始。', 'Offline. Reconnect to start.')
       : state.link === 'back'
-        ? '网络恢复了，已继续。'
-        : '这个浏览器存不了进度，中途请别关页面。';
+        ? t('网络恢复了，已继续。', 'Back online. You can continue.')
+        : t('这个浏览器存不了进度，中途请别关页面。', 'Your browser can’t save progress. Keep this page open.');
   return (
     <p className={`banner ${state.link === 'back' ? 'good' : ''}`} role="status">
       {text}
@@ -158,7 +159,7 @@ export function CallButton({ phone, label, kind = 'plain' }: { phone: string; la
           {label} <span className="number">{phone}</span>
         </span>
       </a>
-      {config.demo && <p className="small">演示号码，打不通。上线时换成真实号码。</p>}
+      {config.demo && <p className="small">{t('演示号码，打不通。上线时换成真实号码。', 'Demo number only. Calls are disabled.')}</p>}
     </>
   );
 }

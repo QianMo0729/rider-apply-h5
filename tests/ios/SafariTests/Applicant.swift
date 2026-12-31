@@ -72,9 +72,10 @@ class Applicant: XCTestCase {
     /// How far down `target` can be tapped. Safari also calls a button hittable that is behind the input row, behind
     /// the "more below" strip or behind Safari's own bar.
     private func edge(for target: XCUIElement) -> CGFloat {
-        let input = page.textFields["输入回答或问题"]
+        let chinese = page.textFields["输入回答或问题"]
+        let input = chinese.exists ? chinese : page.textFields["Type an answer or question"]
         if input.exists {
-            let beside = ["说话", "发送", "问政策", "收起", "我的信息", "转人工"].contains(target.label)
+            let beside = ["说话", "发送", "问政策", "收起", "我的信息", "转人工", "Speak", "Send", "Policies", "Close", "My info", "Staff", "Talk to staff"].contains(target.label)
             return beside ? safari.frame.maxY : input.frame.minY - 70
         }
         let menu = safari.buttons["MoreMenuButton"].firstMatch

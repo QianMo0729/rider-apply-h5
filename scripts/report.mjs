@@ -1,4 +1,5 @@
 // Turns raw results in reports/ into reports/TEST_REPORT.md. Every figure is read from this run's output files.
+import { englishReport } from './report.en.mjs';
 import { execFileSync } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
 import { cpus, platform, release } from 'node:os';
@@ -104,6 +105,7 @@ export async function writeReport({ steps, seconds, origins }) {
   const green = steps.every((s) => s.ok) && all.failed === 0;
   const version = (name) => browsers?.browsers.find((b) => b.name === name)?.browserVersion ?? '';
   const docker = process.env.TEST_ENVIRONMENT === 'docker';
+  const command = docker ? 'docker compose run --rm tests' : process.argv.includes('--en') ? 'npm run test:en' : 'npm test';
   const revision = process.env.GIT_COMMIT || commit();
   const now = new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false });
   const verdict = `${green ? '全部通过' : '有失败'}：${all.passed} 项通过，${all.failed} 项失败，${all.skipped} 项跳过，用时 ${seconds} 秒`;
@@ -113,7 +115,7 @@ export async function writeReport({ steps, seconds, origins }) {
   const out = [];
   const line = (...text) => out.push(...text);
   line(
-    '# 测试报告',
+    '# 测试报告', '', '[English](TEST_REPORT.en.md)',
     '',
     '本文件由测试命令自动生成，数字全部来自当次运行，没有手工修改。',
     '',
@@ -127,7 +129,7 @@ export async function writeReport({ steps, seconds, origins }) {
     '| 项目 | 内容 |',
     '|---|---|',
     `| 时间 | ${now}（北京时间） |`,
-    `| 运行方式 | ${docker ? '`docker compose run --rm tests`，被测页面是 nginx 镜像' : '`npm test`，被测页面由本地服务提供'} |`,
+    `| 运行方式 | \`${command}\`，${docker ? '被测页面是 nginx 镜像' : '被测页面由本地服务提供'} |`,
     `| 系统 | ${platform()} ${release()}，${chip()}，${cpus().length} 核 |`,
     `| Node | ${process.version} |`,
     `| 浏览器 | Chromium ${version('chromium')}，WebKit ${version('webkit')}（Playwright 自带） |`,
@@ -152,16 +154,16 @@ export async function writeReport({ steps, seconds, origins }) {
       '',
       '## 首屏性能',
       '',
-      `${performance.kind}。${performance.browser}，${performance.machine}，每种网络冷启动 ${performance.runs} 次，要求不超过 ${performance.limitMs} 毫秒。`,
+      `${performance.kind}。${performance.browser}，${performance.machine}，每种语言和网络组合冷启动 ${performance.runs} 次。两种网络的最大内容出现时间以及快速 4G 的可操作时间均要求不超过 ${performance.limitMs} 毫秒。`,
       '',
       '| 网络（Chrome 开发者工具的预设） | 首次出现内容 | 最大内容出现 | 可以操作 | 下载量 |',
       '|---|---|---|---|---|',
     );
     const ms = (m) => `中位 ${m.median} / 最慢 ${m.max} 毫秒`;
     for (const [name, n] of Object.entries(performance.networks)) {
-      line(`| ${name} | ${ms(n.firstPaint)} | ${ms(n.largestPaint)} | ${ms(n.usable)} | ${n.transferKB} KB |`);
+      line(`| ${name.startsWith('EN ') ? '英文 ' + name.slice(3) : '中文 ' + name} | ${ms(n.firstPaint)} | ${ms(n.largestPaint)} | ${ms(n.usable)} | ${n.transferKB} KB |`);
     }
-    line('', '本机直连没有域名解析和 HTTPS 握手。真实 4G 要另加大约 3 次往返，上线后请再用真机量一次。');
+    line('', '本机直连未计入公网域名解析和 HTTPS 握手。上线后请再用真机和移动网络测量。');
   }
 
   const outages = e2e.flatMap((t) => t.notes.filter((n) => n.type === '断网时长').map((n) => `${ENGINES[t.engine]} ${n.description}`));
@@ -184,5 +186,10 @@ export async function writeReport({ steps, seconds, origins }) {
     for (const t of list) line(`- ${MARK[t.status]} ${t.title}${t.error ? `：${t.error.split('\n')[0]}` : ''}`);
   }
   await writeFile(join(root, 'reports/TEST_REPORT.md'), `${out.join('\n')}\n`);
-  return verdict;
+  const en = englishReport({
+    steps, groups, all, green, seconds, revision, command, version, origins, now, acceptance, performance,
+    host: `${platform()} ${release()}, ${chip()}, ${cpus().length} cores`,
+  });
+  await writeFile(join(root, 'reports/TEST_REPORT.en.md'), en);
+  return process.env.REPORT_LANG === 'en' ? en.split('**')[1] : verdict;
 }

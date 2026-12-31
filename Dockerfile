@@ -17,6 +17,8 @@ RUN node scripts/build.mjs
 
 FROM ${NGINX_IMAGE} AS h5
 ENV COMPANY_NAME=示例招聘方 \
+    COMPANY_NAME_EN="Demo Riders" \
+    HOTLINE_HOURS_EN="Daily 09:00–18:00 (UTC+8)" \
     HOTLINE=000-0000-1807 \
     HOTLINE_HOURS="每天 9:00–18:00" \
     VOICE=server \

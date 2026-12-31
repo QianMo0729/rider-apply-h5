@@ -160,8 +160,14 @@ export function layoutProblems(): string[] {
   // 6. The AI notice is complete, on top, and not covered by anything.
   const bar = document.querySelector('.ai-bar')!;
   const b = bar.getBoundingClientRect();
-  if (bar.textContent !== '本服务由 AI 提供 · 可随时转人工') problems.add('AI 标识文字不对');
-  if (Math.abs(b.top) > 0.5 || b.width < Math.min(width, 480) - 0.5 || b.bottom > height) problems.add('AI 标识不在屏幕顶部');
+  const language = document.querySelector('.language')!;
+  const l = language.getBoundingClientRect();
+  const en = document.documentElement.lang === 'en';
+  if (language.textContent !== (en ? '中文' : 'English') || l.width < 44 || l.height < 44 ||
+    l.left < b.right - 0.5 || l.right > width + 0.5 || Math.abs(l.top) > 0.5 || l.bottom > height ||
+    !language.contains(document.elementFromPoint(l.left + l.width / 2, l.top + l.height / 2))) problems.add('语言切换按钮被挡住');
+  if (bar.textContent !== (en ? 'AI assistant · Talk to a person' : '本服务由 AI 提供 · 可随时转人工')) problems.add('AI 标识文字不对');
+  if (Math.abs(b.top) > 0.5 || b.width + l.width < Math.min(width, 480) - 0.5 || b.width < Math.min(width, 480) * 0.5 || b.bottom > height) problems.add('AI 标识不在屏幕顶部');
   for (const x of [0.1, 0.5, 0.9]) {
     const hit = document.elementFromPoint(b.left + b.width * x, b.top + b.height / 2);
     if (!hit || !bar.contains(hit)) problems.add('AI 标识被挡住');

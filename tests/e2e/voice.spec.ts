@@ -30,6 +30,23 @@ const refuse = (page: Page, name: string) =>
     else Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia } });
   }, name);
 
+test('English voice input labels the mock transcript before the applicant sends it', async ({ page, h5 }) => {
+  await fakeMicrophone(page);
+  h5.english = true;
+  await h5.open();
+  await page.getByText('I’ve read and agree').tap();
+  await h5.button('Start application').tap();
+  await expect(page.getByText('What should I call you?')).toBeVisible();
+  await h5.button('Speak').tap();
+  await expect(page.getByText('Listening (2s)')).toBeVisible();
+  await h5.button('Done speaking').tap();
+  await expect(h5.input).toHaveValue('My name is Alex');
+  await expect(page.getByText(/Speech recognition is simulated/)).toBeVisible();
+  await expect(h5.button(/^0\/7 complete/)).toBeVisible();
+  await h5.button('Send').tap();
+  await expect(h5.button(/^1\/7 complete/)).toBeVisible();
+});
+
 test('说话：录音、转文字、核对后再发送', async ({ page, h5 }) => {
   await fakeMicrophone(page);
   await h5.begin();
