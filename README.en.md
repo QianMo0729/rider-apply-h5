@@ -40,6 +40,16 @@ docker compose up
 
 Omit `--profile test` to skip the browser image. See [Dockerfile](Dockerfile) for optional base-image arguments.
 
+### Verify consent and withdrawal
+
+| Action | Expected result | Playwright checks |
+|---|---|---|
+| Try starting without agreement, then after unchecking the box. Try **Decline and call us**. | The application stays locked. Declining offers a telephone link without creating a session or storing applicant data. | [No agreement](tests/e2e/consent.spec.ts#L5-L30) · [Telephone exit](tests/e2e/consent.spec.ts#L79-L89) |
+| Open a poster link, agree and start. | The consent request precedes session creation. Its `consent_version`, `consent_at` and `source_channel` match the server record. | [Compare the request and record](tests/e2e/consent.spec.ts#L49-L77) |
+| Open one synthetic application in two tabs. Under **My info**, view and correct it, download a copy, then withdraw consent and confirm deletion. | A deletion receipt appears. The other tab expires. Back and Reload no longer show the data. Browser storage and offline caches are empty. The old token returns `401 session_revoked`. | [Deletion across tabs](tests/e2e/rights.spec.ts#L118-L154) · [Offline cache](tests/e2e/offline.spec.ts#L64-L85) |
+
+Find `consent` and `rights` in the [browser results](docs/TEST_REPORT.en.md#browser-checks) to compare the outcomes in both engines.
+
 ## Run the checks
 
 ```sh
