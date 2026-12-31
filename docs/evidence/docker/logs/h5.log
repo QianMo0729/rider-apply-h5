@@ -1,0 +1,4 @@
+$ node scripts/dev.mjs --dist
+
+H5   http://localhost:49778/?source_channel=local_dev
+手机 http://<局域网地址>:49778/?source_channel=local_dev

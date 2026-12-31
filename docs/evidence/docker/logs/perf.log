@@ -1,0 +1,8 @@
+$ node node_modules/@playwright/test/cli.js test --project=perf --output=reports/perf-artifacts
+
+
+Running 1 test using 1 worker
+
+  ✓  1 [perf] › tests/e2e/perf.spec.ts:19:1 › 4G 首屏不超过 2 秒，且 2 秒内可以操作 (14.2s)
+
+  1 passed (14.5s)

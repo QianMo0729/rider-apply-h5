@@ -1,0 +1,4 @@
+$ node scripts/licenses.mjs
+
+80 个依赖：Apache-2.0 26，MIT 47，BSD-3-Clause 6，PSF-2.0 1
+例外 typing-extensions：PSF-2.0（Python 官方许可证，宽松、无传染性）。FastAPI 必须依赖它，而 FastAPI 是契约指定的框架，无法去掉。

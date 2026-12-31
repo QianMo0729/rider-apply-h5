@@ -1,0 +1,81 @@
+{
+  "kind": "实验室模拟（Chromium 限速 + CPU 降速 4 倍），不是真机实测",
+  "limitMs": 2000,
+  "runs": 5,
+  "browser": "Chromium 161.0.8219.4",
+  "machine": "linux arm64",
+  "networks": {
+    "Fast 4G": {
+      "transferKB": 92.9,
+      "firstPaint": {
+        "median": 232,
+        "max": 256,
+        "all": [
+          256,
+          228,
+          232,
+          236,
+          232
+        ]
+      },
+      "largestPaint": {
+        "median": 232,
+        "max": 256,
+        "all": [
+          256,
+          228,
+          232,
+          236,
+          232
+        ]
+      },
+      "usable": {
+        "median": 487,
+        "max": 494,
+        "all": [
+          480,
+          482,
+          487,
+          491,
+          494
+        ]
+      }
+    },
+    "Slow 4G": {
+      "transferKB": 92.9,
+      "firstPaint": {
+        "median": 656,
+        "max": 668,
+        "all": [
+          656,
+          668,
+          656,
+          628,
+          664
+        ]
+      },
+      "largestPaint": {
+        "median": 656,
+        "max": 668,
+        "all": [
+          656,
+          668,
+          656,
+          628,
+          664
+        ]
+      },
+      "usable": {
+        "median": 1706,
+        "max": 1715,
+        "all": [
+          1701,
+          1707,
+          1706,
+          1703,
+          1715
+        ]
+      }
+    }
+  }
+}

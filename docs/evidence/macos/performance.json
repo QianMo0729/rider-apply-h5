@@ -1,0 +1,81 @@
+{
+  "kind": "实验室模拟（Chromium 限速 + CPU 降速 4 倍），不是真机实测",
+  "limitMs": 2000,
+  "runs": 5,
+  "browser": "Chromium 161.0.8219.4",
+  "machine": "darwin Apple M5 Pro",
+  "networks": {
+    "Fast 4G": {
+      "transferKB": 92.9,
+      "firstPaint": {
+        "median": 224,
+        "max": 288,
+        "all": [
+          288,
+          224,
+          236,
+          224,
+          224
+        ]
+      },
+      "largestPaint": {
+        "median": 224,
+        "max": 288,
+        "all": [
+          288,
+          224,
+          236,
+          224,
+          224
+        ]
+      },
+      "usable": {
+        "median": 485,
+        "max": 540,
+        "all": [
+          540,
+          485,
+          479,
+          489,
+          482
+        ]
+      }
+    },
+    "Slow 4G": {
+      "transferKB": 92.9,
+      "firstPaint": {
+        "median": 652,
+        "max": 656,
+        "all": [
+          652,
+          652,
+          652,
+          656,
+          652
+        ]
+      },
+      "largestPaint": {
+        "median": 652,
+        "max": 656,
+        "all": [
+          652,
+          652,
+          652,
+          656,
+          652
+        ]
+      },
+      "usable": {
+        "median": 1711,
+        "max": 1714,
+        "all": [
+          1711,
+          1713,
+          1705,
+          1711,
+          1714
+        ]
+      }
+    }
+  }
+}
