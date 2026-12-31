@@ -1,6 +1,7 @@
 // Runs everything and writes reports/, including reports/TEST_REPORT.md.
 //   npm test                         starts the H5 and the mock by itself on free ports
 //   docker compose run --rm tests    the same suite inside containers, against the nginx image
+//   H5_TEST_WORKERS=3 npm test       limit parallel browser processes on busy machines
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { createWriteStream } from 'node:fs';
@@ -17,6 +18,11 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const reports = join(root, 'reports');
 const services = [];
 const steps = [];
+const workers = process.env.H5_TEST_WORKERS;
+if (workers && (!/^[1-9]\d*$/.test(workers) || !Number.isSafeInteger(Number(workers)))) {
+  throw new Error(process.env.REPORT_LANG === 'en' ? 'Set H5_TEST_WORKERS to a positive integer.' : 'H5_TEST_WORKERS 必须为正整数。');
+}
+const parallelism = workers ? [`--workers=${workers}`] : [];
 
 const freePort = () =>
   new Promise((resolve) => {
@@ -100,7 +106,7 @@ try {
   const origins = await startServices();
   await Promise.all([
     step('contract', '接口契约测试', node, nodeTest('contract'), origins),
-    step('e2e', '浏览器测试（Chromium 模拟安卓，WebKit 模拟 iPhone）', node, [playwright, 'test', '--project=android', '--project=iphone'], {
+    step('e2e', '浏览器测试（Chromium 模拟安卓，WebKit 模拟 iPhone）', node, [playwright, 'test', '--project=android', '--project=iphone', ...parallelism], {
       ...origins,
       E2E_JSON: 'reports/e2e.json',
     }),

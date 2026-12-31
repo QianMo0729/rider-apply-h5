@@ -50,6 +50,7 @@ final class EnglishTests: Applicant {
 
 final class JourneyTests: Applicant {
     /// 渠道入口 → 同意 → 7 项 → 政策问答 → 选站点 → 预约 → 结果页
+    /// Open the poster link, give consent, complete seven fields, ask about policy and book a station interview.
     func testRegisterAskBook() {
         openConsent()
         checkNotice()
@@ -107,6 +108,7 @@ final class OfflineTests: Applicant {
     override var origin: String { setting("CUTTABLE_ORIGIN") }
 
     /// 断网 10 秒，期间还把 Safari 关掉重开；恢复后会话和进度都在，没发出的话自动补发
+    /// Close and reopen Safari while offline for ten seconds. Verify session recovery, progress and delivery of the pending message.
     func testTenSecondsWithoutNetwork() {
         ask("up")
         openConsent()
@@ -142,6 +144,7 @@ final class OfflineTests: Applicant {
 
 final class RightsTests: Applicant {
     /// 查看 → 更正 → 下载副本 → 撤回删除 → 重新打开是全新的
+    /// View and edit the application, download a copy, withdraw consent and verify that reopening starts a new application.
     func testViewCorrectDownloadDelete() {
         openConsent()
         agree()
@@ -231,6 +234,7 @@ class LayoutTests: Applicant {
 
 final class NormalTextTests: LayoutTests {
     /// 100% 字号走完整个流程，最后转横屏
+    /// Complete the flow at 100% text size, then rotate to landscape.
     func testNormalText() {
         openConsent()
         walk(40, "字号100")
@@ -264,6 +268,7 @@ final class PageZoomTests: LayoutTests {
     }
 
     /// 页面打开着的时候，用 Safari 自己的“页面缩放”调到 150%，走完整个流程
+    /// Set Safari page zoom to 150% while the page is open, then complete the flow.
     func testPageZoom150() {
         openConsent()
         let normal = page.links.firstMatch.frame.height
@@ -277,6 +282,7 @@ final class WeChatTextTests: LayoutTests {
     override var origin: String { setting("WECHAT_TEXT_ORIGIN") }
 
     /// 像 iPhone 微信那样只把文字放大到 150%，走完整个流程
+    /// Complete the flow with text alone scaled to 150% to simulate WeChat on iPhone.
     func testWeChatText150() {
         openConsent()
         walk(60, "微信字号150")
@@ -289,6 +295,7 @@ final class SystemTextTests: LayoutTests {
     }
 
     /// 页面打开着，去 iPhone「设置」把文字调大再回来：页面跟着放大到 150%，走完整个流程
+    /// Change the text size in Settings, return to the open page, verify 150% scaling and complete the flow.
     func testSystemText150() {
         openConsent()
         let normal = page.links.firstMatch.frame.height
@@ -303,6 +310,7 @@ final class SystemTextTests: LayoutTests {
 
 final class MicrophoneTests: Applicant {
     /// 不给麦克风权限：说明原因，回到打字
+    /// Deny microphone access, check the explanation and return to typing.
     func testRefused() {
         openConsent()
         agree()
