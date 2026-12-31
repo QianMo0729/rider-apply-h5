@@ -1,0 +1,79 @@
+"""Mock of the services the applicant H5 depends on (tasks 1, 3 and 5), following shared contract v1."""
+
+import asyncio
+import os
+
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.openapi.utils import get_openapi
+from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException
+
+from . import agent, booking, rights, tools
+from .store import ApiException
+
+LATENCY = int(os.getenv("MOCK_LATENCY_MS", "250")) / 1000
+
+app = FastAPI(
+    title="骑手报名 H5 依赖接口（mock）",
+    version="1.0.0",
+    description=(
+        "按共用接口契约 v1 实现。每个接口带 `x-contract`："
+        "`v1` 为契约原文规定，`extension` 为契约未写明、由本任务提出的接口，集成时需与对应任务确认。"
+    ),
+)
+app.include_router(agent.router)
+app.include_router(booking.router)
+app.include_router(rights.router)
+app.include_router(tools.router)
+
+
+def error(status: int, code: str, message: str) -> JSONResponse:
+    return JSONResponse({"code": code, "message": message}, status_code=status)
+
+
+@app.exception_handler(ApiException)
+async def on_api_error(_: Request, exc: ApiException):
+    return error(exc.status, exc.code, exc.message)
+
+
+@app.exception_handler(RequestValidationError)
+async def on_invalid(_: Request, exc: RequestValidationError):
+    where = ".".join(str(p) for p in exc.errors()[0]["loc"] if p != "body")
+    return error(422, "validation_error", f"参数不合法：{where or '请求体'}")
+
+
+@app.exception_handler(HTTPException)
+async def on_http_error(_: Request, exc: HTTPException):
+    code = {404: "not_found", 405: "method_not_allowed"}.get(exc.status_code, "http_error")
+    return error(exc.status_code, code, "接口不存在" if exc.status_code == 404 else "请求方式不对")
+
+
+@app.exception_handler(Exception)
+async def on_crash(_: Request, __: Exception):
+    return error(500, "internal_error", "服务出错了，请稍后再试")
+
+
+@app.middleware("http")
+async def simulated_latency(request: Request, call_next):
+    if LATENCY and request.url.path.startswith("/api/"):
+        await asyncio.sleep(LATENCY)
+    return await call_next(request)
+
+
+def openapi() -> dict:
+    """FastAPI documents its own 422 body by default; replace it with the contract's {code, message}."""
+    if not app.openapi_schema:
+        doc = get_openapi(title=app.title, version=app.version, description=app.description, routes=app.routes)
+        ref = {"application/json": {"schema": {"$ref": "#/components/schemas/ApiError"}}}
+        for path in doc["paths"].values():
+            for operation in path.values():
+                if "422" in operation["responses"]:
+                    operation["responses"]["422"] = {"description": "参数不合法", "content": ref}
+        for name in ("HTTPValidationError", "ValidationError"):
+            doc["components"]["schemas"].pop(name, None)
+        app.openapi_schema = doc
+    return app.openapi_schema
+
+
+app.openapi = openapi
