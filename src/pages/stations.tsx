@@ -246,7 +246,7 @@ export function BookingPage() {
             >
               {busy ? t('正在取消…', 'Cancelling…') : t('确定取消', 'Yes, cancel')}
             </button>
-            <button type="button" className="btn plain" onClick={() => setAsking(false)}>
+            <button type="button" className="btn plain" disabled={busy} aria-disabled={busy} onClick={() => setAsking(false)}>
               {t('不取消', 'Keep interview')}
             </button>
           </>

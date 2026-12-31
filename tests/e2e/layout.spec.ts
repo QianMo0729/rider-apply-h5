@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { expect, H5, test } from './h5.ts';
 import { layoutProblems } from './layout-check.ts';
 
@@ -54,22 +54,55 @@ async function enlarge(page: Page, { width, height }: { width: number; height: n
 
 const folder = (width: number, text: string) => `${width}-${text.replace('%', '')}`;
 
+/** A disappearing scroll cue must never move a destructive action under an applicant's finger. */
+async function scrollToLastAction(button: Locator) {
+  const before = await button.evaluate((el) => {
+    const box = el.closest('.page')!;
+    const hasCue = !!box.nextElementSibling?.matches('.below');
+    if (!hasCue || box.scrollHeight <= box.clientHeight) return null;
+    box.scrollTop = box.scrollHeight;
+    const rect = el.getBoundingClientRect();
+    return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+  });
+  if (!before) return;
+  await expect(button.page().locator('.below').filter({ hasText: /下面还有|Scroll for more/ })).toHaveCount(0);
+  await expect(button).toBeInViewport({ ratio: 0.99 });
+  const after = await button.evaluate((el, point) => {
+    const rect = el.getBoundingClientRect();
+    const center = rect.top + rect.height / 2;
+    return { drift: Math.abs(center - point.y), sameTarget: el.contains(document.elementFromPoint(point.x, point.y)) };
+  }, before);
+  expect(after.drift, 'Footer action moved after scrolling').toBeLessThanOrEqual(1);
+  expect(after.sameTarget, 'The original tap point still belongs to the intended action').toBe(true);
+}
+
 /** Goes through every screen and state once, checking and photographing each. */
 async function tour(h5: H5, look: (name: string) => Promise<void>, en = false) {
   const { page } = h5;
   const l = (zh: string, english: string) => en ? english : zh;
   h5.english = en;
+  const agreement = page.getByText(l('同意以上内容', 'I’ve read and agree'));
+  const checkbox = page.getByRole('checkbox');
+  async function readToEnd() {
+    // Both visits start at the top. Finish scrolling before a single tap on the label.
+    await expect(agreement).toBeVisible();
+    await page.locator('.page').evaluate((el) => el.scrollTo(0, el.scrollHeight));
+    await expect(page.getByText(l('下面还有，往下滑', 'Scroll for more'))).toHaveCount(0);
+    await expect(agreement).toBeInViewport({ ratio: 0.99 });
+    await expect(checkbox).not.toBeChecked();
+  }
   await h5.open();
   await look(l('01-告知同意', '01-consent'));
-  await page.locator('.page').evaluate((el) => el.scrollTo(0, el.scrollHeight));
-  await expect(page.getByText(l('下面还有，往下滑', 'Scroll for more'))).toHaveCount(0);
+  await readToEnd();
   await h5.button(l('开始报名', 'Start application')).tap({ force: true });
   await expect(page.getByText(l('先勾选上面的「同意」，才能开始。', 'Check the consent box to start.'))).toBeVisible();
   await look(l('02-没勾选同意', '02-consent-error'));
   await h5.button(l('不同意，打电话咨询', 'Decline and call us')).tap();
   await look(l('03-不同意', '03-declined'));
   await h5.button(l('回去再看一遍', 'Read the notice again')).tap();
-  await page.getByText(l('同意以上内容', 'I’ve read and agree')).tap();
+  await readToEnd();
+  await agreement.tap();
+  await expect(checkbox).toBeChecked();
   await h5.button(l('开始报名', 'Start application')).tap();
   await expect(page.getByText(l('怎么称呼你？', 'What should I call you?'))).toBeVisible();
   await h5.settled();
@@ -101,7 +134,13 @@ async function tour(h5: H5, look: (name: string) => Promise<void>, en = false) {
   await look(l('16-预约成功', '16-booked'));
   await h5.button(l('取消面试', 'Cancel interview')).tap();
   await look(l('17-确认取消', '17-cancel-prompt'));
-  await h5.button(l('不取消', 'Keep interview')).tap();
+  const calls = h5.watch();
+  const keep = h5.button(l('不取消', 'Keep interview'));
+  await scrollToLastAction(keep);
+  await keep.tap();
+  await expect(h5.button(l('取消面试', 'Cancel interview'))).toBeVisible();
+  expect((await h5.server('/candidates/me')).body.booking?.status).toBe('booked');
+  expect(calls.filter(({ path }) => path.endsWith('/cancel'))).toHaveLength(0);
   await h5.go('/human');
   await page.getByLabel(en ? /Mobile number/ : /手机号/).fill('138');
   await h5.button(l('让专员打给我', 'Request a callback')).tap();
@@ -121,6 +160,12 @@ async function tour(h5: H5, look: (name: string) => Promise<void>, en = false) {
   await look(l('23-信息副本', '23-copy'));
   await h5.go('/me/delete');
   await look(l('24-确认删除', '24-withdraw'));
+  const keepData = h5.button(l('先不删', 'Keep my data'));
+  await scrollToLastAction(keepData);
+  await keepData.tap();
+  await expect(page.getByRole('heading', { name: l('我的信息', 'My info'), exact: true })).toBeVisible();
+  expect((await h5.server('/candidates/me')).status).toBe(200);
+  expect(calls.filter(({ path }) => path.endsWith('/withdraw'))).toHaveLength(0);
   await h5.go('/booking');
   await h5.button(l('取消面试', 'Cancel interview')).tap();
   await h5.button(l('确定取消', 'Yes, cancel')).tap();
@@ -198,6 +243,13 @@ for (const [text, change] of Object.entries(TEXT).slice(1)) {
       await expect(hint).toHaveCount(0, { timeout: 700 });
     }).toPass();
     await expect(page.getByText('同意以上内容')).toBeInViewport({ ratio: 1 });
+    const box = page.locator('.page');
+    await page.getByText('回到顶部').tap();
+    await expect.poll(() => box.evaluate((el) => el.scrollTop)).toBe(0);
+    await expect(hint).toBeInViewport({ ratio: 1 });
+    await box.evaluate((el) => el.scrollTo(0, el.scrollHeight));
+    await expect(hint).toHaveCount(0);
+    await expect(page.getByRole('checkbox')).not.toBeChecked();
     await page.getByText('同意以上内容').tap();
     await h5.button('开始报名').tap();
     await expect(page.getByText('怎么称呼你？')).toBeVisible();

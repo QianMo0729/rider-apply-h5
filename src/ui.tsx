@@ -100,25 +100,50 @@ export function Page(props: {
           </footer>
         )}
       </div>
-      {hasFoot && <MoreBelow box={page} end={end} />}
+      {hasFoot && <MoreBelow box={page} end={end} fullPage />}
     </>
   );
 }
 
-/** Shown until `end` has come into view. Without it, the end of the screen looks like the end of the page. */
-export function MoreBelow(props: { box: RefObject<HTMLElement | null>; end: RefObject<HTMLElement | null> }) {
-  const [below, setBelow] = useState(false);
+/** A full-page scroll control keeps its row when the end comes into view.
+ * Removing it at the bottom changes scrollTop and can move Cancel under a tap on Keep.
+ * The chat has a separate scroll region and keeps the original one-way cue.
+ */
+export function MoreBelow(props: { box: RefObject<HTMLElement | null>; end: RefObject<HTMLElement | null>; fullPage?: boolean }) {
+  const button = useRef<HTMLButtonElement>(null);
+  const [cue, setCue] = useState<{ up: boolean; height?: number } | null>(null);
   useEffect(() => {
-    const watch = new IntersectionObserver((seen) => setBelow(!seen[seen.length - 1]!.isIntersecting), { root: props.box.current });
+    const box = props.box.current!;
+    const watch = new IntersectionObserver((seen) => {
+      if (!seen[seen.length - 1]!.isIntersecting) {
+        setCue({ up: false });
+      } else if (props.fullPage && box.scrollTop > 0 && button.current) {
+        setCue({ up: true, height: button.current.getBoundingClientRect().height });
+      } else {
+        setCue(null);
+      }
+    }, { root: box });
+    // On rotation or a text-size change the whole page may fit again.
+    const atTop = () => {
+      if (box.scrollTop <= 0) setCue((old) => old?.up ? null : old);
+    };
     watch.observe(props.end.current!);
-    return () => watch.disconnect();
-  }, []);
-  if (!below) return null;
-  const down = () => props.box.current!.scrollBy({ top: props.box.current!.clientHeight * 0.8, behavior: 'smooth' });
+    if (props.fullPage) box.addEventListener('scroll', atTop, { passive: true });
+    return () => {
+      watch.disconnect();
+      box.removeEventListener('scroll', atTop);
+    };
+  }, [props.fullPage]);
+  if (!cue) return null;
+  const move = () => {
+    const box = props.box.current!;
+    if (cue.up) box.scrollTo({ top: 0, behavior: 'smooth' });
+    else box.scrollBy({ top: box.clientHeight * 0.8, behavior: 'smooth' });
+  };
   return (
-    <button type="button" className="below" aria-hidden="true" tabIndex={-1} onClick={down}>
-      {t('下面还有，往下滑', 'Scroll for more')}
-      <Icon name="down" />
+    <button ref={button} type="button" className="below" style={{ minHeight: cue.height }} aria-hidden="true" tabIndex={-1} onClick={move}>
+      {cue.up ? t('回到顶部', 'Back to top') : t('下面还有，往下滑', 'Scroll for more')}
+      <Icon name={cue.up ? 'up' : 'down'} />
     </button>
   );
 }
@@ -167,6 +192,7 @@ export function CallButton({ phone, label, kind = 'plain' }: { phone: string; la
 const PATHS = {
   back: 'M15 5l-7 7 7 7',
   down: 'M5 9l7 7 7-7',
+  up: 'M5 15l7-7 7 7',
   phone: 'M6 3h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A17 17 0 014 5a2 2 0 012-2z',
   mic: 'M12 3a3 3 0 013 3v6a3 3 0 01-6 0V6a3 3 0 013-3zM5 11a7 7 0 0014 0M12 18v3',
   map: 'M12 21V9m0 0l-5 5m5-5l5 5M5 4h14',

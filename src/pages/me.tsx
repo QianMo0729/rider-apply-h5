@@ -226,7 +226,7 @@ export function DeletePage() {
           <button type="button" className="btn stop" aria-disabled={busy} onClick={() => void go()}>
             {busy ? t('正在删除…', 'Deleting…') : t('确定删除，不能恢复', 'Delete permanently')}
           </button>
-          <button type="button" className="btn plain" onClick={() => goBack('/me')}>
+          <button type="button" className="btn plain" disabled={busy} aria-disabled={busy} onClick={() => goBack('/me')}>
             {t('先不删', 'Keep my data')}
           </button>
         </>
