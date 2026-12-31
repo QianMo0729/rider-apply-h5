@@ -1,0 +1,56 @@
+# docker compose up                 H5 + mock services
+# docker compose run --rm tests     the whole automated test suite against them
+name: rider-apply-h5
+
+services:
+  h5:
+    build:
+      context: .
+      target: h5
+    ports:
+      - "${H5_PORT:-8080}:80"
+    environment:
+      COMPANY_NAME: ${COMPANY_NAME:-示例招聘方}
+      HOTLINE: ${HOTLINE:-000-0000-1807}
+      HOTLINE_HOURS: ${HOTLINE_HOURS:-每天 9:00–18:00}
+      VOICE: ${VOICE:-server}
+      DEMO: ${DEMO:-true}
+      MAP_URL: ${MAP_URL:-}
+      # Point these at the real services to replace the mock one by one. See docs/INTEGRATION.md.
+      AGENT_UPSTREAM: ${AGENT_UPSTREAM:-http://mock:8000}
+      BOOKING_UPSTREAM: ${BOOKING_UPSTREAM:-http://mock:8000}
+      RIGHTS_UPSTREAM: ${RIGHTS_UPSTREAM:-http://mock:8000}
+      SPEECH_UPSTREAM: ${SPEECH_UPSTREAM:-http://mock:8000}
+    depends_on:
+      mock:
+        condition: service_healthy
+
+  mock:
+    build:
+      context: .
+      target: mock
+    ports:
+      - "${MOCK_PORT:-8000}:8000"
+    environment:
+      MOCK_LATENCY_MS: ${MOCK_LATENCY_MS:-250}
+      H5_PORT: ${H5_PORT:-8080}
+      H5_PUBLIC_URL: ${H5_PUBLIC_URL:-}
+
+  tests:
+    profiles: [test]
+    build:
+      context: .
+      target: tests
+    # Shares the H5's network, so the browser sees http://localhost: microphone and service worker need that or HTTPS.
+    network_mode: service:h5
+    ipc: host
+    environment:
+      H5_ORIGIN: http://localhost
+      API_ORIGIN: http://mock:8000
+      TEST_ENVIRONMENT: docker
+      GIT_COMMIT: ${GIT_COMMIT:-}
+    volumes:
+      - ./reports:/app/reports
+    depends_on:
+      h5:
+        condition: service_healthy

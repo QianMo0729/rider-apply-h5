@@ -1,0 +1,15 @@
+*
+!package.json
+!package-lock.json
+!tsconfig.json
+!playwright.config.ts
+!src
+!scripts
+!tests
+!deploy
+!docs
+!README.md
+!mock/app
+!mock/requirements.txt
+**/__pycache__
+**/.DS_Store
