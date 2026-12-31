@@ -59,7 +59,7 @@ npm run dev                    # http://localhost:8080
 |---|---|
 | `src/core/consent.ts` | 升级 `CONSENT_VERSION`，让任务 5 接受新版本 |
 | `mock/app/` 的接口 | `npm run openapi`，更新 `docs/openapi.json` |
-| 依赖 | `npm run licenses -- --write`，更新依赖清单 |
+| 依赖 | `npm run licenses -- --write`，更新依赖清单。改的是 Python 依赖，还要删掉 `mock/.venv` 重装 |
 | 测试的名字 | 同步改 `docs/ACCEPTANCE.md` 里引用的名字 |
 
 ## 几个取舍

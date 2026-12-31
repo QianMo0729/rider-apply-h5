@@ -9,6 +9,7 @@
 !deploy
 !docs
 !README.md
+!Dockerfile
 !mock/app
 !mock/requirements.txt
 **/__pycache__

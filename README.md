@@ -22,7 +22,15 @@ docker compose up
 
 用手机看：手机和电脑连同一个网络，用电脑的局域网地址打开二维码页，例如 `http://192.168.1.20:8000`，再扫码。这种地址是 http，手机浏览器不开放麦克风，所以语音会提示改用打字；其他功能正常。
 
-国内拉镜像慢，可以在 `docker compose build` 后面加 `--build-arg` 换源，参数名见 [Dockerfile](Dockerfile) 开头。
+国内下载慢，就先换源构建，再 `docker compose up`：
+
+```bash
+docker compose --profile test build \
+  --build-arg NPM_REGISTRY=https://registry.npmmirror.com/ \
+  --build-arg PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/
+```
+
+每个包都核对哈希，换源不影响安全。基础镜像也能换，参数名见 [Dockerfile](Dockerfile) 开头。不跑测试就去掉 `--profile test`，少下载 1 GB。
 
 ## 测试
 
@@ -34,7 +42,7 @@ docker compose run --rm tests
 
 第一次会下载约 1 GB 的浏览器镜像，解开后约 3.6 GB；之后每次约 4 分钟。结果在 `reports/TEST_REPORT.md`，截图和日志也在 `reports/`。
 
-本机有 Node 24 和 Python 3.12 的话，这样更快，约 1 分钟：
+本机有 Node 24 和 Python 3.12 的话，这样更快，一分多钟：
 
 ```bash
 npm ci
@@ -43,7 +51,7 @@ npm test
 ```
 
 - 提示找不到 Python 3.12：在命令前加上它的位置，例如 `PYTHON=/opt/python3.12/bin/python3.12 npm test`。
-- Python 依赖下载慢：换成国内源，例如 `PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/ npm test`。每个包都核对哈希，换源不影响安全。
+- Python 依赖下载慢：同样可以换源，例如 `PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/ npm test`。
 
 在 Mac 上还可以跑真实的 iOS Safari（模拟器，要装 Xcode）：`npm run test:ios`。
 
