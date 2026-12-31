@@ -57,6 +57,8 @@ npx playwright install chromium webkit
 npm test
 ```
 
+- 机器负载较高时可以用 `H5_TEST_WORKERS=3 npm test` 限制浏览器并行数量。容器命令为 `docker compose run --rm -e H5_TEST_WORKERS=2 tests`。用例、超时时间和性能标准保持不变。
+- 英文命令输出可用 `npm run test:en`。运行模拟器或许可检查时可用 `REPORT_LANG=en npm run test:ios` 或 `REPORT_LANG=en npm run licenses`。
 - 提示找不到 Python 3.12：在命令前加上它的位置，例如 `PYTHON=/opt/python3.12/bin/python3.12 npm test`。
 - Python 依赖下载慢：同样可以换源，例如 `PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/ npm test`。
 
@@ -64,16 +66,22 @@ npm test
 
 ## 文档
 
-| 文档 | 内容 |
-|---|---|
-| [ACCEPTANCE.md](docs/ACCEPTANCE.md) | 逐条验收表，包括没做的和要在真机上确认的 |
-| [VERIFICATION.md](docs/VERIFICATION.md) | 验证记录：命令、输入、预期、实际 |
-| [TEST_REPORT.md](docs/TEST_REPORT.md) | 全套测试的自动报告 |
-| [SCREENSHOTS.md](docs/SCREENSHOTS.md) | 各种屏幕宽度、字号的截图 |
-| [INTEGRATION.md](docs/INTEGRATION.md) | 怎么换成真实服务，要和其他任务确认什么 |
-| [openapi.json](docs/openapi.json) | 接口说明（OpenAPI 3.1） |
-| [STRUCTURE.md](docs/STRUCTURE.md) | 项目结构和取舍 |
-| [DEPENDENCIES.md](docs/DEPENDENCIES.md) | 依赖清单和许可证 |
+[容器验收](docs/TEST_REPORT.md)通过 311 项，失败 0 项，跳过 6 项。Linux WebKit 跳过的录音在 macOS 全部通过。Mac 休眠期间有 9 项布局检查未通过，这 9 项在 Docker 都通过了。两次测试使用同版代码，详见[逐项对照](docs/evidence/browser-results.json)和[验证记录](docs/VERIFICATION.md)。
+
+下表按语言对应。同一次测试生成两种语言的报告，原始日志保留工具输出。用 Node 24 执行 `node docs/check-demo.mjs` 或 `node docs/check-demo.mjs --en` 可直接检查正在运行的本机 Docker 演示环境。这个[示例](docs/check-demo.mjs)只创建和撤回自己的合成报名记录，无需安装 npm 包。
+
+| 中文 | English | 内容 |
+|---|---|---|
+| [ACCEPTANCE.md](docs/ACCEPTANCE.md) | [Acceptance](docs/ACCEPTANCE.en.md) | 逐条验收表，包括没做的和要在真机上确认的 |
+| [VERIFICATION.md](docs/VERIFICATION.md) | [Verification](docs/VERIFICATION.en.md) | 验证记录：命令、输入、预期、实际 |
+| [TEST_REPORT.md](docs/TEST_REPORT.md) | [Docker report](docs/TEST_REPORT.en.md) | Docker 全套测试的自动报告 |
+| [macOS](docs/evidence/macos/TEST_REPORT.md) | [macOS report](docs/evidence/macos/TEST_REPORT.en.md) | Mac 本机全套测试 |
+| [iOS 模拟器](docs/evidence/ios/RESULT.md) | [Safari results](docs/evidence/ios/RESULT.en.md) | 模拟器自带 Safari 的流程与布局测试 |
+| [SCREENSHOTS.md](docs/SCREENSHOTS.md) | [Screenshots](docs/SCREENSHOTS.en.md) | 各种屏幕宽度、字号的截图 |
+| [INTEGRATION.md](docs/INTEGRATION.md) | [Integration](docs/INTEGRATION.en.md) | 怎么换成真实服务，要和其他任务确认什么 |
+| [openapi.json](docs/openapi.json) | [OpenAPI](docs/openapi.en.json) | 接口说明（OpenAPI 3.1） |
+| [STRUCTURE.md](docs/STRUCTURE.md) | [Project structure](docs/STRUCTURE.en.md) | 项目结构和取舍 |
+| [DEPENDENCIES.md](docs/DEPENDENCIES.md) | [Dependencies](docs/DEPENDENCIES.en.md) | 依赖清单和许可证 |
 
 ## 先知道这几件事
 
@@ -92,7 +100,7 @@ Mobile web app for delivery-rider applicants: consent, a seven-field chat regist
 
 ```bash
 docker compose up                  # H5 on :8080, mock API and poster QR codes on :8000
-docker compose run --rm tests      # every automated test; report in reports/TEST_REPORT.md
+docker compose run --rm tests      # automated tests and reports/TEST_REPORT.en.md
 ```
 
-All results come from emulated browsers and an iOS simulator. No physical phone and no real WeChat client was used.
+All results come from emulated browsers and an iOS simulator. No physical phone, real Android system or WeChat client was used.

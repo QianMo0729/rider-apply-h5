@@ -12,7 +12,7 @@
 │   ├── index.html         外壳：AI 标识、内联样式、安全策略。脚本没加载也能看到
 │   ├── boot.js            首屏之前运行：跟随 iPhone 的系统文字大小，回来的人不闪告知页
 │   ├── main.tsx app.tsx   启动、按地址选页面
-│   ├── ui.tsx router.ts   共用组件、页面跳转
+│   ├── ui.tsx router.ts   共用组件、保留按钮位置的滚动提示、页面跳转
 │   ├── browser.ts         可见区域跟随键盘、复制、下载、清理缓存
 │   ├── recorder.ts        录音
 │   ├── sw.js              断网时也能打开页面。只缓存页面，不缓存个人信息
@@ -32,6 +32,7 @@
 │   ├── rights.py          同意、查看、更正、副本、撤回、保险箱
 │   ├── policy.py store.py 合成的政策条目、站点和内存数据
 │   └── tools.py           渠道二维码页、事件查询，只供演示和测试
+├── mock/tests/            在进程内单独验证服务异常时的提示和响应语言
 ├── tests/
 │   ├── unit/              核心逻辑，不开浏览器
 │   ├── contract/          对运行中的接口逐条核对，可以指向真实服务
@@ -61,15 +62,17 @@ npm run dev                    # http://localhost:8080
 
 | 改了什么 | 还要做 |
 |---|---|
-| `src/core/consent.ts` | 升级 `CONSENT_VERSION`，让任务 5 接受新版本 |
+| `src/core/consent.ts` | 更新对应语言的 `CONSENT_VERSION` 和测试里的内容哈希，让任务 5 接受新版本 |
 | `mock/app/` 的接口 | `npm run openapi`，同时更新 `docs/openapi.json` 与 `docs/openapi.en.json` |
 | 依赖 | `npm run licenses -- --write`，更新依赖清单。改的是 Python 依赖，还要删掉 `mock/.venv` 重装 |
+| 模拟服务的错误处理 | 装好本机依赖后执行 `(cd mock && .venv/bin/python -m unittest discover -s tests)` |
+| 语言或布局 | 用浏览器测试检查中英文的常规和放大字号 |
 | 测试的名字 | 同步改 `docs/ACCEPTANCE.md` 里的引用，以及 `scripts/test-labels.mjs` 的英文名称 |
 
 ## 几个取舍
 
 - **AI 标识不归 React 管。** 它写在 HTML 外壳里，脚本出错或没加载时也在。
 - **没用 Vite。** Vite 8 依赖 lightningcss（MPL-2.0），不在允许的许可证里，所以直接用 esbuild。
-- **同意之前什么都不存、不发。** 本机数据最多留 7 天，撤回时先等服务端确认删除，再清本机。
+- **同意前不创建报名会话，不发送求职者信息。** 本机数据最多留 7 天，撤回时先等服务端确认删除，再清本机。
 - **样式和告知页内联进 HTML。** 首屏只要一个请求。
-- **切换语言。** 渠道参数和当前步骤随地址保留。浏览器禁止本地存储时，切换前会警告可能丢失进度。
+- **切换语言。** 渠道参数和当前步骤随地址保留。浏览器禁止本地存储时，切换前会警告可能丢失进度。有未发送的草稿时也会先提醒，已保存的聊天记录保留原文。

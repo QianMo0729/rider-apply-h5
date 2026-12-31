@@ -1,119 +1,148 @@
 # 验证记录
 
-每一步都写了命令、输入、预期和这次的实际结果，照着做就能复现。输入都是编造的数据。
+[English](VERIFICATION.en.md) · [逐条验收](ACCEPTANCE.md) · [截图](SCREENSHOTS.md)
 
-**没有用真手机。** 第 1 到 4 步在 Docker 里跑，第 5 步用 iOS 模拟器。
+报名 H5、模拟服务和各项断言以 [5b6c4a0](https://github.com/QianMo0729/rider-apply-h5/commit/5b6c4a0) 为准。以下 Docker、macOS 和停服记录使用该版本。[28ad8c2](https://github.com/QianMo0729/rider-apply-h5/commit/28ad8c2) 添加了可选的测试并发参数和 Swift 测试英文注释。iOS 模拟器的补充记录来自较早的双语版本，具体提交和复测过程见第 5 节。
 
-代码版本：第 1 到 4 步是提交 `7b565df`，之后只加了报告和截图。第 5 步是它前面的 `848f712`，两者只差说明文档和 `.dockerignore`，页面代码一样。
+姓名、号码、站点、对话和录音均为合成数据。没有连接生产业务系统，也没有使用实体手机、真实 Android 或微信客户端。
 
-## 1. 从全新克隆启动
+## 1. 从干净源码启动
 
-```bash
+```sh
 git clone https://github.com/QianMo0729/rider-apply-h5.git
 cd rider-apply-h5
-docker compose up --build --wait
-curl -s -o /dev/null -w '%{http_code}\n' 'http://localhost:8080/?source_channel=poster_metro_01'
-curl -s http://localhost:8000/healthz
+docker compose up --build -d --wait
+curl -fsS http://localhost:8080/healthz
+curl -fsS http://localhost:8000/healthz
 ```
 
-| 预期 | 实际 |
+预期 H5 和 mock 均为 `healthy`。实际从 Git 导出的干净副本在隔离的 Docker 环境中构建，默认 npm 和 PyPI 源、README 中的备用源分别启动成功。测试时把宿主机端口改成了 18088/18089 和 18087/18086，以下命令按仓库默认的 8080/8000 编写。
+
+| 测试内容 | 结果 |
 |---|---|
-| 两个服务都变成 Healthy | 都是 Healthy。三个镜像不用缓存从零构建用了 101 秒，启动 11 秒（基础镜像已提前下载，依赖包走 README 里的国内源） |
-| H5 返回 200 | 200 |
-| mock 返回 `{"status":"ok"}` | `{"status":"ok"}` |
+| `/?source_channel=poster_metro_01` 与 `/en/?source_channel=poster_metro_01` | 均为 HTTP 200，默认中文，英文页可直接打开 |
+| mock 的 `/`、`/en/`、`/docs`、`/en/docs`、`/en/openapi.json` | 二维码、两种语言的接口界面和英文契约均可访问 |
+| `/index.template.html` 和 `/en/index.template.html` | 两个配置模板都返回 404 |
 
-## 2. 全套自动化测试
+另用 `/en?source_channel=poster_metro_01` 验证省略末尾斜杠的入口。修复前 nginx 返回的绝对地址会丢弃映射端口，修复后返回 `302 Location: /en/?source_channel=poster_metro_01`，浏览器沿用原端口并收到 200。独立容器还验证了两种语言分别使用自己的公司名和热线时间，共用 `VOICE=off`。
 
-```bash
+## 2. 全套检查
+
+先保持上面的服务运行。在仓库根目录执行第一条命令即可在容器里测试。另两条是可选的本机复查命令，依赖安装步骤见 [README](../README.md)。
+
+```sh
 docker compose run --rm tests
+npm test
+npm run test:en
 ```
 
-| 预期 | 实际 |
-|---|---|
-| 退出码 0，最后写「全部通过」 | 退出码 0。全部通过：264 项通过，0 项失败，5 项跳过，用时 208 秒。跳过的是语音用例，Linux 版 WebKit 不能录音 |
-| 报告写到 `reports/TEST_REPORT.md` | 这次的报告是 [TEST_REPORT.md](TEST_REPORT.md) |
+| 环境 | 通过 | 失败 | 跳过 | 报告 |
+|---|---:|---:|---:|---|
+| Docker，nginx + FastAPI mock | 311 | 0 | 6 | [测试报告](TEST_REPORT.md) · [原始日志](evidence/docker/logs) |
+| macOS，Node 24.21.0 + Python 3.12.14，开发服务器提供构建产物 | 308 | 9 | 0 | [测试报告](evidence/macos/TEST_REPORT.md) · [原始日志](evidence/macos/logs) |
+| iPhone 17e 模拟器，iOS 27.0，以前的双语版本 | 8 | 1 | 0 | [首次运行](evidence/ios/RESULT.md) |
+| 同一模拟器环境，仅复测 150% 页面缩放 | 1 | 0 | 0 | [复测说明](evidence/ios/RESULT.md) · [截图](evidence/ios/safari.jpg) |
 
-同一套测试在 macOS 上用 `npm test` 跑：269 项全部通过，没有跳过，用时 76 秒，见[报告](evidence/macos/TEST_REPORT.md)。
+Docker 的 317 项包括 42 项单元测试、42 项契约测试、232 项浏览器测试和 1 项性能测试。验收表引用的 117 个不同用例都在容器内找到通过记录。Linux WebKit 缺少测试所需的录音能力，因此跳过 6 项。相同的 6 项在 macOS WebKit 全部通过。
 
-## 3. 断网 10 秒：真的把服务停掉
+本机执行 `npm run test:en`，与中文命令 `npm test` 运行同一套检查。Mac 在页面测试中途休眠。9 项并发的 WebKit 布局检查跨过了 15 分钟以上的休眠间隔，都未在原有时限内完成。同版容器中的这 9 项全部通过。本机之后的复跑遇到页面关闭和超时，降低并发后一次单浏览器复测也在首项超时。下表只对照上述两份同版完整报告，保留各自的失败和跳过状态。
 
-先在 http://localhost:8080 报名到一半，填好称呼和出生年月（2/7）。然后：
+### 跨环境逐项核对
 
-```bash
+[浏览器结果明细](evidence/browser-results.json)按 Playwright 用例编号和浏览器项目共同匹配，也核对了文件名和完整标题。每项保留原始标题、英文说明、两次结果和耗时。所有 232 项至少在一个环境通过。
+
+| Docker | macOS | 浏览器用例数 |
+|---|---|---:|
+| 通过 | 通过 | 217 |
+| 通过 | 失败或超时 | 9 |
+| 跳过 | 通过 | 6 |
+
+如需复核，分别保存两次完整运行生成的 `reports/` 目录，执行以下命令。[对照脚本](compare-browsers.mjs)遇到用例不匹配或任一项在两边都没有通过记录时会以非零状态退出。
+
+```sh
+node docs/compare-browsers.mjs docker-reports mac-reports > browser-results.json
+```
+
+### 录音与语音识别
+
+录制和上传走应用的真实代码路径。测试音源由程序生成，识别文字由 mock 返回。
+
+复测时，Mac 休眠曾令 Web Audio 合成音源只产生文件头，服务端按原有的 800 字节下限拒收了四次上传，限速和布局检查也曾在休眠期间超时。现在 Chromium 测试使用静音输出，WebKit 使用 Playwright 的虚拟麦克风。两种语言都检查实际上传的 `Content-Length` 和识别结果，应用内的录制逻辑及服务端门槛保持原样。
+
+[依赖检查](DEPENDENCIES.md)核对了 80 个包。FastAPI 模拟服务的 `typing-extensions`（PSF-2.0）是已披露的例外，仍需发单方确认。
+
+### 大字号下的按钮位置
+
+旧版在 390 像素英文页和 414 像素中文页模拟微信文字放大到 150% 时，滚动提示消失后，确认区会移动 51 个 CSS 像素。一次自动化点击「不取消」时误取消了合成预约。现在提示原位切换为「回到顶部」，保留该行高度。
+
+[逐屏检查](../tests/e2e/layout.spec.ts)记录「不取消」和「先不删」按钮的中心坐标。页面需要滚动且有提示时，要求提示切换后按钮纵向偏移不超过 1 个 CSS 像素，原点击坐标仍命中同一按钮。保留操作后再核对服务端记录，并确认没有发出取消或撤回请求。主动确认取消和删除另有检查。
+
+### 两个异常场景
+
+年龄更正检查属于接口测试。修改出生年月后未满 18 岁时，旧版对英文请求返回中文。修正后返回 409 `minor_not_eligible`，英文说明包含年龄要求和 24 小时删除期限。
+
+另有一项[独立的模拟服务检查](https://github.com/QianMo0729/rider-apply-h5/blob/main/mock/tests/test_errors.py)，不计入 317 项。先在本机运行 `npm test` 或 `npm run test:en` 安装 Python 依赖，再从仓库根目录执行以下命令。它只在进程内的测试应用抛出异常，演示服务不开放触发错误的接口。
+
+```sh
+(cd mock && .venv/bin/python -m unittest discover -s tests)
+```
+
+实测 1 项通过。此前未处理异常会丢失语言设置，英文请求也收到中文。修正后中英文请求各自收到相应的 500 提示，未指定语言时默认中文。响应包含 `Content-Language` 和 `Vary: Accept-Language`，不会把内部错误详情返回给申请人。
+
+### 两种语言的首屏
+
+Chromium 使用网络限速和 4 倍 CPU 降速。每组 5 次冷启动。以下取自 [macOS 数据](evidence/macos/performance.json)，单位为毫秒，记录中位数和最慢一次。另附 [Docker 数据](evidence/docker/performance.json)。
+
+| 语言和网络 | 首次出现内容 | 最大内容出现 | 可以操作 |
+|---|---|---|---|
+| 中文 Fast 4G | 240 / 388 | 240 / 388 | 495 / 562 |
+| 英文 Fast 4G | 224 / 228 | 224 / 228 | 492 / 496 |
+| 中文 Slow 4G | 664 / 672 | 664 / 672 | 1741 / 1742 |
+| 英文 Slow 4G | 644 / 660 | 644 / 660 | 1738 / 1739 |
+
+两档网络的最大内容出现时间和 Fast 4G 可操作时间均按最慢一次不超过 2 秒验收。Docker 中两档网络的最大内容最迟在 972 毫秒出现。Slow 4G 下从导航到可以操作的最慢时间为中文 2,109 毫秒、英文 2,096 毫秒，这一项与首屏显示分开记录。本地测试未经过公网 DNS、TLS 和移动运营商网络，不能代替上线后的真机测速。
+
+## 3. 停掉 H5 持续 12 秒
+
+让 mock 一直运行。在 Chromium 和 WebKit 中分别打开中文和英文报名，使用不同渠道。同意后依次填写「王小明」或 `Sam`、`1991-05`，停在 2/7。
+
+```sh
 docker compose stop h5
-# 在页面上发一句「东湖街道」，等 12 秒
+# 在网页上提交「东湖街道」或 East Lake，保持服务停止至少 12 秒
 docker compose start h5
 ```
 
-| 预期 | 实际（Chromium 和 WebKit 结果一样，停了 12.1 秒） |
-|---|---|
-| 出现「网络断了，已填的都在。连上后自动继续。」 | 出现，进度还是 2/7 |
-| 「东湖街道」下面写「还没发出，连上网自动发」 | 是 |
-| 服务恢复后提示消失，那句话自动发出，进度变成 3/7 | 恢复后 3.3 秒完成 |
-| 那句话只有一条，之前的对话都在 | 是 |
+实测从停止完成到发出启动命令间隔 12.002 秒。四个会话都显示等待发送，进度保持 2/7。通过 mock 的副本接口核对，停机时待发地区出现 0 次。恢复后四个页面都到达 3/7。会话编号、姓名、出生年月、来源渠道保持不变，服务端记录各有且只有一条地区回答。重启 mock 会清空内存记录，本项仅停止 H5。
 
-## 4. 直接调接口
+## 4. 直接验证接口
 
-整段粘贴到终端就能跑。它访问的是 H5 对外的地址，和手机一样经过 nginx。
+在本机 Docker 演示环境启动后，用 Node 24 执行[独立示例](check-demo.mjs)。无需安装 npm 依赖。脚本使用不同测试空间，各自创建合成报名，只撤回自己刚创建的记录。请勿连接生产服务。
 
-```bash
-API=http://localhost:8080/api/v1
-NOW=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-post() { curl -s -X POST "$API$1" -H 'Content-Type: application/json' -H "Authorization: Bearer $TOKEN" -d "$2"; echo; }
-pick() { sed -E "s/.*\"$1\":\"([^\"]+)\".*/\1/"; }
-WHO="\"consent_version\":\"1.0.0\",\"consent_at\":\"$NOW\",\"source_channel\":\"poster_metro_01\""
-
-post /agent/sessions '{}'
-CONSENT=$(post /consents "{$WHO}" | pick consent_id)
-SESSION=$(post /agent/sessions "{\"consent_id\":\"$CONSENT\",$WHO}")
-TOKEN=$(echo "$SESSION" | pick session_token)
-ID=$(echo "$SESSION" | pick session_id)
-
-say() { post "/agent/sessions/$ID/messages" "{\"text\":\"$1\"}"; }
-say '我叫王小明，1991年5月，想做全职'
-say '要交押金吗'
-say '你们老板是谁'
-say '东湖街道'
-say '有'
-say '马上可以'
-say '1 到 3 年'
-curl -s "$API/candidates/me" -H "Authorization: Bearer $TOKEN"; echo
-post /vault/detokenize '{"token":"tok_name_x","reason":"test"}'
-post /consents/withdraw
-curl -s "$API/candidates/me" -H "Authorization: Bearer $TOKEN"; echo
+```sh
+node docs/check-demo.mjs
+node docs/check-demo.mjs --en
 ```
 
-| 输入 | 预期 | 实际 |
-|---|---|---|
-| 不带同意记录就建会话 | 拒绝 | 403 `consent_required`「要先同意告知内容才能开始」 |
-| 我叫王小明，1991年5月，想做全职 | 一句话记下 3 项 | 3/7，称呼显示「王\*\*」，接着问区域 |
-| 要交押金吗 | 带出处回答，进度不变 | 「不收押金……〔出处：《装备与押金说明（示例）》v2.0〕」，3/7 |
-| 你们老板是谁 | 没有依据就不答，转人工 | 「这个问题我没查到依据，不能乱说」，`actions` 是 `handoff`，3/7 |
-| 东湖街道、有、马上可以、1 到 3 年 | 逐项加到 7/7 | 4/7、5/7、6/7、7/7，最后问要不要约面试 |
-| 查看我的信息 | 只有令牌和打码后的姓名 | `name_token` 是 `tok_name_…`，`masked.name` 是「王\*\*」 |
-| 用求职者令牌还原明文 | 拒绝 | 403 `forbidden`「没有权限」 |
-| 撤回同意 | 全部删除，给回执 | 回执 `DEL-D3BC075A`，删除了报名信息、对话记录、面试预约、同意记录 |
-| 撤回后再查看 | 令牌失效 | 401 `session_revoked`「授权已撤回，信息已删除」 |
-
-换成真实服务后用的契约测试，这次也对着 nginx 跑了一遍（`API_ORIGIN=http://localhost:8080 CONTRACT_REAL=1 npm run test:contract`）：37 条通过，2 条只对 mock 有意义的跳过。
-
-## 5. 真实的 iOS Safari（模拟器）
-
-要一台装了 Xcode 的 Mac。
-
-```bash
-npm ci
-npm run test:ios
-```
-
-| 预期 | 实际 |
+| 输入或操作 | 预期及实测（两种语言都通过） |
 |---|---|
-| 退出码 0，每个用例都是 ✓ | 退出码 0，8 个用例都是 ✓，见[结果](evidence/ios/RESULT.md)和[照片](evidence/ios/safari.jpg) |
+| 无同意记录直接建会话 | 403 `consent_required`，按当前语言解释 |
+| 同意并提交「我叫王小明，1991年5月，想做全职」或 `My name is Alex, May 1991, full-time` | 3/7，渠道、同意时间和对应语言版本正确 |
+| 问是否交押金，再问公司所有者 | 首个回答有 v2.0 依据，第二个返回 `handoff`，进度仍为 3/7 |
+| 地区、车辆、到岗时间、经验 | 依次 4/7、5/7、6/7、7/7 |
+| 查看资料，尝试用求职者身份还原令牌 | 姓名显示 `王**` 或 `A**`，还原被拒绝并返回 403 |
+| 预约最近站点 | 东湖一站或 East Lake Station，状态 `booked` |
+| 撤回后再查看 | 收到删除回执，旧令牌返回 401 `session_revoked` |
 
-真实 Safari 查出过五个电脑浏览器上看不到的问题，都已修好并加了自动检查：
+另执行 `API_ORIGIN=http://localhost:8080 CONTRACT_REAL=1 npm run test:contract`，经 nginx 访问本地 mock，37 项通过、0 项失败、5 项仅适用于 mock 的检查按配置跳过。真实服务仍需按[对接说明](INTEGRATION.md)另行联调。
 
-- 页面放大到 150% 后，同意勾选框在屏幕外，滑不到。
-- 打开着的页面再放大，同意的文字压到按钮上。
-- 键盘开着时点「发送」，页面先动了一下，第一下点空。
-- 在 iPhone「设置」里把文字调大，页面不跟着变。
-- 文字调大后，对话里有一半快捷回答在屏幕外，也没有提示。
+## 5. iOS 模拟器
+
+Mac 安装 Xcode 和 iOS 模拟器运行时后执行 `npm run test:ios`。脚本创建一次性设备，调用系统 Safari，结束后删除设备。英文用例从中文入口切到英文，完成 7 项报名、政策问答、预约、查看资料和撤回。中文用例覆盖键盘、系统菜单、横屏、下载、拒绝麦克风、断网重开和放大字号。模拟器实测断网 11 秒，关闭再打开 Safari 后保留进度并补发消息。
+
+[c81d8be](https://github.com/QianMo0729/rider-apply-h5/commit/c81d8be) 的首次运行有 8 项通过。主机休眠期间，150% 页面缩放检查在模拟点击时超时。在 [f00a2c7](https://github.com/QianMo0729/rider-apply-h5/commit/f00a2c7) 上执行 `npm run test:ios -- PageZoomTests` 后，该项通过。这两次运行之间仅调整了 nginx 的英文短链接和相应的浏览器测试，模拟器使用的前端和测试脚本相同。截图和 9 项结果均来自这两次运行。之后的确认按钮位置和异常语言修正由本次容器测试覆盖，未在 iOS 模拟器上重新完成全套验收。
+
+[英文流程截图](evidence/ios/safari-en.jpg) · [模拟器测试结果](evidence/ios/RESULT.md) · [真机待验清单](ACCEPTANCE.md)
+
+## 6. 复现报告
+
+每次完整测试都会重建 `reports/`。若要保留多次结果，在开始下一轮前执行对应的 `npm run evidence -- docker`、`npm run evidence -- macos` 或 `npm run evidence -- ios`。该命令将本次结果复制到文档目录。原始输出保留测试使用的语言，报告提供中英文对照。完成后执行 `docker compose down` 关闭本地演示服务。

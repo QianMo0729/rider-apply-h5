@@ -1,6 +1,10 @@
 # 截图
 
-图片由自动化测试拍下，没有修过。WebKit 模拟 iPhone Safari，Chromium 模拟安卓 Chrome。**都不是真手机拍的。**
+[English screenshots](SCREENSHOTS.en.md) · [英文关键画面](evidence/cover-en.jpg)
+
+图片由自动化测试拍下，仅缩放拼图。WebKit 模拟 iPhone Safari，Chromium 模拟安卓 Chrome。**都不是真手机拍的。**
+
+两种语言的布局和流程截图来自 [5b6c4a0](https://github.com/QianMo0729/rider-apply-h5/commit/5b6c4a0) 的容器验收，其中 WebKit 流程图的第 50 和 51 张语音截图取自相同版本的 macOS 测试。图册使用 Core Graphics 排版，保留截图内容。独立的 iOS 模拟器图册来自较早的双语版本，具体提交见[模拟器结果](evidence/ios/RESULT.md)。
 
 ## 报名全流程和各种状态
 
@@ -12,7 +16,7 @@ Chromium 的同一组画面：[打开](evidence/screens/chromium-journey.jpg)
 
 ## 真实的 iOS Safari
 
-iOS 模拟器里系统自带的 Safari，键盘、年份菜单、下载和麦克风的询问都是系统画的。40 开头是 100% 字号，50 开头是 Safari 页面缩放 150%，60 开头是微信那种 150%，70 开头是在 iPhone「设置」里把文字调大，页面跟着放大到 150%。结果见 [RESULT.md](evidence/ios/RESULT.md)。
+iOS 模拟器里系统自带的 Safari，键盘、年份菜单、下载和麦克风的询问都是系统画的。40 开头是 100% 字号，50 开头是 Safari 页面缩放 150%，60 开头是微信那种 150%，70 开头是在 iPhone「设置」里把文字调大，页面跟着放大到 150%。英文报名的七张图另见[英文流程](evidence/ios/safari-en.jpg)。结果见 [RESULT.md](evidence/ios/RESULT.md) 和 [English](evidence/ios/RESULT.en.md)。
 
 ![iOS 模拟器里的 Safari](evidence/ios/safari.jpg)
 

@@ -1,6 +1,10 @@
 # 逐条验收表
 
+[English](ACCEPTANCE.en.md) · [验证记录](VERIFICATION.md) · [容器报告](TEST_REPORT.md) · [本机报告](evidence/macos/TEST_REPORT.md) · [模拟器结果](evidence/ios/RESULT.md)
+
 标准 0–7 有模拟环境的验证记录。仅交付 H5，小程序加分项未做。语音识别是模拟的，许可有一项例外待确认，真手机和真微信还没测，见最后两节。
+
+下表按 [Docker 完整报告](TEST_REPORT.md) 判定。该环境 311 项通过、0 项失败，6 项录音检查在 macOS 上通过。本机完整报告中 9 项布局检查跨过主机休眠时段，未通过。这 9 项在 Docker 中全部通过。见[两份结果逐项对照](evidence/browser-results.json)。模拟器的补充记录使用较早的双语版本。
 
 「通过」指有自动化用例，每次跑全套测试都会重新核对。`文件：用例名` 是用例在[测试报告](TEST_REPORT.md)里的名字。这里引用的用例只要有一条不存在或没通过，全套测试就算失败。
 
@@ -30,7 +34,7 @@
 
 ### 中英文一致性
 
-中文是默认语言。顶部语言按钮和两个独立入口使用同一个报名记录，已提交的对话保留原文。可查阅[英文接口说明](openapi.en.json)。
+中文是默认语言。顶部语言按钮和两个独立入口使用同一个报名记录，已提交的对话保留原文。可查阅[英文截图](SCREENSHOTS.en.md)和[英文接口说明](openapi.en.json)。
 
 | 项目 | 核验依据 |
 |---|---|
@@ -38,11 +42,13 @@
 | 切换前提醒，不保存草稿 | `languages：Switching languages warns about unsent data in both languages without saving a draft` |
 | 英文告知一屏可见，需主动同意 | `languages：English consent fits one screen and requires explicit agreement` |
 | 英文政策出处、预约、改约、更正、导出和删除 | `languages：English chat, cited policies, booking, correction, export and erasure` |
-| 年龄限制与立即删除 | `languages：English application stops on the age check and offers immediate erasure` |
+| 年龄限制与立即删除（包括更正出生年月后的英文提示，见下方并发接口检查） | `languages：English application stops on the age check and offers immediate erasure` |
 | 英文离线恢复、重发一次 | `languages：Offline in English › English shell reloads offline and retries a pending answer only once` |
 | 英文同样逐屏校验字号、触控和 AI 标识 | `layout：English *px *, 27 screens with AI notice and no clipping`（15 条） |
 | 英文模拟转写在发送前标明 | `voice：English voice input labels the mock transcript before the applicant sends it` |
 | 两份接口文档、二维码和并发语言隔离 | `契约：English and Chinese API references have identical paths, operations and schemas`<br>`契约：Channel QR pages preserve all three channel IDs in both languages`<br>`契约：Concurrent English and Chinese requests keep independent prompts, errors and transcripts` |
+
+大字号模式下，滚动提示在到达底部后原位切换为「回到顶部」。每次走查都会选择「不取消」和「先不删」，核对没有发出取消或撤回请求，服务端仍保留预约和报名。检查方法见[验证记录](VERIFICATION.md)。
 
 ## 二、任务范围
 

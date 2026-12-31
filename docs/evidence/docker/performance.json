@@ -1,79 +1,152 @@
 {
   "kind": "实验室模拟（Chromium 限速 + CPU 降速 4 倍），不是真机实测",
+  "kind_en": "Local Chromium emulation with network throttling and 4× CPU slowdown. No physical phone.",
   "limitMs": 2000,
   "runs": 5,
   "browser": "Chromium 161.0.8219.4",
   "machine": "linux arm64",
   "networks": {
     "Fast 4G": {
-      "transferKB": 92.9,
+      "transferKB": 97.6,
       "firstPaint": {
-        "median": 232,
-        "max": 256,
+        "median": 508,
+        "max": 636,
         "all": [
-          256,
-          228,
-          232,
-          236,
-          232
+          512,
+          480,
+          636,
+          508,
+          464
         ]
       },
       "largestPaint": {
-        "median": 232,
-        "max": 256,
+        "median": 508,
+        "max": 636,
         "all": [
-          256,
-          228,
-          232,
-          236,
-          232
+          512,
+          480,
+          636,
+          508,
+          464
         ]
       },
       "usable": {
-        "median": 487,
-        "max": 494,
+        "median": 801,
+        "max": 949,
         "all": [
-          480,
-          482,
-          487,
-          491,
-          494
+          802,
+          795,
+          949,
+          799,
+          801
+        ]
+      }
+    },
+    "EN Fast 4G": {
+      "transferKB": 97.3,
+      "firstPaint": {
+        "median": 380,
+        "max": 424,
+        "all": [
+          380,
+          364,
+          364,
+          388,
+          424
+        ]
+      },
+      "largestPaint": {
+        "median": 380,
+        "max": 424,
+        "all": [
+          380,
+          364,
+          364,
+          388,
+          424
+        ]
+      },
+      "usable": {
+        "median": 830,
+        "max": 979,
+        "all": [
+          979,
+          760,
+          830,
+          784,
+          833
         ]
       }
     },
     "Slow 4G": {
-      "transferKB": 92.9,
+      "transferKB": 97.6,
       "firstPaint": {
-        "median": 656,
-        "max": 668,
+        "median": 908,
+        "max": 972,
         "all": [
-          656,
-          668,
-          656,
-          628,
-          664
+          848,
+          972,
+          912,
+          908,
+          860
         ]
       },
       "largestPaint": {
-        "median": 656,
-        "max": 668,
+        "median": 908,
+        "max": 972,
         "all": [
-          656,
-          668,
-          656,
-          628,
-          664
+          848,
+          972,
+          912,
+          908,
+          860
         ]
       },
       "usable": {
-        "median": 1706,
-        "max": 1715,
+        "median": 2020,
+        "max": 2109,
         "all": [
-          1701,
-          1707,
-          1706,
-          1703,
-          1715
+          1996,
+          2109,
+          2020,
+          2048,
+          1973
+        ]
+      }
+    },
+    "EN Slow 4G": {
+      "transferKB": 97.3,
+      "firstPaint": {
+        "median": 800,
+        "max": 940,
+        "all": [
+          940,
+          800,
+          788,
+          784,
+          836
+        ]
+      },
+      "largestPaint": {
+        "median": 800,
+        "max": 940,
+        "all": [
+          940,
+          800,
+          788,
+          784,
+          836
+        ]
+      },
+      "usable": {
+        "median": 2018,
+        "max": 2096,
+        "all": [
+          2044,
+          2003,
+          2002,
+          2096,
+          2018
         ]
       }
     }

@@ -1,2 +1,0 @@
-$ mock/.venv/bin/python -m uvicorn app.main:app --app-dir mock --port 49779 --log-level warning
-

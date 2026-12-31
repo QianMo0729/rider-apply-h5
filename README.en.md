@@ -58,6 +58,26 @@ npm run test:en
 
 `npm test` runs the same suite with Chinese progress messages. Set `PYTHON` to the Python 3.12 executable if necessary. Set `PIP_INDEX_URL` to use a Python mirror. On macOS with Xcode and an iOS Simulator runtime, `npm run test:ios` runs Safari in a temporary simulator. Use `REPORT_LANG=en` for English command output, for example `REPORT_LANG=en npm run test:ios` or `REPORT_LANG=en npm run licenses`.
 
+On a busy machine, use `H5_TEST_WORKERS=3 npm run test:en` to limit concurrent browsers. With Compose, use `docker compose run --rm -e H5_TEST_WORKERS=2 tests`. The test set, timeouts and performance thresholds stay the same.
+
+## Evidence and documentation
+
+The [Docker run](docs/TEST_REPORT.en.md) passed 311 checks with zero failures and six skips. The recording checks skipped in Linux WebKit passed on macOS. Nine local layout checks failed during host sleep and passed in Docker. Both runs used the same revision. See the [individual outcomes](docs/evidence/browser-results.json) and the [verification record](docs/VERIFICATION.en.md).
+
+| What to check | English | 中文 |
+|---|---|---|
+| Acceptance criteria and on-device checklist | [Checklist](docs/ACCEPTANCE.en.md) | [逐条验收](docs/ACCEPTANCE.md) |
+| Reproduction steps and observed results | [Verification](docs/VERIFICATION.en.md) | [验证记录](docs/VERIFICATION.md) |
+| Container run | [Docker report](docs/TEST_REPORT.en.md) | [容器报告](docs/TEST_REPORT.md) |
+| Local browser run | [macOS report](docs/evidence/macos/TEST_REPORT.en.md) | [本机报告](docs/evidence/macos/TEST_REPORT.md) |
+| Safari in the iOS Simulator | [Safari results](docs/evidence/ios/RESULT.en.md) | [模拟器结果](docs/evidence/ios/RESULT.md) |
+| Screenshots at each width and scale | [Gallery](docs/SCREENSHOTS.en.md) | [截图](docs/SCREENSHOTS.md) |
+| Service and configuration guide | [Integration](docs/INTEGRATION.en.md) | [对接说明](docs/INTEGRATION.md) |
+| Source tree and maintenance | [Project structure](docs/STRUCTURE.en.md) | [项目结构](docs/STRUCTURE.md) |
+| Pinned packages and licenses | [Dependencies](docs/DEPENDENCIES.en.md) | [依赖清单](docs/DEPENDENCIES.md) |
+
+For a quick check with the local Docker demo running, use `node docs/check-demo.mjs --en` with Node 24. The [example](docs/check-demo.mjs) creates a synthetic application, validates the policy response and booking, then withdraws its own consent. It needs no npm packages.
+
 ## Scope and integration
 
 - The H5 uses React, TypeScript and esbuild. The FastAPI mock implements the Task 1, 3 and 5 interfaces used by the application. It uses synthetic records, in-memory state and rules. Restarting the mock clears its data.

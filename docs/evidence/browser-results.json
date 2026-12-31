@@ -1,0 +1,3490 @@
+{
+  "starts": {
+    "docker": "2026-12-31T19:40:13.988Z",
+    "macOS": "2026-12-31T18:21:30.552Z"
+  },
+  "total": 232,
+  "unverified": 0,
+  "cases": [
+    {
+      "id": "a3a10f2351dcc49e1cb9-4b8c376d3236d3ea49dd",
+      "project": "android",
+      "file": "booking.spec.ts",
+      "title": "改时间：旧时段释放，新时段占用，结果页更新",
+      "english": "Free the old time and update the confirmation after a time change",
+      "docker": {
+        "status": "passed",
+        "ms": 5947
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2506
+      }
+    },
+    {
+      "id": "a3a10f2351dcc49e1cb9-4b8c376d3236d3ea49dd",
+      "project": "iphone",
+      "file": "booking.spec.ts",
+      "title": "改时间：旧时段释放，新时段占用，结果页更新",
+      "english": "Free the old time and update the confirmation after a time change",
+      "docker": {
+        "status": "passed",
+        "ms": 5645
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2816
+      }
+    },
+    {
+      "id": "a3a10f2351dcc49e1cb9-461525c5a0a6046d3ddf",
+      "project": "android",
+      "file": "booking.spec.ts",
+      "title": "改约可以换到另一个站点",
+      "english": "Switch to a different station when rescheduling",
+      "docker": {
+        "status": "passed",
+        "ms": 5602
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2474
+      }
+    },
+    {
+      "id": "a3a10f2351dcc49e1cb9-461525c5a0a6046d3ddf",
+      "project": "iphone",
+      "file": "booking.spec.ts",
+      "title": "改约可以换到另一个站点",
+      "english": "Switch to a different station when rescheduling",
+      "docker": {
+        "status": "passed",
+        "ms": 5439
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2816
+      }
+    },
+    {
+      "id": "a3a10f2351dcc49e1cb9-a0abadd2f693c59caacd",
+      "project": "android",
+      "file": "booking.spec.ts",
+      "title": "取消要再确认一次；取消后名额释放，可以重新约",
+      "english": "Confirm cancellation, release capacity and allow another booking",
+      "docker": {
+        "status": "passed",
+        "ms": 6548
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2773
+      }
+    },
+    {
+      "id": "a3a10f2351dcc49e1cb9-a0abadd2f693c59caacd",
+      "project": "iphone",
+      "file": "booking.spec.ts",
+      "title": "取消要再确认一次；取消后名额释放，可以重新约",
+      "english": "Confirm cancellation, release capacity and allow another booking",
+      "docker": {
+        "status": "passed",
+        "ms": 5592
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 3147
+      }
+    },
+    {
+      "id": "a3a10f2351dcc49e1cb9-f8ea7fc018b54856e76e",
+      "project": "android",
+      "file": "booking.spec.ts",
+      "title": "连点两下只约一次",
+      "english": "Deduplicate a double tap on the booking button",
+      "docker": {
+        "status": "passed",
+        "ms": 4351
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2023
+      }
+    },
+    {
+      "id": "a3a10f2351dcc49e1cb9-f8ea7fc018b54856e76e",
+      "project": "iphone",
+      "file": "booking.spec.ts",
+      "title": "连点两下只约一次",
+      "english": "Deduplicate a double tap on the booking button",
+      "docker": {
+        "status": "passed",
+        "ms": 3915
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2341
+      }
+    },
+    {
+      "id": "a3a10f2351dcc49e1cb9-229badd46b982033b826",
+      "project": "android",
+      "file": "booking.spec.ts",
+      "title": "预约成功但回复丢了：自动重试拿到同一个预约，不会约两次",
+      "english": "Recover the same booking after losing a successful reply",
+      "docker": {
+        "status": "passed",
+        "ms": 5335
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2724
+      }
+    },
+    {
+      "id": "a3a10f2351dcc49e1cb9-229badd46b982033b826",
+      "project": "iphone",
+      "file": "booking.spec.ts",
+      "title": "预约成功但回复丢了：自动重试拿到同一个预约，不会约两次",
+      "english": "Recover the same booking after losing a successful reply",
+      "docker": {
+        "status": "passed",
+        "ms": 4953
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 3101
+      }
+    },
+    {
+      "id": "a3a10f2351dcc49e1cb9-be5ca83a030de83d55c5",
+      "project": "android",
+      "file": "booking.spec.ts",
+      "title": "选中的时间被别人约满：说明原因、刷新时段、可以改选",
+      "english": "Explain a newly full time slot and refresh the alternatives",
+      "docker": {
+        "status": "passed",
+        "ms": 8589
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 3141
+      }
+    },
+    {
+      "id": "a3a10f2351dcc49e1cb9-be5ca83a030de83d55c5",
+      "project": "iphone",
+      "file": "booking.spec.ts",
+      "title": "选中的时间被别人约满：说明原因、刷新时段、可以改选",
+      "english": "Explain a newly full time slot and refresh the alternatives",
+      "docker": {
+        "status": "passed",
+        "ms": 7723
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 3556
+      }
+    },
+    {
+      "id": "a3a10f2351dcc49e1cb9-b31df53c9ba56a473063",
+      "project": "android",
+      "file": "booking.spec.ts",
+      "title": "没选时间就点提交，会提示先选",
+      "english": "Require a time before submitting a booking",
+      "docker": {
+        "status": "passed",
+        "ms": 3717
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1836
+      }
+    },
+    {
+      "id": "a3a10f2351dcc49e1cb9-b31df53c9ba56a473063",
+      "project": "iphone",
+      "file": "booking.spec.ts",
+      "title": "没选时间就点提交，会提示先选",
+      "english": "Require a time before submitting a booking",
+      "docker": {
+        "status": "passed",
+        "ms": 3316
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2406
+      }
+    },
+    {
+      "id": "a3a10f2351dcc49e1cb9-5f87e965c4fe28d892fc",
+      "project": "android",
+      "file": "booking.spec.ts",
+      "title": "7 项没填完时，直接打开预约页也约不了",
+      "english": "Block direct booking until all seven answers are complete",
+      "docker": {
+        "status": "passed",
+        "ms": 1975
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1237
+      }
+    },
+    {
+      "id": "a3a10f2351dcc49e1cb9-5f87e965c4fe28d892fc",
+      "project": "iphone",
+      "file": "booking.spec.ts",
+      "title": "7 项没填完时，直接打开预约页也约不了",
+      "english": "Block direct booking until all seven answers are complete",
+      "docker": {
+        "status": "passed",
+        "ms": 1688
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1303
+      }
+    },
+    {
+      "id": "a3a10f2351dcc49e1cb9-a98db69acc681a1c9562",
+      "project": "android",
+      "file": "booking.spec.ts",
+      "title": "站点加载失败可以重试；附近没站点时可以问人工，或换个区域重新找",
+      "english": "Retry station loading or change areas and ask staff if none are available",
+      "docker": {
+        "status": "passed",
+        "ms": 4752
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2257
+      }
+    },
+    {
+      "id": "a3a10f2351dcc49e1cb9-a98db69acc681a1c9562",
+      "project": "iphone",
+      "file": "booking.spec.ts",
+      "title": "站点加载失败可以重试；附近没站点时可以问人工，或换个区域重新找",
+      "english": "Retry station loading or change areas and ask staff if none are available",
+      "docker": {
+        "status": "passed",
+        "ms": 4012
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2145
+      }
+    },
+    {
+      "id": "306c8654303d07df1d26-2a4f66931319a3d3419d",
+      "project": "android",
+      "file": "buttons.spec.ts",
+      "title": "对话页的按钮都通到该去的页面，返回后对话还在",
+      "english": "Keep the chat intact across navigation",
+      "docker": {
+        "status": "passed",
+        "ms": 2217
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1045
+      }
+    },
+    {
+      "id": "306c8654303d07df1d26-2a4f66931319a3d3419d",
+      "project": "iphone",
+      "file": "buttons.spec.ts",
+      "title": "对话页的按钮都通到该去的页面，返回后对话还在",
+      "english": "Keep the chat intact across navigation",
+      "docker": {
+        "status": "passed",
+        "ms": 1640
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1541
+      }
+    },
+    {
+      "id": "306c8654303d07df1d26-2572de91b114aea799d0",
+      "project": "android",
+      "file": "buttons.spec.ts",
+      "title": "我的信息页：没填的都能去填，其他按钮都通到该去的页面",
+      "english": "Open missing fields and data controls from My info",
+      "docker": {
+        "status": "passed",
+        "ms": 3123
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1899
+      }
+    },
+    {
+      "id": "306c8654303d07df1d26-2572de91b114aea799d0",
+      "project": "iphone",
+      "file": "buttons.spec.ts",
+      "title": "我的信息页：没填的都能去填，其他按钮都通到该去的页面",
+      "english": "Open missing fields and data controls from My info",
+      "docker": {
+        "status": "passed",
+        "ms": 2080
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2923
+      }
+    },
+    {
+      "id": "306c8654303d07df1d26-cd53ff552b24984be835",
+      "project": "android",
+      "file": "buttons.spec.ts",
+      "title": "预约后的按钮：导航、打给站长、复制地址、查看安排都有效",
+      "english": "Check directions, relay number, copy address and interview buttons",
+      "docker": {
+        "status": "passed",
+        "ms": 4456
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1811
+      }
+    },
+    {
+      "id": "306c8654303d07df1d26-cd53ff552b24984be835",
+      "project": "iphone",
+      "file": "buttons.spec.ts",
+      "title": "预约后的按钮：导航、打给站长、复制地址、查看安排都有效",
+      "english": "Check directions, relay number, copy address and interview buttons",
+      "docker": {
+        "status": "passed",
+        "ms": 3725
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 3225
+      }
+    },
+    {
+      "id": "c3655b771a06a90fa845-be55a1650f4bafc9fad5",
+      "project": "android",
+      "file": "consent.spec.ts",
+      "title": "告知同意 › 没勾选同意不能开始，直接打开内页也会回到告知页",
+      "english": "Require agreement and redirect protected links to the notice",
+      "docker": {
+        "status": "passed",
+        "ms": 411
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 225
+      }
+    },
+    {
+      "id": "c3655b771a06a90fa845-be55a1650f4bafc9fad5",
+      "project": "iphone",
+      "file": "consent.spec.ts",
+      "title": "告知同意 › 没勾选同意不能开始，直接打开内页也会回到告知页",
+      "english": "Require agreement and redirect protected links to the notice",
+      "docker": {
+        "status": "passed",
+        "ms": 257
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 648
+      }
+    },
+    {
+      "id": "c3655b771a06a90fa845-6b803e65afd20e409c71",
+      "project": "android",
+      "file": "consent.spec.ts",
+      "title": "告知同意 › 勾选后又取消，仍然不能开始",
+      "english": "Block submission after unchecking consent",
+      "docker": {
+        "status": "passed",
+        "ms": 497
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 277
+      }
+    },
+    {
+      "id": "c3655b771a06a90fa845-6b803e65afd20e409c71",
+      "project": "iphone",
+      "file": "consent.spec.ts",
+      "title": "告知同意 › 勾选后又取消，仍然不能开始",
+      "english": "Block submission after unchecking consent",
+      "docker": {
+        "status": "passed",
+        "ms": 255
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 722
+      }
+    },
+    {
+      "id": "c3655b771a06a90fa845-301f2c447dfa147da679",
+      "project": "android",
+      "file": "consent.spec.ts",
+      "title": "告知同意 › 一屏讲清收集什么、不收集什么、用途、保存期限、权利",
+      "english": "Fit the five privacy disclosures on one screen",
+      "docker": {
+        "status": "passed",
+        "ms": 828
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 479
+      }
+    },
+    {
+      "id": "c3655b771a06a90fa845-301f2c447dfa147da679",
+      "project": "iphone",
+      "file": "consent.spec.ts",
+      "title": "告知同意 › 一屏讲清收集什么、不收集什么、用途、保存期限、权利",
+      "english": "Fit the five privacy disclosures on one screen",
+      "docker": {
+        "status": "passed",
+        "ms": 509
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1515
+      }
+    },
+    {
+      "id": "c3655b771a06a90fa845-c8a44405d2176db8ef92",
+      "project": "android",
+      "file": "consent.spec.ts",
+      "title": "告知同意 › 同意版本、时间、渠道按契约提交，与服务端记录和页面显示一致",
+      "english": "Match notice version, time and channel across screen, request and server",
+      "docker": {
+        "status": "passed",
+        "ms": 1685
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 634
+      }
+    },
+    {
+      "id": "c3655b771a06a90fa845-c8a44405d2176db8ef92",
+      "project": "iphone",
+      "file": "consent.spec.ts",
+      "title": "告知同意 › 同意版本、时间、渠道按契约提交，与服务端记录和页面显示一致",
+      "english": "Match notice version, time and channel across screen, request and server",
+      "docker": {
+        "status": "passed",
+        "ms": 1344
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1413
+      }
+    },
+    {
+      "id": "c3655b771a06a90fa845-55a1a64b05bece2888b1",
+      "project": "android",
+      "file": "consent.spec.ts",
+      "title": "告知同意 › 不同意有出口：可以打电话，什么都不收集，也能回来",
+      "english": "Allow a call after declining without collecting data",
+      "docker": {
+        "status": "passed",
+        "ms": 463
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 272
+      }
+    },
+    {
+      "id": "c3655b771a06a90fa845-55a1a64b05bece2888b1",
+      "project": "iphone",
+      "file": "consent.spec.ts",
+      "title": "告知同意 › 不同意有出口：可以打电话，什么都不收集，也能回来",
+      "english": "Allow a call after declining without collecting data",
+      "docker": {
+        "status": "passed",
+        "ms": 295
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 948
+      }
+    },
+    {
+      "id": "c3655b771a06a90fa845-4e097f30fbc8fa354f7b",
+      "project": "android",
+      "file": "consent.spec.ts",
+      "title": "告知同意 › 渠道参数缺失或被改坏时按 direct 记录，不影响报名",
+      "english": "Use direct for missing or invalid channel codes",
+      "docker": {
+        "status": "passed",
+        "ms": 1211
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 542
+      }
+    },
+    {
+      "id": "c3655b771a06a90fa845-4e097f30fbc8fa354f7b",
+      "project": "iphone",
+      "file": "consent.spec.ts",
+      "title": "告知同意 › 渠道参数缺失或被改坏时按 direct 记录，不影响报名",
+      "english": "Use direct for missing or invalid channel codes",
+      "docker": {
+        "status": "passed",
+        "ms": 1044
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1212
+      }
+    },
+    {
+      "id": "c3655b771a06a90fa845-138dee74abfa44b915cd",
+      "project": "android",
+      "file": "consent.spec.ts",
+      "title": "告知同意 › 告知内容已更新时不能用旧版本开始",
+      "english": "Reject an outdated consent version",
+      "docker": {
+        "status": "passed",
+        "ms": 472
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 294
+      }
+    },
+    {
+      "id": "c3655b771a06a90fa845-138dee74abfa44b915cd",
+      "project": "iphone",
+      "file": "consent.spec.ts",
+      "title": "告知同意 › 告知内容已更新时不能用旧版本开始",
+      "english": "Reject an outdated consent version",
+      "docker": {
+        "status": "passed",
+        "ms": 256
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1047
+      }
+    },
+    {
+      "id": "c3655b771a06a90fa845-eb492ee58303f420371b",
+      "project": "android",
+      "file": "consent.spec.ts",
+      "title": "告知同意 › 开始时没网：提示后可以重试，同意时间仍是第一次点击的时间",
+      "english": "Retry an offline start with the original consent time",
+      "docker": {
+        "status": "passed",
+        "ms": 3175
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2398
+      }
+    },
+    {
+      "id": "c3655b771a06a90fa845-eb492ee58303f420371b",
+      "project": "iphone",
+      "file": "consent.spec.ts",
+      "title": "告知同意 › 开始时没网：提示后可以重试，同意时间仍是第一次点击的时间",
+      "english": "Retry an offline start with the original consent time",
+      "docker": {
+        "status": "passed",
+        "ms": 2962
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 3058
+      }
+    },
+    {
+      "id": "c3655b771a06a90fa845-dbfd3fc775b404961eef",
+      "project": "android",
+      "file": "consent.spec.ts",
+      "title": "脚本没加载出来时 › 仍能看到 AI 标识、告知内容和电话",
+      "english": "Show the AI notice, consent and hotline when JavaScript is disabled",
+      "docker": {
+        "status": "passed",
+        "ms": 287
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 164
+      }
+    },
+    {
+      "id": "c3655b771a06a90fa845-dbfd3fc775b404961eef",
+      "project": "iphone",
+      "file": "consent.spec.ts",
+      "title": "脚本没加载出来时 › 仍能看到 AI 标识、告知内容和电话",
+      "english": "Show the AI notice, consent and hotline when JavaScript is disabled",
+      "docker": {
+        "status": "passed",
+        "ms": 201
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 769
+      }
+    },
+    {
+      "id": "2c69674198c4542748c6-1055a6a6f47db43a787b",
+      "project": "android",
+      "file": "errors.spec.ts",
+      "title": "服务出错：自动重试后仍失败，保留原话并可点击重发",
+      "english": "Preserve the message and offer manual retry after service failures",
+      "docker": {
+        "status": "passed",
+        "ms": 5220
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 4076
+      }
+    },
+    {
+      "id": "2c69674198c4542748c6-1055a6a6f47db43a787b",
+      "project": "iphone",
+      "file": "errors.spec.ts",
+      "title": "服务出错：自动重试后仍失败，保留原话并可点击重发",
+      "english": "Preserve the message and offer manual retry after service failures",
+      "docker": {
+        "status": "passed",
+        "ms": 4989
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 4871
+      }
+    },
+    {
+      "id": "2c69674198c4542748c6-5af932d5822ed39a68e7",
+      "project": "android",
+      "file": "errors.spec.ts",
+      "title": "登录失效：清掉本机记录，说明原因，可以重新报名",
+      "english": "Explain expired access, clear local records and allow a new application",
+      "docker": {
+        "status": "passed",
+        "ms": 2162
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 738
+      }
+    },
+    {
+      "id": "2c69674198c4542748c6-5af932d5822ed39a68e7",
+      "project": "iphone",
+      "file": "errors.spec.ts",
+      "title": "登录失效：清掉本机记录，说明原因，可以重新报名",
+      "english": "Explain expired access, clear local records and allow a new application",
+      "docker": {
+        "status": "passed",
+        "ms": 1375
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1353
+      }
+    },
+    {
+      "id": "2c69674198c4542748c6-1f13d64631c657664d30",
+      "project": "android",
+      "file": "errors.spec.ts",
+      "title": "身份证号、银行卡号、手机号在手机上就隐去，不发出、不保存",
+      "english": "Remove ID, bank card and phone numbers before storage or transmission",
+      "docker": {
+        "status": "passed",
+        "ms": 1985
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 809
+      }
+    },
+    {
+      "id": "2c69674198c4542748c6-1f13d64631c657664d30",
+      "project": "iphone",
+      "file": "errors.spec.ts",
+      "title": "身份证号、银行卡号、手机号在手机上就隐去，不发出、不保存",
+      "english": "Remove ID, bank card and phone numbers before storage or transmission",
+      "docker": {
+        "status": "passed",
+        "ms": 1675
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1434
+      }
+    },
+    {
+      "id": "2c69674198c4542748c6-9659358d911001516a56",
+      "project": "android",
+      "file": "errors.spec.ts",
+      "title": "看不懂的回答会再问一次；怪异输入原样显示，不会被执行",
+      "english": "Clarify unknown answers and render unusual input as plain text",
+      "docker": {
+        "status": "passed",
+        "ms": 2873
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1063
+      }
+    },
+    {
+      "id": "2c69674198c4542748c6-9659358d911001516a56",
+      "project": "iphone",
+      "file": "errors.spec.ts",
+      "title": "看不懂的回答会再问一次；怪异输入原样显示，不会被执行",
+      "english": "Clarify unknown answers and render unusual input as plain text",
+      "docker": {
+        "status": "passed",
+        "ms": 2651
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1801
+      }
+    },
+    {
+      "id": "2c69674198c4542748c6-b73e18363995968823a1",
+      "project": "android",
+      "file": "errors.spec.ts",
+      "title": "连点快捷回答只发一次",
+      "english": "Ignore double taps on quick answers",
+      "docker": {
+        "status": "passed",
+        "ms": 2437
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 923
+      }
+    },
+    {
+      "id": "2c69674198c4542748c6-b73e18363995968823a1",
+      "project": "iphone",
+      "file": "errors.spec.ts",
+      "title": "连点快捷回答只发一次",
+      "english": "Ignore double taps on quick answers",
+      "docker": {
+        "status": "passed",
+        "ms": 2300
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1447
+      }
+    },
+    {
+      "id": "2c69674198c4542748c6-00a369d81603c5d59ef4",
+      "project": "android",
+      "file": "errors.spec.ts",
+      "title": "连点开始报名只建一个会话",
+      "english": "Create only one session after repeated start taps",
+      "docker": {
+        "status": "passed",
+        "ms": 1296
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 515
+      }
+    },
+    {
+      "id": "2c69674198c4542748c6-00a369d81603c5d59ef4",
+      "project": "iphone",
+      "file": "errors.spec.ts",
+      "title": "连点开始报名只建一个会话",
+      "english": "Create only one session after repeated start taps",
+      "docker": {
+        "status": "passed",
+        "ms": 1255
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 897
+      }
+    },
+    {
+      "id": "2c69674198c4542748c6-c37a3d7b0bee8da82792",
+      "project": "android",
+      "file": "errors.spec.ts",
+      "title": "本机记录损坏时重新开始，不会卡死在错误页",
+      "english": "Recover from a corrupt local record",
+      "docker": {
+        "status": "passed",
+        "ms": 720
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 284
+      }
+    },
+    {
+      "id": "2c69674198c4542748c6-c37a3d7b0bee8da82792",
+      "project": "iphone",
+      "file": "errors.spec.ts",
+      "title": "本机记录损坏时重新开始，不会卡死在错误页",
+      "english": "Recover from a corrupt local record",
+      "docker": {
+        "status": "passed",
+        "ms": 676
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1039
+      }
+    },
+    {
+      "id": "2c69674198c4542748c6-2e8cddbcc68e9be233c6",
+      "project": "android",
+      "file": "errors.spec.ts",
+      "title": "浏览器禁止保存数据时仍能报名，并提醒别关页面",
+      "english": "Warn about disabled storage and allow registration",
+      "docker": {
+        "status": "passed",
+        "ms": 1635
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 562
+      }
+    },
+    {
+      "id": "2c69674198c4542748c6-2e8cddbcc68e9be233c6",
+      "project": "iphone",
+      "file": "errors.spec.ts",
+      "title": "浏览器禁止保存数据时仍能报名，并提醒别关页面",
+      "english": "Warn about disabled storage and allow registration",
+      "docker": {
+        "status": "passed",
+        "ms": 1551
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 907
+      }
+    },
+    {
+      "id": "2c69674198c4542748c6-0df3fbbb626ee9683dfc",
+      "project": "android",
+      "file": "errors.spec.ts",
+      "title": "页面返回安全响应头，接口数据不缓存",
+      "english": "Send security headers and avoid caching API data",
+      "docker": {
+        "status": "passed",
+        "ms": 333
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 226
+      }
+    },
+    {
+      "id": "2c69674198c4542748c6-0df3fbbb626ee9683dfc",
+      "project": "iphone",
+      "file": "errors.spec.ts",
+      "title": "页面返回安全响应头，接口数据不缓存",
+      "english": "Send security headers and avoid caching API data",
+      "docker": {
+        "status": "passed",
+        "ms": 291
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 553
+      }
+    },
+    {
+      "id": "2c69674198c4542748c6-69a3b192875ef91b7cbe",
+      "project": "android",
+      "file": "errors.spec.ts",
+      "title": "手机连电脑的局域网地址（http，浏览器视为不安全） › 报名、预约、删除都能走完，语音提示改用打字",
+      "english": "Apply, book and withdraw over local HTTP with voice fallback",
+      "docker": {
+        "status": "passed",
+        "ms": 4579
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1900
+      }
+    },
+    {
+      "id": "2c69674198c4542748c6-69a3b192875ef91b7cbe",
+      "project": "iphone",
+      "file": "errors.spec.ts",
+      "title": "手机连电脑的局域网地址（http，浏览器视为不安全） › 报名、预约、删除都能走完，语音提示改用打字",
+      "english": "Apply, book and withdraw over local HTTP with voice fallback",
+      "docker": {
+        "status": "passed",
+        "ms": 4413
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2750
+      }
+    },
+    {
+      "id": "bf222bad70f76648f722-5b55ba9573876faaa59e",
+      "project": "android",
+      "file": "journey.spec.ts",
+      "title": "6 个常见问题都有出处，不承诺收入",
+      "english": "Cite sources for six common questions without promising earnings",
+      "docker": {
+        "status": "passed",
+        "ms": 3777
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1653
+      }
+    },
+    {
+      "id": "bf222bad70f76648f722-5b55ba9573876faaa59e",
+      "project": "iphone",
+      "file": "journey.spec.ts",
+      "title": "6 个常见问题都有出处，不承诺收入",
+      "english": "Cite sources for six common questions without promising earnings",
+      "docker": {
+        "status": "passed",
+        "ms": 3462
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2406
+      }
+    },
+    {
+      "id": "bf222bad70f76648f722-f1b2f4d2298c7f5c1c11",
+      "project": "android",
+      "file": "journey.spec.ts",
+      "title": "一句话说多项、口语数字也能识别",
+      "english": "Accept multiple answers and spoken Chinese numerals",
+      "docker": {
+        "status": "passed",
+        "ms": 2054
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 696
+      }
+    },
+    {
+      "id": "bf222bad70f76648f722-f1b2f4d2298c7f5c1c11",
+      "project": "iphone",
+      "file": "journey.spec.ts",
+      "title": "一句话说多项、口语数字也能识别",
+      "english": "Accept multiple answers and spoken Chinese numerals",
+      "docker": {
+        "status": "passed",
+        "ms": 1842
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1243
+      }
+    },
+    {
+      "id": "bf222bad70f76648f722-ecf7902376bd6404082e",
+      "project": "android",
+      "file": "journey.spec.ts",
+      "title": "查不到依据的问题转人工，不编答案",
+      "english": "Refer unsupported policy questions to staff",
+      "docker": {
+        "status": "passed",
+        "ms": 1479
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 687
+      }
+    },
+    {
+      "id": "bf222bad70f76648f722-ecf7902376bd6404082e",
+      "project": "iphone",
+      "file": "journey.spec.ts",
+      "title": "查不到依据的问题转人工，不编答案",
+      "english": "Refer unsupported policy questions to staff",
+      "docker": {
+        "status": "passed",
+        "ms": 1576
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1554
+      }
+    },
+    {
+      "id": "bf222bad70f76648f722-72e5aac753229b06a9ba",
+      "project": "android",
+      "file": "journey.spec.ts",
+      "title": "任何页面都能转人工，并留回电号码",
+      "english": "Reach a person and leave a callback number from any screen",
+      "docker": {
+        "status": "passed",
+        "ms": 2946
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1094
+      }
+    },
+    {
+      "id": "bf222bad70f76648f722-72e5aac753229b06a9ba",
+      "project": "iphone",
+      "file": "journey.spec.ts",
+      "title": "任何页面都能转人工，并留回电号码",
+      "english": "Reach a person and leave a callback number from any screen",
+      "docker": {
+        "status": "passed",
+        "ms": 3131
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1870
+      }
+    },
+    {
+      "id": "bf222bad70f76648f722-852b87e24b63542264f7",
+      "project": "android",
+      "file": "journey.spec.ts",
+      "title": "未满 18 周岁礼貌终止，不再收集，可以立即删除",
+      "english": "Stop respectfully for minors and offer immediate erasure",
+      "docker": {
+        "status": "passed",
+        "ms": 1970
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 925
+      }
+    },
+    {
+      "id": "bf222bad70f76648f722-852b87e24b63542264f7",
+      "project": "iphone",
+      "file": "journey.spec.ts",
+      "title": "未满 18 周岁礼貌终止，不再收集，可以立即删除",
+      "english": "Stop respectfully for minors and offer immediate erasure",
+      "docker": {
+        "status": "passed",
+        "ms": 2270
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1649
+      }
+    },
+    {
+      "id": "bf222bad70f76648f722-d57c4fda44426c03df30",
+      "project": "android",
+      "file": "journey.spec.ts",
+      "title": "系统浏览器 › 完整流程：渠道入口 → 同意 → 7 项 → 政策问答 → 选站点 → 预约 → 结果页",
+      "english": "System browser simulation from channel and consent to interview confirmation",
+      "docker": {
+        "status": "passed",
+        "ms": 7375
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2609
+      }
+    },
+    {
+      "id": "bf222bad70f76648f722-d57c4fda44426c03df30",
+      "project": "iphone",
+      "file": "journey.spec.ts",
+      "title": "系统浏览器 › 完整流程：渠道入口 → 同意 → 7 项 → 政策问答 → 选站点 → 预约 → 结果页",
+      "english": "System browser simulation from channel and consent to interview confirmation",
+      "docker": {
+        "status": "passed",
+        "ms": 5940
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 3767
+      }
+    },
+    {
+      "id": "bf222bad70f76648f722-ceb89e5951c04df7f775",
+      "project": "android",
+      "file": "journey.spec.ts",
+      "title": "微信 UA › 完整流程：渠道入口 → 同意 → 7 项 → 政策问答 → 选站点 → 预约 → 结果页",
+      "english": "WeChat user agent simulation from channel and consent to interview confirmation",
+      "docker": {
+        "status": "passed",
+        "ms": 5757
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2067
+      }
+    },
+    {
+      "id": "bf222bad70f76648f722-ceb89e5951c04df7f775",
+      "project": "iphone",
+      "file": "journey.spec.ts",
+      "title": "微信 UA › 完整流程：渠道入口 → 同意 → 7 项 → 政策问答 → 选站点 → 预约 → 结果页",
+      "english": "WeChat user agent simulation from channel and consent to interview confirmation",
+      "docker": {
+        "status": "passed",
+        "ms": 5548
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 3288
+      }
+    },
+    {
+      "id": "6bbf76e5a834ebccd126-2d490181829bfdbe19f0",
+      "project": "android",
+      "file": "languages.spec.ts",
+      "title": "Chinese is the default. Both languages keep the channel, consent version, session and answers",
+      "english": "Chinese is the default. Both languages keep the channel, consent version, session and answers",
+      "docker": {
+        "status": "passed",
+        "ms": 2598
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1169
+      }
+    },
+    {
+      "id": "6bbf76e5a834ebccd126-2d490181829bfdbe19f0",
+      "project": "iphone",
+      "file": "languages.spec.ts",
+      "title": "Chinese is the default. Both languages keep the channel, consent version, session and answers",
+      "english": "Chinese is the default. Both languages keep the channel, consent version, session and answers",
+      "docker": {
+        "status": "passed",
+        "ms": 3310
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2064
+      }
+    },
+    {
+      "id": "6bbf76e5a834ebccd126-f8e1c22fd74ddf025f38",
+      "project": "android",
+      "file": "languages.spec.ts",
+      "title": "Switching languages warns about unsent data in both languages without saving a draft",
+      "english": "Switching languages warns about unsent data in both languages without saving a draft",
+      "docker": {
+        "status": "passed",
+        "ms": 1449
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 778
+      }
+    },
+    {
+      "id": "6bbf76e5a834ebccd126-f8e1c22fd74ddf025f38",
+      "project": "iphone",
+      "file": "languages.spec.ts",
+      "title": "Switching languages warns about unsent data in both languages without saving a draft",
+      "english": "Switching languages warns about unsent data in both languages without saving a draft",
+      "docker": {
+        "status": "passed",
+        "ms": 2194
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1463
+      }
+    },
+    {
+      "id": "6bbf76e5a834ebccd126-840309748e507a22dd9a",
+      "project": "android",
+      "file": "languages.spec.ts",
+      "title": "English consent fits one screen and requires explicit agreement",
+      "english": "English consent fits one screen and requires explicit agreement",
+      "docker": {
+        "status": "passed",
+        "ms": 503
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 356
+      }
+    },
+    {
+      "id": "6bbf76e5a834ebccd126-840309748e507a22dd9a",
+      "project": "iphone",
+      "file": "languages.spec.ts",
+      "title": "English consent fits one screen and requires explicit agreement",
+      "english": "English consent fits one screen and requires explicit agreement",
+      "docker": {
+        "status": "passed",
+        "ms": 928
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1001
+      }
+    },
+    {
+      "id": "6bbf76e5a834ebccd126-b30d77fadada88bb251c",
+      "project": "android",
+      "file": "languages.spec.ts",
+      "title": "English chat, cited policies, booking, correction, export and erasure",
+      "english": "English chat, cited policies, booking, correction, export and erasure",
+      "docker": {
+        "status": "passed",
+        "ms": 9797
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 3623
+      }
+    },
+    {
+      "id": "6bbf76e5a834ebccd126-b30d77fadada88bb251c",
+      "project": "iphone",
+      "file": "languages.spec.ts",
+      "title": "English chat, cited policies, booking, correction, export and erasure",
+      "english": "English chat, cited policies, booking, correction, export and erasure",
+      "docker": {
+        "status": "passed",
+        "ms": 9270
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 5007
+      }
+    },
+    {
+      "id": "6bbf76e5a834ebccd126-5addaad7b0e9336fc9e6",
+      "project": "android",
+      "file": "languages.spec.ts",
+      "title": "English application stops on the age check and offers immediate erasure",
+      "english": "English application stops on the age check and offers immediate erasure",
+      "docker": {
+        "status": "passed",
+        "ms": 2656
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 975
+      }
+    },
+    {
+      "id": "6bbf76e5a834ebccd126-5addaad7b0e9336fc9e6",
+      "project": "iphone",
+      "file": "languages.spec.ts",
+      "title": "English application stops on the age check and offers immediate erasure",
+      "english": "English application stops on the age check and offers immediate erasure",
+      "docker": {
+        "status": "passed",
+        "ms": 2409
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1571
+      }
+    },
+    {
+      "id": "6bbf76e5a834ebccd126-5135ce4bada7a96ae2f7",
+      "project": "android",
+      "file": "languages.spec.ts",
+      "title": "Offline in English › English shell reloads offline and retries a pending answer only once",
+      "english": "Offline in English › English shell reloads offline and retries a pending answer only once",
+      "docker": {
+        "status": "passed",
+        "ms": 13056
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 11087
+      }
+    },
+    {
+      "id": "6bbf76e5a834ebccd126-5135ce4bada7a96ae2f7",
+      "project": "iphone",
+      "file": "languages.spec.ts",
+      "title": "Offline in English › English shell reloads offline and retries a pending answer only once",
+      "english": "Offline in English › English shell reloads offline and retries a pending answer only once",
+      "docker": {
+        "status": "passed",
+        "ms": 12459
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 12254
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-0bb1e3cb8fb38477a9de",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "375px 宽、100%：27 个画面无溢出、重叠、裁切，AI 标识始终可见",
+      "english": "Chinese 375px 100%, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 11034
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 5518
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-0bb1e3cb8fb38477a9de",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "375px 宽、100%：27 个画面无溢出、重叠、裁切，AI 标识始终可见",
+      "english": "Chinese 375px 100%, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 9817
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 6959
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-338b0444449c07f47610",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "English 375px 100%, 27 screens with AI notice and no clipping",
+      "english": "English 375px 100%, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 12030
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 5834
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-338b0444449c07f47610",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "English 375px 100%, 27 screens with AI notice and no clipping",
+      "english": "English 375px 100%, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 10193
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 7354
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-45be8cb0459f1f377707",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "375px 宽、150%页面缩放：27 个画面无溢出、重叠、裁切，AI 标识始终可见",
+      "english": "Chinese 375px 150% page zoom, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 15219
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 5764
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-45be8cb0459f1f377707",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "375px 宽、150%页面缩放：27 个画面无溢出、重叠、裁切，AI 标识始终可见",
+      "english": "Chinese 375px 150% page zoom, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 9721
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 6849
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-71ddab8a9519e84c8ce4",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "English 375px 150% zoom, 27 screens with AI notice and no clipping",
+      "english": "English 375px 150% zoom, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 17943
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 5836
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-71ddab8a9519e84c8ce4",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "English 375px 150% zoom, 27 screens with AI notice and no clipping",
+      "english": "English 375px 150% zoom, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 9768
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 6900
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-c8c2aa3f42eaf1d96c79",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "375px 宽、150%系统字号：27 个画面无溢出、重叠、裁切，AI 标识始终可见",
+      "english": "Chinese 375px 150% system text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 18017
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 6195
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-c8c2aa3f42eaf1d96c79",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "375px 宽、150%系统字号：27 个画面无溢出、重叠、裁切，AI 标识始终可见",
+      "english": "Chinese 375px 150% system text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 11336
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 7544
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-798af6b88736952c41e5",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "English 375px 150% system text, 27 screens with AI notice and no clipping",
+      "english": "English 375px 150% system text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 13695
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 5740
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-798af6b88736952c41e5",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "English 375px 150% system text, 27 screens with AI notice and no clipping",
+      "english": "English 375px 150% system text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 11312
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 7905
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-8313ad696312cbdd3bf4",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "375px 宽、150%微信字号：27 个画面无溢出、重叠、裁切，AI 标识始终可见",
+      "english": "Chinese 375px 150% simulated WeChat text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 10686
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 6019
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-8313ad696312cbdd3bf4",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "375px 宽、150%微信字号：27 个画面无溢出、重叠、裁切，AI 标识始终可见",
+      "english": "Chinese 375px 150% simulated WeChat text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 15797
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 7446
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-e477dc471d7f488d5e69",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "English 375px 150% WeChat text, 27 screens with AI notice and no clipping",
+      "english": "English 375px 150% WeChat text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 10809
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 5923
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-e477dc471d7f488d5e69",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "English 375px 150% WeChat text, 27 screens with AI notice and no clipping",
+      "english": "English 375px 150% WeChat text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 24095
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 9545
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-dce2d577ba2e960bbfd5",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "390px 宽、100%：27 个画面无溢出、重叠、裁切，AI 标识始终可见",
+      "english": "Chinese 390px 100%, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 10127
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 5736
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-dce2d577ba2e960bbfd5",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "390px 宽、100%：27 个画面无溢出、重叠、裁切，AI 标识始终可见",
+      "english": "Chinese 390px 100%, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 27306
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 11601
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-2439b34294aabfc0679f",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "English 390px 100%, 27 screens with AI notice and no clipping",
+      "english": "English 390px 100%, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 10292
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 5909
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-2439b34294aabfc0679f",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "English 390px 100%, 27 screens with AI notice and no clipping",
+      "english": "English 390px 100%, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 26354
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 13283
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-2e703204e1f16ca5bece",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "390px 宽、150%页面缩放：27 个画面无溢出、重叠、裁切，AI 标识始终可见",
+      "english": "Chinese 390px 150% page zoom, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 10274
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 5828
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-2e703204e1f16ca5bece",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "390px 宽、150%页面缩放：27 个画面无溢出、重叠、裁切，AI 标识始终可见",
+      "english": "Chinese 390px 150% page zoom, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 20390
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 10348
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-0d4fa4ce6f78989636b4",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "English 390px 150% zoom, 27 screens with AI notice and no clipping",
+      "english": "English 390px 150% zoom, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 10796
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 5895
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-0d4fa4ce6f78989636b4",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "English 390px 150% zoom, 27 screens with AI notice and no clipping",
+      "english": "English 390px 150% zoom, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 20717
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 11106
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-4db1545a5e9409c1d212",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "390px 宽、150%系统字号：27 个画面无溢出、重叠、裁切，AI 标识始终可见",
+      "english": "Chinese 390px 150% system text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 11032
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 6535
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-4db1545a5e9409c1d212",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "390px 宽、150%系统字号：27 个画面无溢出、重叠、裁切，AI 标识始终可见",
+      "english": "Chinese 390px 150% system text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 31344
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 15244
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-c3c7b8aec9cd55a747d4",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "English 390px 150% system text, 27 screens with AI notice and no clipping",
+      "english": "English 390px 150% system text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 10855
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 6381
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-c3c7b8aec9cd55a747d4",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "English 390px 150% system text, 27 screens with AI notice and no clipping",
+      "english": "English 390px 150% system text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 34710
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 16615
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-cee0a07bfbd428d4eb1b",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "390px 宽、150%微信字号：27 个画面无溢出、重叠、裁切，AI 标识始终可见",
+      "english": "Chinese 390px 150% simulated WeChat text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 10889
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 6053
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-cee0a07bfbd428d4eb1b",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "390px 宽、150%微信字号：27 个画面无溢出、重叠、裁切，AI 标识始终可见",
+      "english": "Chinese 390px 150% simulated WeChat text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 32765
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 15220
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-439ff292ff4a53366bee",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "English 390px 150% WeChat text, 27 screens with AI notice and no clipping",
+      "english": "English 390px 150% WeChat text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 10697
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 6431
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-439ff292ff4a53366bee",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "English 390px 150% WeChat text, 27 screens with AI notice and no clipping",
+      "english": "English 390px 150% WeChat text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 31506
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 22346
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-6bdc1adf32f081ebddcc",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "414px 宽、100%：27 个画面无溢出、重叠、裁切，AI 标识始终可见",
+      "english": "Chinese 414px 100%, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 9908
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 5728
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-6bdc1adf32f081ebddcc",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "414px 宽、100%：27 个画面无溢出、重叠、裁切，AI 标识始终可见",
+      "english": "Chinese 414px 100%, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 30092
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 19738
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-e99855368598cd694d83",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "English 414px 100%, 27 screens with AI notice and no clipping",
+      "english": "English 414px 100%, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 9997
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 5747
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-e99855368598cd694d83",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "English 414px 100%, 27 screens with AI notice and no clipping",
+      "english": "English 414px 100%, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 29622
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 20713
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-7f87a3f18fc10a10345d",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "414px 宽、150%页面缩放：27 个画面无溢出、重叠、裁切，AI 标识始终可见",
+      "english": "Chinese 414px 150% page zoom, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 10140
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 5830
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-7f87a3f18fc10a10345d",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "414px 宽、150%页面缩放：27 个画面无溢出、重叠、裁切，AI 标识始终可见",
+      "english": "Chinese 414px 150% page zoom, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 23698
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 15955
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-813c87da8079ca31e2aa",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "English 414px 150% zoom, 27 screens with AI notice and no clipping",
+      "english": "English 414px 150% zoom, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 10805
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 5809
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-813c87da8079ca31e2aa",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "English 414px 150% zoom, 27 screens with AI notice and no clipping",
+      "english": "English 414px 150% zoom, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 24475
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 17254
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-325f15b070fa773f28fd",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "414px 宽、150%系统字号：27 个画面无溢出、重叠、裁切，AI 标识始终可见",
+      "english": "Chinese 414px 150% system text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 10883
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 6365
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-325f15b070fa773f28fd",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "414px 宽、150%系统字号：27 个画面无溢出、重叠、裁切，AI 标识始终可见",
+      "english": "Chinese 414px 150% system text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 32479
+      },
+      "macOS": {
+        "status": "timedOut",
+        "ms": 947915
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-c0da1355005bdb746c70",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "English 414px 150% system text, 27 screens with AI notice and no clipping",
+      "english": "English 414px 150% system text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 11128
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 6691
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-c0da1355005bdb746c70",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "English 414px 150% system text, 27 screens with AI notice and no clipping",
+      "english": "English 414px 150% system text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 34098
+      },
+      "macOS": {
+        "status": "timedOut",
+        "ms": 944944
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-5e966b096810e1df64b0",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "414px 宽、150%微信字号：27 个画面无溢出、重叠、裁切，AI 标识始终可见",
+      "english": "Chinese 414px 150% simulated WeChat text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 10324
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 6099
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-5e966b096810e1df64b0",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "414px 宽、150%微信字号：27 个画面无溢出、重叠、裁切，AI 标识始终可见",
+      "english": "Chinese 414px 150% simulated WeChat text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 33203
+      },
+      "macOS": {
+        "status": "timedOut",
+        "ms": 944424
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-2f13e6260e5b1d70befa",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "English 414px 150% WeChat text, 27 screens with AI notice and no clipping",
+      "english": "English 414px 150% WeChat text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 10714
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 6508
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-2f13e6260e5b1d70befa",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "English 414px 150% WeChat text, 27 screens with AI notice and no clipping",
+      "english": "English 414px 150% WeChat text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 32811
+      },
+      "macOS": {
+        "status": "timedOut",
+        "ms": 943116
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-a03854f72bd4dbc542a6",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "375px 宽、112%系统字号：27 个画面无溢出、重叠、裁切，AI 标识始终可见",
+      "english": "Chinese 375px 112% system text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 11008
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 6232
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-a03854f72bd4dbc542a6",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "375px 宽、112%系统字号：27 个画面无溢出、重叠、裁切，AI 标识始终可见",
+      "english": "Chinese 375px 112% system text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 25609
+      },
+      "macOS": {
+        "status": "failed",
+        "ms": 934439
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-c0591fd187f886bef71c",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "English 375px 112% system text, 27 screens with AI notice and no clipping",
+      "english": "English 375px 112% system text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 10387
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 5710
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-c0591fd187f886bef71c",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "English 375px 112% system text, 27 screens with AI notice and no clipping",
+      "english": "English 375px 112% system text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 25369
+      },
+      "macOS": {
+        "status": "failed",
+        "ms": 933870
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-d1c5d6db08ca33625ed8",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "375px 宽、124%系统字号：27 个画面无溢出、重叠、裁切，AI 标识始终可见",
+      "english": "Chinese 375px 124% system text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 10648
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 6223
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-d1c5d6db08ca33625ed8",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "375px 宽、124%系统字号：27 个画面无溢出、重叠、裁切，AI 标识始终可见",
+      "english": "Chinese 375px 124% system text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 26827
+      },
+      "macOS": {
+        "status": "failed",
+        "ms": 933290
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-53d9613392ea8c873406",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "English 375px 124% system text, 27 screens with AI notice and no clipping",
+      "english": "English 375px 124% system text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 10964
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 6071
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-53d9613392ea8c873406",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "English 375px 124% system text, 27 screens with AI notice and no clipping",
+      "english": "English 375px 124% system text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 27326
+      },
+      "macOS": {
+        "status": "timedOut",
+        "ms": 932174
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-89fc34ea14223787255f",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "375px 宽、135%系统字号：27 个画面无溢出、重叠、裁切，AI 标识始终可见",
+      "english": "Chinese 375px 135% system text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 10748
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 6276
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-89fc34ea14223787255f",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "375px 宽、135%系统字号：27 个画面无溢出、重叠、裁切，AI 标识始终可见",
+      "english": "Chinese 375px 135% system text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 27042
+      },
+      "macOS": {
+        "status": "timedOut",
+        "ms": 929516
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-1dd98914e5465c86a54b",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "English 375px 135% system text, 27 screens with AI notice and no clipping",
+      "english": "English 375px 135% system text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 10413
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 5796
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-1dd98914e5465c86a54b",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "English 375px 135% system text, 27 screens with AI notice and no clipping",
+      "english": "English 375px 135% system text, 27 screens with AI notice and no clipping",
+      "docker": {
+        "status": "passed",
+        "ms": 27093
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 6411
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-d08840e1f3d3385ace3d",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "150%页面缩放：按钮在屏幕外时提示往下滑，滑得到，能同意并开始",
+      "english": "Keep consent reachable with a scroll hint at 150% page zoom",
+      "docker": {
+        "status": "passed",
+        "ms": 2617
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2139
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-d08840e1f3d3385ace3d",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "150%页面缩放：按钮在屏幕外时提示往下滑，滑得到，能同意并开始",
+      "english": "Keep consent reachable with a scroll hint at 150% page zoom",
+      "docker": {
+        "status": "passed",
+        "ms": 4269
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2787
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-0b643e9e3542f9aa7569",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "150%系统字号：按钮在屏幕外时提示往下滑，滑得到，能同意并开始",
+      "english": "Keep consent reachable at 150% system text",
+      "docker": {
+        "status": "passed",
+        "ms": 2672
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2699
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-0b643e9e3542f9aa7569",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "150%系统字号：按钮在屏幕外时提示往下滑，滑得到，能同意并开始",
+      "english": "Keep consent reachable at 150% system text",
+      "docker": {
+        "status": "passed",
+        "ms": 5108
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2914
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-d1c6abb4e05214c070bd",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "150%微信字号：按钮在屏幕外时提示往下滑，滑得到，能同意并开始",
+      "english": "Keep consent reachable at 150% simulated WeChat text",
+      "docker": {
+        "status": "passed",
+        "ms": 2632
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2200
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-d1c6abb4e05214c070bd",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "150%微信字号：按钮在屏幕外时提示往下滑，滑得到，能同意并开始",
+      "english": "Keep consent reachable at 150% simulated WeChat text",
+      "docker": {
+        "status": "passed",
+        "ms": 4744
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2993
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-39d4fd2e23e84b496b8c",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "对话里放不下时也提示往下滑；自己往回翻看时不会被拉回来",
+      "english": "Indicate more chat below without disrupting manual scrolling",
+      "docker": {
+        "status": "passed",
+        "ms": 2135
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1228
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-39d4fd2e23e84b496b8c",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "对话里放不下时也提示往下滑；自己往回翻看时不会被拉回来",
+      "english": "Indicate more chat below without disrupting manual scrolling",
+      "docker": {
+        "status": "passed",
+        "ms": 4423
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2050
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-53cb373b3c37a3f83219",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "放大已经打开的页面，也会换成大字版面",
+      "english": "Adjust to increased text size after opening",
+      "docker": {
+        "status": "passed",
+        "ms": 195
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 250
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-53cb373b3c37a3f83219",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "放大已经打开的页面，也会换成大字版面",
+      "english": "Adjust to increased text size after opening",
+      "docker": {
+        "status": "passed",
+        "ms": 1573
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 906
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-9f710ce55d0ee05b4975",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "两指放大页面时版面不动，缩回来照常",
+      "english": "Preserve the layout during pinch zoom",
+      "docker": {
+        "status": "passed",
+        "ms": 137
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 210
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-9f710ce55d0ee05b4975",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "两指放大页面时版面不动，缩回来照常",
+      "english": "Preserve the layout during pinch zoom",
+      "docker": {
+        "status": "passed",
+        "ms": 1187
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 758
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-e33c991b220555737e19",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "检查程序本身有效：故意弄坏的版面都能查出来",
+      "english": "Detect deliberately broken layouts in the layout validator",
+      "docker": {
+        "status": "passed",
+        "ms": 340
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 353
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-e33c991b220555737e19",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "检查程序本身有效：故意弄坏的版面都能查出来",
+      "english": "Detect deliberately broken layouts in the layout validator",
+      "docker": {
+        "status": "passed",
+        "ms": 2948
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1196
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-c3d72b1d388e931d964c",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "转屏和键盘 › 横屏 667×375：主要画面可用，转屏不丢内容",
+      "english": "Keep content through rotation at 667×375",
+      "docker": {
+        "status": "passed",
+        "ms": 3853
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1679
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-c3d72b1d388e931d964c",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "转屏和键盘 › 横屏 667×375：主要画面可用，转屏不丢内容",
+      "english": "Keep content through rotation at 667×375",
+      "docker": {
+        "status": "passed",
+        "ms": 7687
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2572
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-d02db75554e1e4f5132f",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "转屏和键盘 › 横屏 844×390：主要画面可用，转屏不丢内容",
+      "english": "Keep content through rotation at 844×390",
+      "docker": {
+        "status": "passed",
+        "ms": 3918
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1681
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-d02db75554e1e4f5132f",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "转屏和键盘 › 横屏 844×390：主要画面可用，转屏不丢内容",
+      "english": "Keep content through rotation at 844×390",
+      "docker": {
+        "status": "passed",
+        "ms": 8135
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2519
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-a59603bac3764cb5c0c4",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "转屏和键盘 › 横屏 896×414：主要画面可用，转屏不丢内容",
+      "english": "Keep content through rotation at 896×414",
+      "docker": {
+        "status": "passed",
+        "ms": 3888
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1703
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-a59603bac3764cb5c0c4",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "转屏和键盘 › 横屏 896×414：主要画面可用，转屏不丢内容",
+      "english": "Keep content through rotation at 896×414",
+      "docker": {
+        "status": "passed",
+        "ms": 8648
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2325
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-455f17e4863c570a78f6",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "转屏和键盘 › 安卓弹出键盘：AI 标识、问题和输入框都看得到",
+      "english": "Keep the AI notice, question and input visible with the Android keyboard",
+      "docker": {
+        "status": "passed",
+        "ms": 1560
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 870
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-455f17e4863c570a78f6",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "转屏和键盘 › 安卓弹出键盘：AI 标识、问题和输入框都看得到",
+      "english": "Keep the AI notice, question and input visible with the Android keyboard",
+      "docker": {
+        "status": "passed",
+        "ms": 4151
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1385
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-e9ae1bf5cbc194cb3809",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "转屏和键盘 › iOS 弹出键盘：页面被顶起时，内容跟着可见区域走",
+      "english": "Track the visible area when the iOS keyboard pushes the page up",
+      "docker": {
+        "status": "passed",
+        "ms": 1061
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 590
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-e9ae1bf5cbc194cb3809",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "转屏和键盘 › iOS 弹出键盘：页面被顶起时，内容跟着可见区域走",
+      "english": "Track the visible area when the iOS keyboard pushes the page up",
+      "docker": {
+        "status": "passed",
+        "ms": 2690
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 886
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-6d18d2e96f023b552d9e",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "转屏和键盘 › 键盘开着点按钮，按下到生效之间页面不动，一次就成功：页面被顶起（iOS）",
+      "english": "Handle a single tap while the iOS keyboard moves the page",
+      "docker": {
+        "status": "passed",
+        "ms": 2328
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 964
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-6d18d2e96f023b552d9e",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "转屏和键盘 › 键盘开着点按钮，按下到生效之间页面不动，一次就成功：页面被顶起（iOS）",
+      "english": "Handle a single tap while the iOS keyboard moves the page",
+      "docker": {
+        "status": "passed",
+        "ms": 4379
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1295
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-e25ab7cf57f5c67b16a0",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "转屏和键盘 › 键盘开着点按钮，按下到生效之间页面不动，一次就成功：页面变矮（安卓）",
+      "english": "Handle a single tap while the Android keyboard resizes the page",
+      "docker": {
+        "status": "passed",
+        "ms": 2297
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 985
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-e25ab7cf57f5c67b16a0",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "转屏和键盘 › 键盘开着点按钮，按下到生效之间页面不动，一次就成功：页面变矮（安卓）",
+      "english": "Handle a single tap while the Android keyboard resizes the page",
+      "docker": {
+        "status": "passed",
+        "ms": 4531
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1192
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-395c3b468bb01f6c19c9",
+      "project": "android",
+      "file": "layout.spec.ts",
+      "title": "转屏和键盘 › 在电脑上打开：居中成手机宽度，不拉伸",
+      "english": "Center the mobile frame on desktop",
+      "docker": {
+        "status": "passed",
+        "ms": 207
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 217
+      }
+    },
+    {
+      "id": "9f98fd8c8d1538f5ebbb-395c3b468bb01f6c19c9",
+      "project": "iphone",
+      "file": "layout.spec.ts",
+      "title": "转屏和键盘 › 在电脑上打开：居中成手机宽度，不拉伸",
+      "english": "Center the mobile frame on desktop",
+      "docker": {
+        "status": "passed",
+        "ms": 1926
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 535
+      }
+    },
+    {
+      "id": "586fc5283fd8ec7c7982-f1880a0859c1a52a0be7",
+      "project": "android",
+      "file": "offline.spec.ts",
+      "title": "消息已送达、回复在断网中丢失：恢复后补回回复，服务端只记一次",
+      "english": "Recover a lost reply without duplicating its recorded message",
+      "docker": {
+        "status": "passed",
+        "ms": 17414
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 16327
+      }
+    },
+    {
+      "id": "586fc5283fd8ec7c7982-f1880a0859c1a52a0be7",
+      "project": "iphone",
+      "file": "offline.spec.ts",
+      "title": "消息已送达、回复在断网中丢失：恢复后补回回复，服务端只记一次",
+      "english": "Recover a lost reply without duplicating its recorded message",
+      "docker": {
+        "status": "passed",
+        "ms": 18947
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 16384
+      }
+    },
+    {
+      "id": "586fc5283fd8ec7c7982-38ad341e95baada1dbc6",
+      "project": "android",
+      "file": "offline.spec.ts",
+      "title": "断网时连写几句，恢复后按顺序补发",
+      "english": "Send queued offline answers in order",
+      "docker": {
+        "status": "passed",
+        "ms": 2866
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1083
+      }
+    },
+    {
+      "id": "586fc5283fd8ec7c7982-38ad341e95baada1dbc6",
+      "project": "iphone",
+      "file": "offline.spec.ts",
+      "title": "断网时连写几句，恢复后按顺序补发",
+      "english": "Send queued offline answers in order",
+      "docker": {
+        "status": "passed",
+        "ms": 4626
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1213
+      }
+    },
+    {
+      "id": "586fc5283fd8ec7c7982-db1475a944bad0f9c24c",
+      "project": "android",
+      "file": "offline.spec.ts",
+      "title": "连着公共 Wi-Fi 但没登录（返回登录页）也算断网，不丢内容",
+      "english": "Handle a captive portal as offline without losing answers",
+      "docker": {
+        "status": "passed",
+        "ms": 2529
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1901
+      }
+    },
+    {
+      "id": "586fc5283fd8ec7c7982-db1475a944bad0f9c24c",
+      "project": "iphone",
+      "file": "offline.spec.ts",
+      "title": "连着公共 Wi-Fi 但没登录（返回登录页）也算断网，不丢内容",
+      "english": "Handle a captive portal as offline without losing answers",
+      "docker": {
+        "status": "passed",
+        "ms": 4244
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2128
+      }
+    },
+    {
+      "id": "586fc5283fd8ec7c7982-116e679cb091f2c2fe46",
+      "project": "android",
+      "file": "offline.spec.ts",
+      "title": "回复很慢时先安抚再等，不会当成失败",
+      "english": "Explain a slow response while waiting",
+      "docker": {
+        "status": "passed",
+        "ms": 8437
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 7719
+      }
+    },
+    {
+      "id": "586fc5283fd8ec7c7982-116e679cb091f2c2fe46",
+      "project": "iphone",
+      "file": "offline.spec.ts",
+      "title": "回复很慢时先安抚再等，不会当成失败",
+      "english": "Explain a slow response while waiting",
+      "docker": {
+        "status": "passed",
+        "ms": 10082
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 7950
+      }
+    },
+    {
+      "id": "586fc5283fd8ec7c7982-8498a3d00250cb3a4dc3",
+      "project": "android",
+      "file": "offline.spec.ts",
+      "title": "断网时预约、更正、删除都会说明没成功，恢复后能重试",
+      "english": "Report offline booking, correction and deletion failures and allow retry",
+      "docker": {
+        "status": "passed",
+        "ms": 9560
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 7048
+      }
+    },
+    {
+      "id": "586fc5283fd8ec7c7982-8498a3d00250cb3a4dc3",
+      "project": "iphone",
+      "file": "offline.spec.ts",
+      "title": "断网时预约、更正、删除都会说明没成功，恢复后能重试",
+      "english": "Report offline booking, correction and deletion failures and allow retry",
+      "docker": {
+        "status": "passed",
+        "ms": 12966
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 7165
+      }
+    },
+    {
+      "id": "586fc5283fd8ec7c7982-798423ac9332db1a6690",
+      "project": "android",
+      "file": "offline.spec.ts",
+      "title": "断网 10 秒 › 恢复后会话、进度、聊天记录都在；断网时写的话自动补发，只发一次",
+      "english": "Recover the session, messages and progress after 10 seconds offline and send once",
+      "docker": {
+        "status": "passed",
+        "ms": 13082
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 11261
+      }
+    },
+    {
+      "id": "586fc5283fd8ec7c7982-798423ac9332db1a6690",
+      "project": "iphone",
+      "file": "offline.spec.ts",
+      "title": "断网 10 秒 › 恢复后会话、进度、聊天记录都在；断网时写的话自动补发，只发一次",
+      "english": "Recover the session, messages and progress after 10 seconds offline and send once",
+      "docker": {
+        "status": "passed",
+        "ms": 15287
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 11475
+      }
+    },
+    {
+      "id": "586fc5283fd8ec7c7982-ce46bbb5e70810d4a632",
+      "project": "android",
+      "file": "offline.spec.ts",
+      "title": "断网 10 秒 › 断网时刷新或重新打开，页面照样能用，恢复后接着填",
+      "english": "Reload or reopen while offline and continue after reconnection",
+      "docker": {
+        "status": "passed",
+        "ms": 12593
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 10893
+      }
+    },
+    {
+      "id": "586fc5283fd8ec7c7982-ce46bbb5e70810d4a632",
+      "project": "iphone",
+      "file": "offline.spec.ts",
+      "title": "断网 10 秒 › 断网时刷新或重新打开，页面照样能用，恢复后接着填",
+      "english": "Reload or reopen while offline and continue after reconnection",
+      "docker": {
+        "status": "passed",
+        "ms": 13569
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 10976
+      }
+    },
+    {
+      "id": "586fc5283fd8ec7c7982-5599fa4fbb14cfeecb78",
+      "project": "android",
+      "file": "offline.spec.ts",
+      "title": "断网 10 秒 › 同意之前不存离线页面；撤回时清掉，重新报名又会存好",
+      "english": "Cache only after consent, clear on withdrawal and repopulate on a new application",
+      "docker": {
+        "status": "passed",
+        "ms": 3344
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1654
+      }
+    },
+    {
+      "id": "586fc5283fd8ec7c7982-5599fa4fbb14cfeecb78",
+      "project": "iphone",
+      "file": "offline.spec.ts",
+      "title": "断网 10 秒 › 同意之前不存离线页面；撤回时清掉，重新报名又会存好",
+      "english": "Cache only after consent, clear on withdrawal and repopulate on a new application",
+      "docker": {
+        "status": "passed",
+        "ms": 5789
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1941
+      }
+    },
+    {
+      "id": "586fc5283fd8ec7c7982-8fa50d801f58b3ed40fa",
+      "project": "android",
+      "file": "offline.spec.ts",
+      "title": "断网 10 秒 › 离线页面丢了会自动补存",
+      "english": "Repair a missing offline page",
+      "docker": {
+        "status": "passed",
+        "ms": 1230
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 717
+      }
+    },
+    {
+      "id": "586fc5283fd8ec7c7982-8fa50d801f58b3ed40fa",
+      "project": "iphone",
+      "file": "offline.spec.ts",
+      "title": "断网 10 秒 › 离线页面丢了会自动补存",
+      "english": "Repair a missing offline page",
+      "docker": {
+        "status": "passed",
+        "ms": 3080
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 965
+      }
+    },
+    {
+      "id": "9357c12dab747d324c32-96129182ff5eb717b1f3",
+      "project": "android",
+      "file": "rights.spec.ts",
+      "title": "查看：7 项、预约、同意记录和保存期限都看得到，姓名已打码",
+      "english": "Show seven fields, masked name, booking, consent and retention",
+      "docker": {
+        "status": "passed",
+        "ms": 4031
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1627
+      }
+    },
+    {
+      "id": "9357c12dab747d324c32-96129182ff5eb717b1f3",
+      "project": "iphone",
+      "file": "rights.spec.ts",
+      "title": "查看：7 项、预约、同意记录和保存期限都看得到，姓名已打码",
+      "english": "Show seven fields, masked name, booking, consent and retention",
+      "docker": {
+        "status": "passed",
+        "ms": 7264
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1719
+      }
+    },
+    {
+      "id": "9357c12dab747d324c32-6f7cff5dd0744c83837e",
+      "project": "android",
+      "file": "rights.spec.ts",
+      "title": "更正：7 项逐个改，服务端和页面都更新",
+      "english": "Correct all seven fields on the server and in the UI",
+      "docker": {
+        "status": "passed",
+        "ms": 6759
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2495
+      }
+    },
+    {
+      "id": "9357c12dab747d324c32-6f7cff5dd0744c83837e",
+      "project": "iphone",
+      "file": "rights.spec.ts",
+      "title": "更正：7 项逐个改，服务端和页面都更新",
+      "english": "Correct all seven fields on the server and in the UI",
+      "docker": {
+        "status": "passed",
+        "ms": 10101
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2437
+      }
+    },
+    {
+      "id": "9357c12dab747d324c32-a0841c774e4035937ad5",
+      "project": "android",
+      "file": "rights.spec.ts",
+      "title": "更正时填错会说明原因，原内容不变",
+      "english": "Explain invalid corrections and keep the original value",
+      "docker": {
+        "status": "passed",
+        "ms": 3532
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1419
+      }
+    },
+    {
+      "id": "9357c12dab747d324c32-a0841c774e4035937ad5",
+      "project": "iphone",
+      "file": "rights.spec.ts",
+      "title": "更正时填错会说明原因，原内容不变",
+      "english": "Explain invalid corrections and keep the original value",
+      "docker": {
+        "status": "passed",
+        "ms": 6264
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1558
+      }
+    },
+    {
+      "id": "9357c12dab747d324c32-7ff16b02ef0d1eb4d938",
+      "project": "android",
+      "file": "rights.spec.ts",
+      "title": "下载副本：文件内容完整，编码手机能认",
+      "english": "Download a complete phone-readable copy",
+      "docker": {
+        "status": "passed",
+        "ms": 4053
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1653
+      }
+    },
+    {
+      "id": "9357c12dab747d324c32-7ff16b02ef0d1eb4d938",
+      "project": "iphone",
+      "file": "rights.spec.ts",
+      "title": "下载副本：文件内容完整，编码手机能认",
+      "english": "Download a complete phone-readable copy",
+      "docker": {
+        "status": "passed",
+        "ms": 7461
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1753
+      }
+    },
+    {
+      "id": "9357c12dab747d324c32-862ec1b0ce0a2c541aed",
+      "project": "android",
+      "file": "rights.spec.ts",
+      "title": "撤回同意：服务端全部删除、令牌失效，手机上的缓存和会话清空，另一个标签页也清掉",
+      "english": "Erase the record, invalidate the token and clear storage across tabs",
+      "docker": {
+        "status": "passed",
+        "ms": 5898
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2209
+      }
+    },
+    {
+      "id": "9357c12dab747d324c32-862ec1b0ce0a2c541aed",
+      "project": "iphone",
+      "file": "rights.spec.ts",
+      "title": "撤回同意：服务端全部删除、令牌失效，手机上的缓存和会话清空，另一个标签页也清掉",
+      "english": "Erase the record, invalidate the token and clear storage across tabs",
+      "docker": {
+        "status": "passed",
+        "ms": 10852
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2402
+      }
+    },
+    {
+      "id": "9357c12dab747d324c32-eca92e87e62e50ffe7cf",
+      "project": "android",
+      "file": "rights.spec.ts",
+      "title": "撤回后可以重新报名，得到新的会话",
+      "english": "Create a fresh session after withdrawal",
+      "docker": {
+        "status": "passed",
+        "ms": 2676
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1177
+      }
+    },
+    {
+      "id": "9357c12dab747d324c32-eca92e87e62e50ffe7cf",
+      "project": "iphone",
+      "file": "rights.spec.ts",
+      "title": "撤回后可以重新报名，得到新的会话",
+      "english": "Create a fresh session after withdrawal",
+      "docker": {
+        "status": "passed",
+        "ms": 5407
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1161
+      }
+    },
+    {
+      "id": "9357c12dab747d324c32-99d69867a1e4f802023d",
+      "project": "android",
+      "file": "rights.spec.ts",
+      "title": "微信里 › 不能存文件，改为复制全文并说明怎么下载",
+      "english": "Offer copy and download instructions in simulated WeChat",
+      "docker": {
+        "status": "passed",
+        "ms": 1777
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 801
+      }
+    },
+    {
+      "id": "9357c12dab747d324c32-99d69867a1e4f802023d",
+      "project": "iphone",
+      "file": "rights.spec.ts",
+      "title": "微信里 › 不能存文件，改为复制全文并说明怎么下载",
+      "english": "Offer copy and download instructions in simulated WeChat",
+      "docker": {
+        "status": "passed",
+        "ms": 3539
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 873
+      }
+    },
+    {
+      "id": "9357c12dab747d324c32-3eb71c0d305a0cc5e027",
+      "project": "android",
+      "file": "rights.spec.ts",
+      "title": "删除请求失败 › 不谎报：说明还没删、数据还在、可以重试或打电话",
+      "english": "Report a failed deletion honestly and allow retry or a call",
+      "docker": {
+        "status": "passed",
+        "ms": 4009
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2589
+      }
+    },
+    {
+      "id": "9357c12dab747d324c32-3eb71c0d305a0cc5e027",
+      "project": "iphone",
+      "file": "rights.spec.ts",
+      "title": "删除请求失败 › 不谎报：说明还没删、数据还在、可以重试或打电话",
+      "english": "Report a failed deletion honestly and allow retry or a call",
+      "docker": {
+        "status": "passed",
+        "ms": 5996
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 2627
+      }
+    },
+    {
+      "id": "4f8e77fcf9b309101475-84cf75849fe79619bb31",
+      "project": "android",
+      "file": "voice.spec.ts",
+      "title": "English voice input labels the mock transcript before the applicant sends it",
+      "english": "English voice input labels the mock transcript before the applicant sends it",
+      "docker": {
+        "status": "passed",
+        "ms": 4087
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 3305
+      }
+    },
+    {
+      "id": "4f8e77fcf9b309101475-84cf75849fe79619bb31",
+      "project": "iphone",
+      "file": "voice.spec.ts",
+      "title": "English voice input labels the mock transcript before the applicant sends it",
+      "english": "English voice input labels the mock transcript before the applicant sends it",
+      "docker": {
+        "status": "skipped",
+        "ms": 612
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 3295
+      }
+    },
+    {
+      "id": "4f8e77fcf9b309101475-49a7d81c112a44f8c234",
+      "project": "android",
+      "file": "voice.spec.ts",
+      "title": "说话：录音、转文字、核对后再发送",
+      "english": "Record, transcribe in the mock, review and send",
+      "docker": {
+        "status": "passed",
+        "ms": 4196
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 3376
+      }
+    },
+    {
+      "id": "4f8e77fcf9b309101475-49a7d81c112a44f8c234",
+      "project": "iphone",
+      "file": "voice.spec.ts",
+      "title": "说话：录音、转文字、核对后再发送",
+      "english": "Record, transcribe in the mock, review and send",
+      "docker": {
+        "status": "skipped",
+        "ms": 690
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 3531
+      }
+    },
+    {
+      "id": "4f8e77fcf9b309101475-09a12e04665051f94687",
+      "project": "android",
+      "file": "voice.spec.ts",
+      "title": "麦克风打不开（NotAllowedError）：说明原因，回到打字",
+      "english": "Show typing fallback for NotAllowedError",
+      "docker": {
+        "status": "passed",
+        "ms": 1397
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 674
+      }
+    },
+    {
+      "id": "4f8e77fcf9b309101475-09a12e04665051f94687",
+      "project": "iphone",
+      "file": "voice.spec.ts",
+      "title": "麦克风打不开（NotAllowedError）：说明原因，回到打字",
+      "english": "Show typing fallback for NotAllowedError",
+      "docker": {
+        "status": "passed",
+        "ms": 3182
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 771
+      }
+    },
+    {
+      "id": "4f8e77fcf9b309101475-9b0da17b5571f8ecbe15",
+      "project": "android",
+      "file": "voice.spec.ts",
+      "title": "麦克风打不开（NotFoundError）：说明原因，回到打字",
+      "english": "Show typing fallback for NotFoundError",
+      "docker": {
+        "status": "passed",
+        "ms": 1397
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 665
+      }
+    },
+    {
+      "id": "4f8e77fcf9b309101475-9b0da17b5571f8ecbe15",
+      "project": "iphone",
+      "file": "voice.spec.ts",
+      "title": "麦克风打不开（NotFoundError）：说明原因，回到打字",
+      "english": "Show typing fallback for NotFoundError",
+      "docker": {
+        "status": "passed",
+        "ms": 3335
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 752
+      }
+    },
+    {
+      "id": "4f8e77fcf9b309101475-a91753bdddce69c913b2",
+      "project": "android",
+      "file": "voice.spec.ts",
+      "title": "麦克风权限慢慢看、慢慢点也来得及；一直没有回应才放弃",
+      "english": "Allow time to respond to microphone permission",
+      "docker": {
+        "status": "passed",
+        "ms": 1195
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 679
+      }
+    },
+    {
+      "id": "4f8e77fcf9b309101475-a91753bdddce69c913b2",
+      "project": "iphone",
+      "file": "voice.spec.ts",
+      "title": "麦克风权限慢慢看、慢慢点也来得及；一直没有回应才放弃",
+      "english": "Allow time to respond to microphone permission",
+      "docker": {
+        "status": "passed",
+        "ms": 2970
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 755
+      }
+    },
+    {
+      "id": "4f8e77fcf9b309101475-c407f40291a07ba74891",
+      "project": "android",
+      "file": "voice.spec.ts",
+      "title": "浏览器不支持录音：说明原因，回到打字",
+      "english": "Offer typing when recording is unsupported",
+      "docker": {
+        "status": "passed",
+        "ms": 1101
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 547
+      }
+    },
+    {
+      "id": "4f8e77fcf9b309101475-c407f40291a07ba74891",
+      "project": "iphone",
+      "file": "voice.spec.ts",
+      "title": "浏览器不支持录音：说明原因，回到打字",
+      "english": "Offer typing when recording is unsupported",
+      "docker": {
+        "status": "passed",
+        "ms": 2540
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 686
+      }
+    },
+    {
+      "id": "4f8e77fcf9b309101475-0908a6f34793e0e8a55c",
+      "project": "android",
+      "file": "voice.spec.ts",
+      "title": "识别失败：回到打字，不丢进度",
+      "english": "Preserve progress after failed recognition",
+      "docker": {
+        "status": "passed",
+        "ms": 1550
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 838
+      }
+    },
+    {
+      "id": "4f8e77fcf9b309101475-0908a6f34793e0e8a55c",
+      "project": "iphone",
+      "file": "voice.spec.ts",
+      "title": "识别失败：回到打字，不丢进度",
+      "english": "Preserve progress after failed recognition",
+      "docker": {
+        "status": "skipped",
+        "ms": 608
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1003
+      }
+    },
+    {
+      "id": "4f8e77fcf9b309101475-407243c5fe77b351ca27",
+      "project": "android",
+      "file": "voice.spec.ts",
+      "title": "语音服务出错：回到打字，不丢进度",
+      "english": "Preserve progress after a speech service error",
+      "docker": {
+        "status": "passed",
+        "ms": 1603
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 764
+      }
+    },
+    {
+      "id": "4f8e77fcf9b309101475-407243c5fe77b351ca27",
+      "project": "iphone",
+      "file": "voice.spec.ts",
+      "title": "语音服务出错：回到打字，不丢进度",
+      "english": "Preserve progress after a speech service error",
+      "docker": {
+        "status": "skipped",
+        "ms": 601
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 977
+      }
+    },
+    {
+      "id": "4f8e77fcf9b309101475-bd67d4fa86c268d9a139",
+      "project": "android",
+      "file": "voice.spec.ts",
+      "title": "断网：回到打字，不丢进度",
+      "english": "Preserve progress when voice input goes offline",
+      "docker": {
+        "status": "passed",
+        "ms": 1962
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 850
+      }
+    },
+    {
+      "id": "4f8e77fcf9b309101475-bd67d4fa86c268d9a139",
+      "project": "iphone",
+      "file": "voice.spec.ts",
+      "title": "断网：回到打字，不丢进度",
+      "english": "Preserve progress when voice input goes offline",
+      "docker": {
+        "status": "skipped",
+        "ms": 599
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1654
+      }
+    },
+    {
+      "id": "4f8e77fcf9b309101475-4e008a2b18e7bda2e943",
+      "project": "android",
+      "file": "voice.spec.ts",
+      "title": "录到一半不想说了，直接回到打字，不上传",
+      "english": "Discard a recording without uploading it",
+      "docker": {
+        "status": "passed",
+        "ms": 1145
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 727
+      }
+    },
+    {
+      "id": "4f8e77fcf9b309101475-4e008a2b18e7bda2e943",
+      "project": "iphone",
+      "file": "voice.spec.ts",
+      "title": "录到一半不想说了，直接回到打字，不上传",
+      "english": "Discard a recording without uploading it",
+      "docker": {
+        "status": "skipped",
+        "ms": 594
+      },
+      "macOS": {
+        "status": "passed",
+        "ms": 1316
+      }
+    }
+  ]
+}
