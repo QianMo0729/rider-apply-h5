@@ -1,0 +1,38 @@
+{
+  "name": "rider-apply-h5",
+  "version": "1.0.0",
+  "private": true,
+  "description": "骑手招聘求职者端 H5：告知同意、对话报名、政策问答、站点预约、个人信息自助",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/dev.mjs --dist",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tests",
+    "test": "node scripts/test.mjs",
+    "test:unit": "node --test 'tests/unit/*.test.ts'",
+    "test:contract": "node --test 'tests/contract/*.test.ts'",
+    "test:e2e": "playwright test",
+    "test:ios": "node scripts/ios.mjs",
+    "evidence": "node scripts/evidence.mjs",
+    "licenses": "node scripts/licenses.mjs",
+    "openapi": "cd mock && .venv/bin/python -m app.export > ../docs/openapi.json"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "ajv": "8.21.0",
+    "typescript": "7.1.2"
+  }
+}
