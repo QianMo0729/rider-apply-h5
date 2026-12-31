@@ -2,12 +2,13 @@
 
 import asyncio
 import os
+from contextlib import contextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.openapi.docs import get_redoc_html, get_swagger_ui_html
 from fastapi.openapi.utils import get_openapi
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from starlette.exceptions import HTTPException
 
 from . import agent, booking, rights, tools
@@ -52,28 +53,39 @@ async def on_http_error(_: Request, exc: HTTPException):
     return error(exc.status_code, code, "接口不存在" if exc.status_code == 404 else "请求方式不对")
 
 
-@app.exception_handler(Exception)
-async def on_crash(_: Request, __: Exception):
-    return error(500, "internal_error", "服务出错了，请稍后再试")
-
-
-@app.middleware("http")
-async def simulated_latency(request: Request, call_next):
+@contextmanager
+def request_language(request: Request):
+    # The H5 sends its current page language. Posters have a language-specific URL.
     path = request.url.path
-    # The H5 always sends the current page language. Posters use their own explicit language URL.
     requested = request.headers.get("accept-language", "").split(",")[0].split(";")[0].strip().lower()
     use_en = path == "/en/" or (path.startswith("/api/") and requested.split("-")[0] == "en")
     reset = english.set(use_en)
     try:
-        if LATENCY and path.startswith("/api/"):
-            await asyncio.sleep(LATENCY)
-        response = await call_next(request)
-        if path.startswith("/api/"):
-            response.headers["Content-Language"] = "en" if use_en else "zh-CN"
-            response.headers.add_vary_header("Accept-Language")
-        return response
+        yield
     finally:
         english.reset(reset)
+
+
+def language_headers(request: Request, response: Response) -> Response:
+    if request.url.path.startswith("/api/"):
+        response.headers["Content-Language"] = "en" if english.get() else "zh-CN"
+        response.headers.add_vary_header("Accept-Language")
+    return response
+
+
+@app.exception_handler(Exception)
+async def on_crash(request: Request, _: Exception):
+    # Starlette calls this outer handler after the request middleware has unwound.
+    with request_language(request):
+        return language_headers(request, error(500, "internal_error", "服务出错了，请稍后再试"))
+
+
+@app.middleware("http")
+async def simulated_latency(request: Request, call_next):
+    with request_language(request):
+        if LATENCY and request.url.path.startswith("/api/"):
+            await asyncio.sleep(LATENCY)
+        return language_headers(request, await call_next(request))
 
 
 def openapi() -> dict:

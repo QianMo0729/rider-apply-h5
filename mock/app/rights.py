@@ -88,7 +88,7 @@ def correct_me(body: CandidatePatch, s: CurrentSession):
                 if s.booking_id:
                     booking.cancel(s, store.bookings[s.booking_id])
                 store.set_field(s, "birth_ym", birth)
-                raise ApiException(409, "minor_not_eligible", dialog.MINOR_REPLY)
+                raise ApiException(409, "minor_not_eligible", dialog.underage())
         if "area_text" in changes:
             changes["area_text"] = dialog.parse_area(changes["area_text"])
             if not changes["area_text"]:

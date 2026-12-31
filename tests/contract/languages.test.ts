@@ -36,9 +36,9 @@ test('Channel QR pages preserve all three channel IDs in both languages', mockOn
 
 test('Concurrent English and Chinese requests keep independent prompts, errors and transcripts', mockOnly, async () => {
   const p = await applicant();
-  const request = async (language: string, path: string, body: string | Uint8Array) => {
+  const request = async (language: string, path: string, body: string | Uint8Array, method = 'POST') => {
     const res = await fetch(ORIGIN + '/api/v1/' + path, {
-      method: 'POST',
+      method,
       headers: {
         Authorization: 'Bearer ' + p.token,
         'Accept-Language': language,
@@ -65,4 +65,12 @@ test('Concurrent English and Chinese requests keep independent prompts, errors a
     assert.equal(result.reply, expected);
     assert.equal(result.progress.done, 0);
   }
+
+  const correction = await request('en', 'candidates/me', JSON.stringify({
+    birth_ym: `${new Date().getFullYear() - 16}-01`,
+  }), 'PATCH');
+  assert.equal(correction.status, 409);
+  assert.equal(correction.code, 'minor_not_eligible');
+  assert.match(correction.message, /at least 18.*24 hours/);
+  assert.doesNotMatch(correction.message, /[\u4e00-\u9fff]/u);
 });
