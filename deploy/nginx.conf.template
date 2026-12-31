@@ -114,6 +114,8 @@ server {
   }
 
   location = /en {
+    # Keep the public scheme and port, even behind a proxy or Docker port mapping.
+    absolute_redirect off;
     return 302 /en/$is_args$args;
   }
   location = /en/ {

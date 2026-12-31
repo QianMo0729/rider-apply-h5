@@ -12,6 +12,15 @@ async function startEnglish(h5: H5) {
 }
 
 test('Chinese is the default. Both languages keep the channel, consent version, session and answers', async ({ page, h5 }) => {
+  const shortcut = await page.request.get('/en?source_channel=switch_01', { maxRedirects: 0 });
+  if (shortcut.status() === 302) {
+    // nginx must not turn a published port or an HTTPS origin into its own internal host.
+    expect(shortcut.headers().location).toBe('/en/?source_channel=switch_01');
+  } else {
+    // The local development server serves the short URL directly.
+    expect(shortcut.status()).toBe(200);
+    expect(await shortcut.text()).toContain('<html lang="en">');
+  }
   const calls = h5.watch();
   await h5.open('?source_channel=switch_01');
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
