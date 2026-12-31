@@ -1,13 +1,31 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './h5.ts';
 
-/** Replaces only the microphone with a tone. Recording, encoding, upload and the reply are the real thing. */
+/** Generate audio without a physical input or output. Keep the app's recorder and uploader intact. */
 async function fakeMicrophone(page: Page) {
   const canRecord = await page.evaluate(() => 'MediaRecorder' in window);
   test.skip(!canRecord, 'Playwright 的 Linux 版 WebKit 没有录音功能；macOS 版 WebKit 和 Chromium 会跑这一项');
+  if (page.context().browser()?.browserType().name() === 'webkit') {
+    // Bundled Playwright WebKit uses mock capture devices. Reject custom browsers and non-mock tracks.
+    const { baseURL, launchOptions, connectOptions } = test.info().project.use;
+    if (!baseURL || launchOptions?.executablePath || connectOptions) throw new Error('Use bundled Playwright WebKit.');
+    await page.context().grantPermissions(['microphone'], { origin: new URL(baseURL).origin });
+    await page.addInitScript(() => {
+      const capture = MediaDevices.prototype.getUserMedia;
+      MediaDevices.prototype.getUserMedia = async function () {
+        const stream = await capture.call(this, { audio: true });
+        const tracks = stream.getAudioTracks();
+        if (tracks.length === 1 && /mock/i.test(tracks[0]!.label)) return stream;
+        stream.getTracks().forEach((track) => track.stop());
+        throw new Error('Expected a Playwright mock microphone.');
+      };
+    });
+    return;
+  }
   await page.addInitScript(() => {
     MediaDevices.prototype.getUserMedia = async () => {
-      const audio = new AudioContext();
+      // Chromium's silent sink keeps the oscillator running even without a live speaker.
+      const audio = new AudioContext({ sinkId: { type: 'none' } } as AudioContextOptions);
       const tone = audio.createOscillator();
       const out = audio.createMediaStreamDestination();
       tone.connect(out);
@@ -37,10 +55,12 @@ test('English voice input labels the mock transcript before the applicant sends 
   await page.getByText('I’ve read and agree').tap();
   await h5.button('Start application').tap();
   await expect(page.getByText('What should I call you?')).toBeVisible();
+  const upload = page.waitForRequest('**/speech/transcriptions');
   await h5.button('Speak').tap();
   await expect(page.getByText('Listening (2s)')).toBeVisible();
   await h5.button('Done speaking').tap();
   await expect(h5.input).toHaveValue('My name is Alex');
+  expect(Number(await (await upload).headerValue('content-length'))).toBeGreaterThanOrEqual(800);
   await expect(page.getByText(/Speech recognition is simulated/)).toBeVisible();
   await expect(h5.button(/^0\/7 complete/)).toBeVisible();
   await h5.button('Send').tap();
@@ -59,7 +79,7 @@ test('说话：录音、转文字、核对后再发送', async ({ page, h5 }) =>
   await expect(h5.input).toHaveValue('我叫王小明');
   await expect(page.getByText('演示环境，这是模拟的识别结果。核对后再发。')).toBeVisible();
   await h5.shot('51-语音结果待核对');
-  // The mock refuses recordings under 800 bytes, so a result also proves that real audio arrived.
+  expect(Number(await (await upload).headerValue('content-length'))).toBeGreaterThanOrEqual(800);
   expect((await upload).headers()['content-type']).toMatch(/^audio\/(webm|mp4|ogg)$/);
   await h5.progress(0); // nothing is sent until the applicant presses send
   await h5.say('我叫王小明');
