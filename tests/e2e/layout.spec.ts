@@ -1,0 +1,433 @@
+import { createHash } from 'node:crypto';
+import type { Page } from '@playwright/test';
+import { expect, H5, test } from './h5.ts';
+import { layoutProblems } from './layout-check.ts';
+
+const SCREENS = [
+  { width: 375, height: 667 },
+  { width: 390, height: 844 },
+  { width: 414, height: 896 },
+];
+
+/**
+ * The three ways text gets enlarged on phones, simulated. The last two rewrite the page's own style sheet before it is parsed,
+ * so the app sees them from the first frame, as it would on a phone.
+ */
+const rem = (percent: number) => (css: string) => `${css}html{font-size:${percent}%}`;
+const TEXT = {
+  '100%': null,
+  // Page zoom in Safari and Chrome: the page is laid out for a narrower screen and then drawn larger.
+  '150%页面缩放': 'zoom' as const,
+  // The iPhone's text size, which src/boot.js follows, and the browser's font size setting: everything sized in rem grows.
+  '150%系统字号': rem(150),
+  // WeChat and Android WebView: only the letters grow, boxes and spacing keep their size.
+  '150%微信字号': (css: string) =>
+    css
+      .replace(/font-size:([\d.]*\.?\d+)rem/g, (_, n) => `font-size:${Number(n) * 1.5}rem`)
+      .replace(/font:400 ([\d.]+)rem/, (_, n) => `font:400 ${Number(n) * 1.5}rem`),
+};
+
+const sha = (text: string) => createHash('sha256').update(text).digest('base64');
+
+async function enlarge(page: Page, { width, height }: { width: number; height: number }, change: (typeof TEXT)[keyof typeof TEXT]) {
+  await page.setViewportSize({ width, height });
+  if (!change) return;
+  if (change === 'zoom') {
+    // Measured in iOS 27 Safari at 150%: a 390px screen reports a 260px page and a scale of 1.5.
+    await page.setViewportSize({ width: Math.round(width / 1.5), height: Math.round(height / 1.5) });
+    await page.addInitScript(() => Object.defineProperty(VisualViewport.prototype, 'scale', { get: () => 1.5 }));
+    return;
+  }
+  await page.route(
+    (url) => url.pathname === '/',
+    async (route) => {
+      const response = await route.fetch();
+      const html = await response.text();
+      const css = html.match(/<style>([\s\S]*?)<\/style>/)![1]!;
+      const bigger = change(css);
+      const body = html.replace(css, () => bigger).replace(sha(css), sha(bigger));
+      expect(body, '样式和安全策略都换成放大后的版本').toContain(sha(bigger));
+      await route.fulfill({ response, body });
+    },
+  );
+}
+
+const folder = (width: number, text: string) => `${width}-${text.replace('%', '')}`;
+
+/** Goes through every screen and state once, checking and photographing each. */
+async function tour(h5: H5, look: (name: string) => Promise<void>) {
+  const { page } = h5;
+  await h5.open();
+  await look('01-告知同意');
+  await page.locator('.page').evaluate((el) => el.scrollTo(0, el.scrollHeight));
+  await expect(page.getByText('下面还有，往下滑')).toHaveCount(0);
+  await h5.button('开始报名').tap({ force: true });
+  await expect(page.getByText('先勾选上面的「同意」，才能开始。')).toBeVisible();
+  await look('02-没勾选同意');
+  await h5.button('不同意，打电话咨询').tap();
+  await look('03-不同意');
+  await h5.button('回去再看一遍').tap();
+  await page.getByText('同意以上内容').tap();
+  await h5.button('开始报名').tap();
+  await expect(page.getByText('怎么称呼你？')).toBeVisible();
+  await h5.settled();
+  await look('04-开始对话');
+  await h5.say('王小明');
+  await look('05-出生年月');
+  await h5.pickBirth('1991', '5');
+  await look('06-快捷回答');
+  await h5.button('问政策').tap();
+  await look('07-常见问题');
+  await h5.tap('没有车行吗');
+  await look('08-政策回答');
+  for (const answer of ['东湖街道', '还没想好', '还不确定', '一个月内']) await h5.tap(answer);
+  await look('09-配送经验');
+  await h5.tap('不到 1 年');
+  await look('10-填完7项');
+  await h5.say('你们老板是谁？');
+  await look('11-转人工提示');
+  await h5.openStations();
+  await look('12-站点卡片');
+  await h5.button(/^看全部/).tap();
+  await look('13-全部站点');
+  await page.locator('.station').first().getByRole('button', { name: '更多时间' }).tap();
+  await look('14-选时间');
+  await page.locator('.day').first().getByRole('button').first().tap();
+  await look('15-已选时间');
+  await h5.button(/^约 /).tap();
+  await expect(h5.heading('面试约好了')).toBeVisible();
+  await look('16-预约成功');
+  await h5.button('取消面试').tap();
+  await look('17-确认取消');
+  await h5.button('不取消').tap();
+  await h5.go('/human');
+  await page.getByLabel(/手机号/).fill('138');
+  await h5.button('让专员打给我').tap();
+  await expect(page.getByRole('alert')).toBeVisible();
+  await look('18-找人工');
+  await h5.go('/me');
+  await expect(page.getByText(/信息保存到/)).toBeVisible();
+  await look('19-我的信息');
+  await h5.go('/me/edit/birth_ym');
+  await look('20-更正出生年月');
+  await h5.go('/me/edit/start_text');
+  await look('21-更正到岗时间');
+  await h5.go('/me/edit/name_token');
+  await look('22-更正称呼');
+  await h5.go('/me/copy');
+  await expect(page.locator('pre')).toBeVisible();
+  await look('23-信息副本');
+  await h5.go('/me/delete');
+  await look('24-确认删除');
+  await h5.go('/booking');
+  await h5.button('取消面试').tap();
+  await h5.button('确定取消').tap();
+  await expect(h5.heading('面试已取消')).toBeVisible();
+  await look('25-已取消');
+  await h5.go('/chat');
+  await page.context().setOffline(true);
+  await h5.type('面试要带什么');
+  await expect(page.getByText('还没发出，连上网自动发')).toBeVisible();
+  await expect(page.getByText('网络断了，已填的都在。连上后自动继续。')).toBeVisible();
+  await look('26-断网');
+  await page.context().setOffline(false);
+  await expect(page.locator('.policy').last()).toContainText('带身份证原件');
+  await h5.go('/me/delete');
+  await h5.button('确定删除，不能恢复').tap();
+  await expect(h5.heading('已撤回，信息已删除')).toBeVisible();
+  await look('27-已删除');
+}
+
+const TOURS = [
+  ...SCREENS.flatMap((screen) => Object.entries(TEXT).map(([text, change]) => ({ ...screen, text, change }))),
+  // The iPhone's setting has steps in between: 19, 21 and 23 points instead of 17. The narrowest screen is the hardest.
+  ...[112, 124, 135].map((percent) => ({ ...SCREENS[0]!, text: `${percent}%系统字号`, change: rem(percent) })),
+];
+for (const { width, height, text, change } of TOURS) {
+  test(`${width}px 宽、${text}：27 个画面无溢出、重叠、裁切，AI 标识始终可见`, async ({ page, h5 }, info) => {
+    await enlarge(page, { width, height }, change);
+    const found: string[] = [];
+    let screens = 0;
+    await tour(h5, async (name) => {
+      screens++;
+      await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+      for (const problem of await page.evaluate(layoutProblems)) found.push(`${name}：${problem}`);
+      h5.picturing = true;
+      const path = `reports/screenshots/${info.project.name}/${folder(width, text)}/${name}.png`;
+      await page.screenshot({ path, caret: 'initial' });
+      h5.picturing = false;
+    });
+    expect(found).toEqual([]);
+    expect(screens).toBe(27);
+    // Compared with the width of the screen, which is what counts as large.
+    const size = await page.locator('.ai-bar').evaluate((el) => parseFloat(getComputedStyle(el).fontSize) / innerWidth);
+    expect(size * width, '文字确实放大了').toBeCloseTo((16 * parseInt(text)) / 100, 0);
+  });
+}
+
+// Both seen in real Mobile Safari at 150%. The page stayed taller than the screen, so the agree box could not be
+// reached at all. And the list ended exactly at the edge of the screen, with nothing to say that there was more.
+for (const [text, change] of Object.entries(TEXT).slice(1)) {
+  test(`${text}：按钮在屏幕外时提示往下滑，滑得到，能同意并开始`, async ({ page, h5 }) => {
+    const hint = page.getByText('下面还有，往下滑');
+    await page.setViewportSize({ width: 375, height: 553 }); // iPhone SE, less Safari's own bars
+    await h5.open();
+    await expect(h5.button('开始报名')).toBeInViewport({ ratio: 1 });
+    await expect(hint).toHaveCount(0);
+
+    await enlarge(page, { width: 375, height: 553 }, change);
+    await page.reload();
+    await expect(hint).toBeInViewport({ ratio: 1 });
+    await expect(h5.button('开始报名')).not.toBeInViewport();
+    await expect(async () => {
+      await hint.tap({ timeout: 500 });
+      await expect(hint).toHaveCount(0, { timeout: 700 });
+    }).toPass();
+    await expect(page.getByText('同意以上内容')).toBeInViewport({ ratio: 1 });
+    await page.getByText('同意以上内容').tap();
+    await h5.button('开始报名').tap();
+    await expect(page.getByText('怎么称呼你？')).toBeVisible();
+  });
+}
+
+// The same in the conversation, seen with the iPhone's own text size: half of the quick answers were below the edge.
+test('对话里放不下时也提示往下滑；自己往回翻看时不会被拉回来', async ({ page, h5 }) => {
+  const hint = page.getByText('下面还有，往下滑');
+  await enlarge(page, { width: 390, height: 560 }, TEXT['150%系统字号']);
+  await h5.begin();
+  await h5.say('我叫王小明，1991年5月');
+  await expect(hint).toBeInViewport({ ratio: 1 });
+  await expect(h5.button('南市街道')).not.toBeInViewport({ ratio: 1 });
+  await hint.tap();
+  await expect(hint).toHaveCount(0);
+  await expect(h5.button('南市街道')).toBeInViewport({ ratio: 1 });
+
+  const log = page.locator('.log');
+  await log.evaluate((el) => (el.scrollTop = 0));
+  await expect(hint).toBeVisible(); // this makes the conversation a little shorter, which must not move it
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  expect(await log.evaluate((el) => el.scrollTop)).toBe(0);
+  await h5.tap('南市街道');
+  await h5.progress(3);
+});
+
+// Also seen in real Mobile Safari: the page kept its normal layout, and the label ran into the button below it.
+test('放大已经打开的页面，也会换成大字版面', async ({ page, h5 }) => {
+  await page.addInitScript(() => window.addEventListener('resize', (e) => e.stopImmediatePropagation(), true));
+  await page.setViewportSize({ width: 390, height: 699 });
+  await h5.open();
+  await expect(h5.button('开始报名')).toBeInViewport({ ratio: 1 });
+  await page.setViewportSize({ width: 260, height: 466 });
+  await expect(page.getByText('下面还有，往下滑')).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(layoutProblems)).toEqual([]);
+
+  const agree = page.locator('.agree');
+  await agree.evaluate((el) => (el.style.height = '44px'));
+  expect((await page.evaluate(layoutProblems)).join()).toContain('上下顶出');
+  await agree.evaluate((el) => {
+    el.style.height = '';
+    for (const holder of [el, el.closest<HTMLElement>('.foot')!]) holder.style.position = 'static';
+  });
+  expect((await page.evaluate(layoutProblems)).join()).toContain('勾选框和文字分开了');
+});
+
+test('两指放大页面时版面不动，缩回来照常', async ({ page, h5 }) => {
+  await page.addInitScript(() => {
+    let part = 1; // how much of the page is visible
+    const view = Object.defineProperties(new EventTarget(), {
+      width: { get: () => innerWidth * part },
+      height: { get: () => innerHeight * part },
+      offsetTop: { get: () => (part < 1 ? 80 : 0) },
+      scale: { get: () => 1 / part },
+    });
+    Object.defineProperty(window, 'visualViewport', { value: view });
+    Object.assign(window, { pinch: (p: number) => ((part = p), view.dispatchEvent(new Event('resize'))) });
+  });
+  await page.setViewportSize({ width: 390, height: 664 });
+  await h5.open();
+  for (const part of [0.5, 1]) {
+    await page.evaluate((p) => (window as unknown as { pinch: (p: number) => void }).pinch(p), part);
+    expect(await page.locator('#frame').boundingBox()).toEqual({ x: 0, y: 0, width: 390, height: 664 });
+  }
+});
+
+test('检查程序本身有效：故意弄坏的版面都能查出来', async ({ page, h5 }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await h5.open();
+  await h5.button('不同意，打电话咨询').tap();
+  await expect(h5.heading('不同意也没关系')).toBeVisible();
+  expect(await page.evaluate(layoutProblems)).toEqual([]);
+  const breakages: [string, Record<string, string>, RegExp][] = [
+    ['.foot .btn', { width: '400px' }, /内容超出|占到边距/],
+    ['.foot .btn', { width: 'calc(100% + 12px)' }, /占到边距/],
+    ['.foot .btn.plain', { marginTop: '-40px' }, /重叠|被挡住/],
+    ['.foot .btn.plain', { minHeight: '30px', height: '30px', padding: '0' }, /点击区域太小/],
+    ['.foot .btn.plain', { height: '8px', minHeight: '0', padding: '0' }, /文字跑出/],
+    ['.body p', { whiteSpace: 'nowrap', fontSize: '40px' }, /超出/],
+    ['.body p', { height: '10px', overflow: 'hidden' }, /内容被裁掉/],
+    ['.body p', { color: '#6b756f' }, /文字看不清/],
+    ['.foot', { transform: 'translateY(-310px)' }, /文字被挡住/],
+    ['.ai-bar', { transform: 'translateY(-20px)' }, /AI 标识不在屏幕顶部/],
+    ['.head', { position: 'fixed', top: '0', background: '#fff' }, /AI 标识被挡住/],
+  ];
+  for (const [selector, style, expected] of breakages) {
+    const element = page.locator(selector).first();
+    await element.evaluate((el, s) => Object.assign((el as HTMLElement).style, s), style);
+    expect((await page.evaluate(layoutProblems)).join('\n'), `${selector} ${JSON.stringify(style)}`).toMatch(expected);
+    await element.evaluate((el) => el.removeAttribute('style'));
+  }
+  expect(await page.evaluate(layoutProblems)).toEqual([]);
+});
+
+test.describe('转屏和键盘', () => {
+  const check = async (page: Page) => expect(await page.evaluate(layoutProblems)).toEqual([]);
+
+  for (const [width, height] of [
+    [667, 375],
+    [844, 390],
+    [896, 414],
+  ] as const) {
+    test(`横屏 ${width}×${height}：主要画面可用，转屏不丢内容`, async ({ page, h5 }) => {
+      const turn = (landscape: boolean) =>
+        page.setViewportSize(landscape ? { width, height } : { width: height, height: width });
+      await turn(true);
+      await h5.open();
+      await check(page);
+      await turn(false);
+      await page.getByText('同意以上内容').tap();
+      await turn(true);
+      await expect(page.getByRole('checkbox')).toBeChecked();
+      await h5.button('开始报名').tap();
+      await expect(page.getByText('怎么称呼你？')).toBeVisible();
+      await h5.settled();
+      await h5.input.fill('王小');
+      await turn(false);
+      await expect(h5.input).toHaveValue('王小');
+      await turn(true);
+      await h5.say('我叫王小明，1991年5月，想做全职');
+      await check(page);
+      for (const answer of ['东湖街道', '有', '马上可以', '1 到 3 年']) await h5.tap(answer);
+      await check(page);
+      await h5.book();
+      await check(page);
+      await h5.shot(`70-横屏-${width}`);
+      for (const path of ['/me', '/me/edit/birth_ym', '/me/delete', '/human', '/stations', '/book/st-donghu']) {
+        await h5.go(path);
+        await expect(page.locator('.waiting')).toHaveCount(0);
+        await check(page);
+      }
+      await h5.go('/chat');
+      await turn(false);
+      await h5.progress(7);
+      await check(page);
+    });
+  }
+
+  test('安卓弹出键盘：AI 标识、问题和输入框都看得到', async ({ page, h5 }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await h5.begin();
+    await h5.say('王小明');
+    await h5.input.tap();
+    await page.setViewportSize({ width: 390, height: 480 }); // the page itself gets shorter
+    await expect(page.locator('html')).toHaveClass(/keyboard/);
+    await expect(h5.input).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('.ai.now')).toBeInViewport({ ratio: 1 });
+    await check(page);
+    await h5.shot('71-键盘弹出');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.locator('html')).not.toHaveClass(/keyboard/);
+  });
+
+  /** iOS keeps the page height and moves the visible area instead. Reproduce what visualViewport reports then. */
+  const iosKeyboard = async (page: Page) => {
+    await page.addInitScript(() => {
+      let open: { height: number; offsetTop: number } | null = null;
+      const view = Object.defineProperties(new EventTarget(), {
+        width: { get: () => innerWidth },
+        height: { get: () => open?.height ?? innerHeight },
+        offsetTop: { get: () => open?.offsetTop ?? 0 },
+        scale: { value: 1 },
+      });
+      Object.defineProperty(window, 'visualViewport', { value: view });
+      Object.assign(window, {
+        keyboard: (height: number, offsetTop: number) => {
+          open = { height, offsetTop };
+          view.dispatchEvent(new Event('resize'));
+        },
+      });
+    });
+    await page.setViewportSize({ width: 390, height: 664 });
+    return () => page.evaluate(() => (window as unknown as { keyboard: (h: number, t: number) => void }).keyboard(330, 260));
+  };
+
+  test('iOS 弹出键盘：页面被顶起时，内容跟着可见区域走', async ({ page, h5 }) => {
+    const raiseKeyboard = await iosKeyboard(page);
+    await h5.begin();
+    await h5.input.tap();
+    await raiseKeyboard();
+    const area = await page.evaluate(() => {
+      const box = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+      return { notice: box('.ai-bar').top, input: box('.type input').bottom, question: box('.ai.now').top, foot: box('.foot').top };
+    });
+    expect(area.notice).toBe(260);
+    expect(area.input).toBeLessThanOrEqual(260 + 330);
+    expect(area.question).toBeGreaterThan(260);
+    expect(area.question).toBeLessThan(area.foot);
+  });
+
+  // Both were real bugs. iOS Safari dropped the click when the page scrolled as the field lost focus; in Chromium the
+  // button had already moved away, because the layout changed as the focus arrived on it.
+  for (const [kind, prepare] of [
+    ['页面被顶起（iOS）', iosKeyboard],
+    ['页面变矮（安卓）', async (page: Page) => () => page.setViewportSize({ width: 390, height: 400 })],
+  ] as const) {
+    test(`键盘开着点按钮，按下到生效之间页面不动，一次就成功：${kind}`, async ({ page, h5 }) => {
+      await page.setViewportSize({ width: 390, height: 664 });
+      const raiseKeyboard = await prepare(page);
+      /** A finger, not a mouse: phones send press, focus change and click in one go. */
+      const tapOnce = async (name: string) => {
+        await expect(page.locator('html')).toHaveClass(/keyboard/);
+        const button = h5.button(name);
+        await button.evaluate((el) => {
+          const seen: string[] = [];
+          const scroll = window.scrollTo.bind(window) as (x: number, y: number) => void;
+          let pressed = NaN;
+          window.scrollTo = ((x: number, y: number) => {
+            if (!Number.isNaN(pressed)) seen.push('页面滚动');
+            scroll(x, y);
+          }) as typeof window.scrollTo;
+          el.addEventListener('mousedown', () => (pressed = el.getBoundingClientRect().top));
+          document.addEventListener('click', (e) => {
+            const moved = el.getBoundingClientRect().top !== pressed;
+            seen.push(!el.contains(e.target as Node) ? '没点到按钮' : moved ? '按钮移位后才点击' : '点击');
+          }, { capture: true, once: true });
+          Object.assign(window, { seen });
+        });
+        await button.tap();
+        await expect.poll(() => page.evaluate(() => (window as unknown as { seen: string[] }).seen[0])).toBe('点击');
+      };
+      await h5.begin();
+      await h5.input.fill('王小明');
+      await raiseKeyboard();
+      await tapOnce('发送');
+      await h5.progress(1);
+      await expect(h5.input).not.toBeFocused(); // the keyboard closes and makes room for the next choices
+
+      await page.setViewportSize({ width: 390, height: 664 });
+      await h5.go('/me/edit/name_token');
+      await page.getByLabel('新的称呼').fill('李小红');
+      await raiseKeyboard();
+      await tapOnce('保存');
+      await expect(page.locator('.rows dd').first()).toHaveText('李**');
+    });
+  }
+
+  test('在电脑上打开：居中成手机宽度，不拉伸', async ({ page, h5 }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await h5.open();
+    await check(page);
+    const frame = await page.locator('#frame').boundingBox();
+    expect(frame!.width).toBe(480);
+    expect(frame!.x).toBe(400);
+  });
+});

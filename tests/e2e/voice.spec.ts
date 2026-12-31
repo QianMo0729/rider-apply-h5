@@ -1,0 +1,129 @@
+import type { Page } from '@playwright/test';
+import { expect, test } from './h5.ts';
+
+/** Replaces only the microphone with a tone. Recording, encoding, upload and the reply are the real thing. */
+async function fakeMicrophone(page: Page) {
+  const canRecord = await page.evaluate(() => 'MediaRecorder' in window);
+  test.skip(!canRecord, 'Playwright 的 Linux 版 WebKit 没有录音功能；macOS 版 WebKit 和 Chromium 会跑这一项');
+  await page.addInitScript(() => {
+    MediaDevices.prototype.getUserMedia = async () => {
+      const audio = new AudioContext();
+      const tone = audio.createOscillator();
+      const out = audio.createMediaStreamDestination();
+      tone.connect(out);
+      tone.start();
+      return out.stream;
+    };
+  });
+}
+
+/** The recorder is never reached here, so where it is missing it only has to exist. */
+const refuse = (page: Page, name: string) =>
+  page.addInitScript((n) => {
+    const w = window as unknown as Record<string, unknown>;
+    w.MediaRecorder ??= class {};
+    const getUserMedia = async () => {
+      throw new DOMException('', n);
+    };
+    // On the prototype: WebKit may recreate navigator.mediaDevices and lose anything attached to it.
+    if (navigator.mediaDevices) MediaDevices.prototype.getUserMedia = getUserMedia;
+    else Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia } });
+  }, name);
+
+test('说话：录音、转文字、核对后再发送', async ({ page, h5 }) => {
+  await fakeMicrophone(page);
+  await h5.begin();
+  const upload = page.waitForRequest('**/speech/transcriptions');
+  await h5.button('说话').tap();
+  await expect(page.getByText(/^在听，请说/)).toBeVisible();
+  await h5.shot('50-语音输入');
+  await expect(page.getByText('在听，请说（2 秒）')).toBeVisible();
+  await h5.button('说完了').tap();
+  await expect(h5.input).toHaveValue('我叫王小明');
+  await expect(page.getByText('演示环境，这是模拟的识别结果。核对后再发。')).toBeVisible();
+  await h5.shot('51-语音结果待核对');
+  // The mock refuses recordings under 800 bytes, so a result also proves that real audio arrived.
+  expect((await upload).headers()['content-type']).toMatch(/^audio\/(webm|mp4|ogg)$/);
+  await h5.progress(0); // nothing is sent until the applicant presses send
+  await h5.say('我叫王小明');
+  await h5.progress(1);
+});
+
+for (const [name, hint] of [
+  ['NotAllowedError', '没有麦克风权限，请打字。'],
+  ['NotFoundError', '录音没成功，请打字。'],
+] as const) {
+  test(`麦克风打不开（${name}）：说明原因，回到打字`, async ({ page, h5 }) => {
+    await refuse(page, name);
+    await h5.begin();
+    await h5.button('说话').tap();
+    await expect(page.getByText(hint)).toBeVisible();
+    await expect(h5.input).toBeFocused();
+    await h5.say('王小明');
+    await h5.progress(1);
+  });
+}
+
+test('麦克风权限慢慢看、慢慢点也来得及；一直没有回应才放弃', async ({ page, h5 }) => {
+  await page.clock.install();
+  await page.addInitScript(() => {
+    const w = window as unknown as Record<string, unknown>;
+    w.MediaRecorder ??= class {};
+    const getUserMedia = () => new Promise(() => {});
+    if (navigator.mediaDevices) MediaDevices.prototype.getUserMedia = getUserMedia as never;
+    else Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia } });
+  });
+  await h5.begin();
+  await h5.button('说话').tap();
+  await expect(page.getByText('手机问能不能用麦克风时，点「允许」。')).toBeVisible();
+  await page.clock.fastForward(45_000);
+  await expect(page.getByText('正在打开麦克风…')).toBeVisible();
+  await h5.button('不说了，打字').tap();
+  await expect(h5.input).toBeVisible();
+
+  await h5.button('说话').tap();
+  await expect(page.getByText('正在打开麦克风…')).toBeVisible();
+  await page.clock.fastForward(61_000);
+  await expect(page.getByText('录音没成功，请打字。')).toBeVisible();
+  await expect(h5.input).toBeFocused();
+});
+
+test('浏览器不支持录音：说明原因，回到打字', async ({ page, h5 }) => {
+  await page.addInitScript(() => Object.defineProperty(window, 'MediaRecorder', { value: undefined }));
+  await h5.begin();
+  await h5.button('说话').tap();
+  await expect(page.getByText('这个浏览器不支持语音，请打字。')).toBeVisible();
+  await expect(h5.input).toBeFocused();
+});
+
+for (const [title, status, hint] of [
+  ['识别失败', 422, '没听清，请打字，或者再说一次。'],
+  ['语音服务出错', 500, '没听清，请打字，或者再说一次。'],
+  ['断网', 0, '网络没连上，语音先用不了，请打字。'],
+] as const) {
+  test(`${title}：回到打字，不丢进度`, async ({ page, h5 }) => {
+    await fakeMicrophone(page);
+    await page.route('**/speech/transcriptions', (r) =>
+      status ? r.fulfill({ status, json: { code: 'x', message: 'x' } }) : r.abort(),
+    );
+    await h5.begin();
+    await h5.button('说话').tap();
+    await expect(page.getByText(/^在听，请说/)).toBeVisible();
+    await h5.button('说完了').tap();
+    await expect(page.getByText(hint)).toBeVisible();
+    await expect(h5.input).toHaveValue('');
+    await h5.say('王小明');
+    await h5.progress(1);
+  });
+}
+
+test('录到一半不想说了，直接回到打字，不上传', async ({ page, h5 }) => {
+  await fakeMicrophone(page);
+  await h5.begin();
+  const calls = h5.watch();
+  await h5.button('说话').tap();
+  await expect(page.getByText(/^在听，请说/)).toBeVisible();
+  await h5.button('不说了，打字').tap();
+  await expect(h5.input).toBeVisible();
+  expect(calls.filter((c) => c.path.startsWith('/speech'))).toEqual([]);
+});
