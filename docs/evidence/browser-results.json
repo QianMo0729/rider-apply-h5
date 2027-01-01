@@ -1,6 +1,6 @@
 {
   "starts": {
-    "docker": "2026-12-31T19:40:13.988Z",
+    "docker": "2027-01-01T04:23:13.592Z",
     "macOS": "2027-01-01T04:02:50.527Z"
   },
   "total": 232,
@@ -14,7 +14,7 @@
       "english": "Free the old time and update the confirmation after a time change",
       "docker": {
         "status": "passed",
-        "ms": 5947
+        "ms": 5047
       },
       "macOS": {
         "status": "passed",
@@ -29,7 +29,7 @@
       "english": "Free the old time and update the confirmation after a time change",
       "docker": {
         "status": "passed",
-        "ms": 5645
+        "ms": 5575
       },
       "macOS": {
         "status": "passed",
@@ -44,7 +44,7 @@
       "english": "Switch to a different station when rescheduling",
       "docker": {
         "status": "passed",
-        "ms": 5602
+        "ms": 4772
       },
       "macOS": {
         "status": "passed",
@@ -59,7 +59,7 @@
       "english": "Switch to a different station when rescheduling",
       "docker": {
         "status": "passed",
-        "ms": 5439
+        "ms": 5398
       },
       "macOS": {
         "status": "passed",
@@ -74,7 +74,7 @@
       "english": "Confirm cancellation, release capacity and allow another booking",
       "docker": {
         "status": "passed",
-        "ms": 6548
+        "ms": 5583
       },
       "macOS": {
         "status": "passed",
@@ -89,7 +89,7 @@
       "english": "Confirm cancellation, release capacity and allow another booking",
       "docker": {
         "status": "passed",
-        "ms": 5592
+        "ms": 5547
       },
       "macOS": {
         "status": "passed",
@@ -104,7 +104,7 @@
       "english": "Deduplicate a double tap on the booking button",
       "docker": {
         "status": "passed",
-        "ms": 4351
+        "ms": 3809
       },
       "macOS": {
         "status": "passed",
@@ -119,7 +119,7 @@
       "english": "Deduplicate a double tap on the booking button",
       "docker": {
         "status": "passed",
-        "ms": 3915
+        "ms": 3814
       },
       "macOS": {
         "status": "passed",
@@ -134,7 +134,7 @@
       "english": "Recover the same booking after losing a successful reply",
       "docker": {
         "status": "passed",
-        "ms": 5335
+        "ms": 4824
       },
       "macOS": {
         "status": "passed",
@@ -149,7 +149,7 @@
       "english": "Recover the same booking after losing a successful reply",
       "docker": {
         "status": "passed",
-        "ms": 4953
+        "ms": 4790
       },
       "macOS": {
         "status": "passed",
@@ -164,7 +164,7 @@
       "english": "Explain a newly full time slot and refresh the alternatives",
       "docker": {
         "status": "passed",
-        "ms": 8589
+        "ms": 7602
       },
       "macOS": {
         "status": "passed",
@@ -179,7 +179,7 @@
       "english": "Explain a newly full time slot and refresh the alternatives",
       "docker": {
         "status": "passed",
-        "ms": 7723
+        "ms": 7594
       },
       "macOS": {
         "status": "passed",
@@ -194,7 +194,7 @@
       "english": "Require a time before submitting a booking",
       "docker": {
         "status": "passed",
-        "ms": 3717
+        "ms": 3223
       },
       "macOS": {
         "status": "passed",
@@ -209,7 +209,7 @@
       "english": "Require a time before submitting a booking",
       "docker": {
         "status": "passed",
-        "ms": 3316
+        "ms": 3254
       },
       "macOS": {
         "status": "passed",
@@ -224,7 +224,7 @@
       "english": "Block direct booking until all seven answers are complete",
       "docker": {
         "status": "passed",
-        "ms": 1975
+        "ms": 1694
       },
       "macOS": {
         "status": "passed",
@@ -254,7 +254,7 @@
       "english": "Retry station loading or change areas and ask staff if none are available",
       "docker": {
         "status": "passed",
-        "ms": 4752
+        "ms": 4078
       },
       "macOS": {
         "status": "passed",
@@ -269,7 +269,7 @@
       "english": "Retry station loading or change areas and ask staff if none are available",
       "docker": {
         "status": "passed",
-        "ms": 4012
+        "ms": 3925
       },
       "macOS": {
         "status": "passed",
@@ -284,7 +284,7 @@
       "english": "Keep the chat intact across navigation",
       "docker": {
         "status": "passed",
-        "ms": 2217
+        "ms": 1765
       },
       "macOS": {
         "status": "passed",
@@ -299,7 +299,7 @@
       "english": "Keep the chat intact across navigation",
       "docker": {
         "status": "passed",
-        "ms": 1640
+        "ms": 1663
       },
       "macOS": {
         "status": "passed",
@@ -314,7 +314,7 @@
       "english": "Open missing fields and data controls from My info",
       "docker": {
         "status": "passed",
-        "ms": 3123
+        "ms": 2417
       },
       "macOS": {
         "status": "passed",
@@ -329,7 +329,7 @@
       "english": "Open missing fields and data controls from My info",
       "docker": {
         "status": "passed",
-        "ms": 2080
+        "ms": 1959
       },
       "macOS": {
         "status": "passed",
@@ -344,7 +344,7 @@
       "english": "Check directions, relay number, copy address and interview buttons",
       "docker": {
         "status": "passed",
-        "ms": 4456
+        "ms": 3810
       },
       "macOS": {
         "status": "passed",
@@ -359,7 +359,7 @@
       "english": "Check directions, relay number, copy address and interview buttons",
       "docker": {
         "status": "passed",
-        "ms": 3725
+        "ms": 3749
       },
       "macOS": {
         "status": "passed",
@@ -374,7 +374,7 @@
       "english": "Require agreement and redirect protected links to the notice",
       "docker": {
         "status": "passed",
-        "ms": 411
+        "ms": 208
       },
       "macOS": {
         "status": "passed",
@@ -389,7 +389,7 @@
       "english": "Require agreement and redirect protected links to the notice",
       "docker": {
         "status": "passed",
-        "ms": 257
+        "ms": 235
       },
       "macOS": {
         "status": "passed",
@@ -404,7 +404,7 @@
       "english": "Block submission after unchecking consent",
       "docker": {
         "status": "passed",
-        "ms": 497
+        "ms": 251
       },
       "macOS": {
         "status": "passed",
@@ -419,7 +419,7 @@
       "english": "Block submission after unchecking consent",
       "docker": {
         "status": "passed",
-        "ms": 255
+        "ms": 266
       },
       "macOS": {
         "status": "passed",
@@ -434,7 +434,7 @@
       "english": "Fit the five privacy disclosures on one screen",
       "docker": {
         "status": "passed",
-        "ms": 828
+        "ms": 452
       },
       "macOS": {
         "status": "passed",
@@ -449,7 +449,7 @@
       "english": "Fit the five privacy disclosures on one screen",
       "docker": {
         "status": "passed",
-        "ms": 509
+        "ms": 570
       },
       "macOS": {
         "status": "passed",
@@ -464,7 +464,7 @@
       "english": "Match notice version, time and channel across screen, request and server",
       "docker": {
         "status": "passed",
-        "ms": 1685
+        "ms": 1313
       },
       "macOS": {
         "status": "passed",
@@ -479,7 +479,7 @@
       "english": "Match notice version, time and channel across screen, request and server",
       "docker": {
         "status": "passed",
-        "ms": 1344
+        "ms": 1335
       },
       "macOS": {
         "status": "passed",
@@ -494,7 +494,7 @@
       "english": "Allow a call after declining without collecting data",
       "docker": {
         "status": "passed",
-        "ms": 463
+        "ms": 240
       },
       "macOS": {
         "status": "passed",
@@ -509,7 +509,7 @@
       "english": "Allow a call after declining without collecting data",
       "docker": {
         "status": "passed",
-        "ms": 295
+        "ms": 285
       },
       "macOS": {
         "status": "passed",
@@ -524,7 +524,7 @@
       "english": "Use direct for missing or invalid channel codes",
       "docker": {
         "status": "passed",
-        "ms": 1211
+        "ms": 1025
       },
       "macOS": {
         "status": "passed",
@@ -539,7 +539,7 @@
       "english": "Use direct for missing or invalid channel codes",
       "docker": {
         "status": "passed",
-        "ms": 1044
+        "ms": 1070
       },
       "macOS": {
         "status": "passed",
@@ -554,7 +554,7 @@
       "english": "Reject an outdated consent version",
       "docker": {
         "status": "passed",
-        "ms": 472
+        "ms": 262
       },
       "macOS": {
         "status": "passed",
@@ -569,7 +569,7 @@
       "english": "Reject an outdated consent version",
       "docker": {
         "status": "passed",
-        "ms": 256
+        "ms": 266
       },
       "macOS": {
         "status": "passed",
@@ -584,7 +584,7 @@
       "english": "Retry an offline start with the original consent time",
       "docker": {
         "status": "passed",
-        "ms": 3175
+        "ms": 2895
       },
       "macOS": {
         "status": "passed",
@@ -599,7 +599,7 @@
       "english": "Retry an offline start with the original consent time",
       "docker": {
         "status": "passed",
-        "ms": 2962
+        "ms": 2963
       },
       "macOS": {
         "status": "passed",
@@ -614,7 +614,7 @@
       "english": "Show the AI notice, consent and hotline when JavaScript is disabled",
       "docker": {
         "status": "passed",
-        "ms": 287
+        "ms": 119
       },
       "macOS": {
         "status": "passed",
@@ -629,7 +629,7 @@
       "english": "Show the AI notice, consent and hotline when JavaScript is disabled",
       "docker": {
         "status": "passed",
-        "ms": 201
+        "ms": 202
       },
       "macOS": {
         "status": "passed",
@@ -644,7 +644,7 @@
       "english": "Preserve the message and offer manual retry after service failures",
       "docker": {
         "status": "passed",
-        "ms": 5220
+        "ms": 4796
       },
       "macOS": {
         "status": "passed",
@@ -659,7 +659,7 @@
       "english": "Preserve the message and offer manual retry after service failures",
       "docker": {
         "status": "passed",
-        "ms": 4989
+        "ms": 4817
       },
       "macOS": {
         "status": "passed",
@@ -674,7 +674,7 @@
       "english": "Explain expired access, clear local records and allow a new application",
       "docker": {
         "status": "passed",
-        "ms": 2162
+        "ms": 1236
       },
       "macOS": {
         "status": "passed",
@@ -689,7 +689,7 @@
       "english": "Explain expired access, clear local records and allow a new application",
       "docker": {
         "status": "passed",
-        "ms": 1375
+        "ms": 1221
       },
       "macOS": {
         "status": "passed",
@@ -704,7 +704,7 @@
       "english": "Remove ID, bank card and phone numbers before storage or transmission",
       "docker": {
         "status": "passed",
-        "ms": 1985
+        "ms": 1462
       },
       "macOS": {
         "status": "passed",
@@ -719,7 +719,7 @@
       "english": "Remove ID, bank card and phone numbers before storage or transmission",
       "docker": {
         "status": "passed",
-        "ms": 1675
+        "ms": 1510
       },
       "macOS": {
         "status": "passed",
@@ -734,7 +734,7 @@
       "english": "Clarify unknown answers and render unusual input as plain text",
       "docker": {
         "status": "passed",
-        "ms": 2873
+        "ms": 2313
       },
       "macOS": {
         "status": "passed",
@@ -749,7 +749,7 @@
       "english": "Clarify unknown answers and render unusual input as plain text",
       "docker": {
         "status": "passed",
-        "ms": 2651
+        "ms": 2342
       },
       "macOS": {
         "status": "passed",
@@ -764,7 +764,7 @@
       "english": "Ignore double taps on quick answers",
       "docker": {
         "status": "passed",
-        "ms": 2437
+        "ms": 1990
       },
       "macOS": {
         "status": "passed",
@@ -779,7 +779,7 @@
       "english": "Ignore double taps on quick answers",
       "docker": {
         "status": "passed",
-        "ms": 2300
+        "ms": 2012
       },
       "macOS": {
         "status": "passed",
@@ -794,7 +794,7 @@
       "english": "Create only one session after repeated start taps",
       "docker": {
         "status": "passed",
-        "ms": 1296
+        "ms": 978
       },
       "macOS": {
         "status": "passed",
@@ -809,7 +809,7 @@
       "english": "Create only one session after repeated start taps",
       "docker": {
         "status": "passed",
-        "ms": 1255
+        "ms": 1054
       },
       "macOS": {
         "status": "passed",
@@ -824,7 +824,7 @@
       "english": "Recover from a corrupt local record",
       "docker": {
         "status": "passed",
-        "ms": 720
+        "ms": 247
       },
       "macOS": {
         "status": "passed",
@@ -839,7 +839,7 @@
       "english": "Recover from a corrupt local record",
       "docker": {
         "status": "passed",
-        "ms": 676
+        "ms": 366
       },
       "macOS": {
         "status": "passed",
@@ -854,7 +854,7 @@
       "english": "Warn about disabled storage and allow registration",
       "docker": {
         "status": "passed",
-        "ms": 1635
+        "ms": 1333
       },
       "macOS": {
         "status": "passed",
@@ -869,7 +869,7 @@
       "english": "Warn about disabled storage and allow registration",
       "docker": {
         "status": "passed",
-        "ms": 1551
+        "ms": 1359
       },
       "macOS": {
         "status": "passed",
@@ -884,7 +884,7 @@
       "english": "Send security headers and avoid caching API data",
       "docker": {
         "status": "passed",
-        "ms": 333
+        "ms": 128
       },
       "macOS": {
         "status": "passed",
@@ -899,7 +899,7 @@
       "english": "Send security headers and avoid caching API data",
       "docker": {
         "status": "passed",
-        "ms": 291
+        "ms": 210
       },
       "macOS": {
         "status": "passed",
@@ -914,7 +914,7 @@
       "english": "Apply, book and withdraw over local HTTP with voice fallback",
       "docker": {
         "status": "passed",
-        "ms": 4579
+        "ms": 4153
       },
       "macOS": {
         "status": "passed",
@@ -929,7 +929,7 @@
       "english": "Apply, book and withdraw over local HTTP with voice fallback",
       "docker": {
         "status": "passed",
-        "ms": 4413
+        "ms": 3898
       },
       "macOS": {
         "status": "passed",
@@ -944,7 +944,7 @@
       "english": "Cite sources for six common questions without promising earnings",
       "docker": {
         "status": "passed",
-        "ms": 3777
+        "ms": 3304
       },
       "macOS": {
         "status": "passed",
@@ -959,7 +959,7 @@
       "english": "Cite sources for six common questions without promising earnings",
       "docker": {
         "status": "passed",
-        "ms": 3462
+        "ms": 3188
       },
       "macOS": {
         "status": "passed",
@@ -974,7 +974,7 @@
       "english": "Accept multiple answers and spoken Chinese numerals",
       "docker": {
         "status": "passed",
-        "ms": 2054
+        "ms": 1614
       },
       "macOS": {
         "status": "passed",
@@ -989,7 +989,7 @@
       "english": "Accept multiple answers and spoken Chinese numerals",
       "docker": {
         "status": "passed",
-        "ms": 1842
+        "ms": 1674
       },
       "macOS": {
         "status": "passed",
@@ -1004,7 +1004,7 @@
       "english": "Refer unsupported policy questions to staff",
       "docker": {
         "status": "passed",
-        "ms": 1479
+        "ms": 1383
       },
       "macOS": {
         "status": "passed",
@@ -1019,7 +1019,7 @@
       "english": "Refer unsupported policy questions to staff",
       "docker": {
         "status": "passed",
-        "ms": 1576
+        "ms": 1424
       },
       "macOS": {
         "status": "passed",
@@ -1034,7 +1034,7 @@
       "english": "Reach a person and leave a callback number from any screen",
       "docker": {
         "status": "passed",
-        "ms": 2946
+        "ms": 2864
       },
       "macOS": {
         "status": "passed",
@@ -1049,7 +1049,7 @@
       "english": "Reach a person and leave a callback number from any screen",
       "docker": {
         "status": "passed",
-        "ms": 3131
+        "ms": 2834
       },
       "macOS": {
         "status": "passed",
@@ -1064,7 +1064,7 @@
       "english": "Stop respectfully for minors and offer immediate erasure",
       "docker": {
         "status": "passed",
-        "ms": 1970
+        "ms": 1819
       },
       "macOS": {
         "status": "passed",
@@ -1079,7 +1079,7 @@
       "english": "Stop respectfully for minors and offer immediate erasure",
       "docker": {
         "status": "passed",
-        "ms": 2270
+        "ms": 1832
       },
       "macOS": {
         "status": "passed",
@@ -1094,7 +1094,7 @@
       "english": "System browser simulation from channel and consent to interview confirmation",
       "docker": {
         "status": "passed",
-        "ms": 7375
+        "ms": 5716
       },
       "macOS": {
         "status": "passed",
@@ -1109,7 +1109,7 @@
       "english": "System browser simulation from channel and consent to interview confirmation",
       "docker": {
         "status": "passed",
-        "ms": 5940
+        "ms": 5602
       },
       "macOS": {
         "status": "passed",
@@ -1124,7 +1124,7 @@
       "english": "WeChat user agent simulation from channel and consent to interview confirmation",
       "docker": {
         "status": "passed",
-        "ms": 5757
+        "ms": 5177
       },
       "macOS": {
         "status": "passed",
@@ -1139,7 +1139,7 @@
       "english": "WeChat user agent simulation from channel and consent to interview confirmation",
       "docker": {
         "status": "passed",
-        "ms": 5548
+        "ms": 5169
       },
       "macOS": {
         "status": "passed",
@@ -1154,7 +1154,7 @@
       "english": "Chinese is the default. Both languages keep the channel, consent version, session and answers",
       "docker": {
         "status": "passed",
-        "ms": 2598
+        "ms": 2423
       },
       "macOS": {
         "status": "passed",
@@ -1169,7 +1169,7 @@
       "english": "Chinese is the default. Both languages keep the channel, consent version, session and answers",
       "docker": {
         "status": "passed",
-        "ms": 3310
+        "ms": 2480
       },
       "macOS": {
         "status": "passed",
@@ -1184,7 +1184,7 @@
       "english": "Switching languages warns about unsent data in both languages without saving a draft",
       "docker": {
         "status": "passed",
-        "ms": 1449
+        "ms": 1298
       },
       "macOS": {
         "status": "passed",
@@ -1199,7 +1199,7 @@
       "english": "Switching languages warns about unsent data in both languages without saving a draft",
       "docker": {
         "status": "passed",
-        "ms": 2194
+        "ms": 1301
       },
       "macOS": {
         "status": "passed",
@@ -1214,7 +1214,7 @@
       "english": "English consent fits one screen and requires explicit agreement",
       "docker": {
         "status": "passed",
-        "ms": 503
+        "ms": 336
       },
       "macOS": {
         "status": "passed",
@@ -1229,7 +1229,7 @@
       "english": "English consent fits one screen and requires explicit agreement",
       "docker": {
         "status": "passed",
-        "ms": 928
+        "ms": 456
       },
       "macOS": {
         "status": "passed",
@@ -1244,7 +1244,7 @@
       "english": "English chat, cited policies, booking, correction, export and erasure",
       "docker": {
         "status": "passed",
-        "ms": 9797
+        "ms": 9018
       },
       "macOS": {
         "status": "passed",
@@ -1259,7 +1259,7 @@
       "english": "English chat, cited policies, booking, correction, export and erasure",
       "docker": {
         "status": "passed",
-        "ms": 9270
+        "ms": 8865
       },
       "macOS": {
         "status": "passed",
@@ -1274,7 +1274,7 @@
       "english": "English application stops on the age check and offers immediate erasure",
       "docker": {
         "status": "passed",
-        "ms": 2656
+        "ms": 2052
       },
       "macOS": {
         "status": "passed",
@@ -1289,7 +1289,7 @@
       "english": "English application stops on the age check and offers immediate erasure",
       "docker": {
         "status": "passed",
-        "ms": 2409
+        "ms": 2014
       },
       "macOS": {
         "status": "passed",
@@ -1304,7 +1304,7 @@
       "english": "Offline in English › English shell reloads offline and retries a pending answer only once",
       "docker": {
         "status": "passed",
-        "ms": 13056
+        "ms": 12356
       },
       "macOS": {
         "status": "passed",
@@ -1319,7 +1319,7 @@
       "english": "Offline in English › English shell reloads offline and retries a pending answer only once",
       "docker": {
         "status": "passed",
-        "ms": 12459
+        "ms": 12394
       },
       "macOS": {
         "status": "passed",
@@ -1334,7 +1334,7 @@
       "english": "Chinese 375px 100%, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 11034
+        "ms": 9977
       },
       "macOS": {
         "status": "passed",
@@ -1349,7 +1349,7 @@
       "english": "Chinese 375px 100%, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 9817
+        "ms": 9560
       },
       "macOS": {
         "status": "passed",
@@ -1364,7 +1364,7 @@
       "english": "English 375px 100%, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 12030
+        "ms": 10036
       },
       "macOS": {
         "status": "passed",
@@ -1379,7 +1379,7 @@
       "english": "English 375px 100%, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 10193
+        "ms": 9793
       },
       "macOS": {
         "status": "passed",
@@ -1394,7 +1394,7 @@
       "english": "Chinese 375px 150% page zoom, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 15219
+        "ms": 9940
       },
       "macOS": {
         "status": "passed",
@@ -1409,7 +1409,7 @@
       "english": "Chinese 375px 150% page zoom, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 9721
+        "ms": 9334
       },
       "macOS": {
         "status": "passed",
@@ -1424,7 +1424,7 @@
       "english": "English 375px 150% zoom, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 17943
+        "ms": 10177
       },
       "macOS": {
         "status": "passed",
@@ -1439,7 +1439,7 @@
       "english": "English 375px 150% zoom, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 9768
+        "ms": 9213
       },
       "macOS": {
         "status": "passed",
@@ -1454,7 +1454,7 @@
       "english": "Chinese 375px 150% system text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 18017
+        "ms": 10442
       },
       "macOS": {
         "status": "passed",
@@ -1469,7 +1469,7 @@
       "english": "Chinese 375px 150% system text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 11336
+        "ms": 9895
       },
       "macOS": {
         "status": "passed",
@@ -1484,7 +1484,7 @@
       "english": "English 375px 150% system text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 13695
+        "ms": 9934
       },
       "macOS": {
         "status": "passed",
@@ -1499,7 +1499,7 @@
       "english": "English 375px 150% system text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 11312
+        "ms": 9667
       },
       "macOS": {
         "status": "passed",
@@ -1514,7 +1514,7 @@
       "english": "Chinese 375px 150% simulated WeChat text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 10686
+        "ms": 10232
       },
       "macOS": {
         "status": "passed",
@@ -1529,7 +1529,7 @@
       "english": "Chinese 375px 150% simulated WeChat text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 15797
+        "ms": 9727
       },
       "macOS": {
         "status": "passed",
@@ -1544,7 +1544,7 @@
       "english": "English 375px 150% WeChat text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 10809
+        "ms": 9891
       },
       "macOS": {
         "status": "passed",
@@ -1559,7 +1559,7 @@
       "english": "English 375px 150% WeChat text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 24095
+        "ms": 9868
       },
       "macOS": {
         "status": "passed",
@@ -1574,7 +1574,7 @@
       "english": "Chinese 390px 100%, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 10127
+        "ms": 9834
       },
       "macOS": {
         "status": "passed",
@@ -1589,7 +1589,7 @@
       "english": "Chinese 390px 100%, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 27306
+        "ms": 9702
       },
       "macOS": {
         "status": "passed",
@@ -1604,7 +1604,7 @@
       "english": "English 390px 100%, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 10292
+        "ms": 10031
       },
       "macOS": {
         "status": "passed",
@@ -1619,7 +1619,7 @@
       "english": "English 390px 100%, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 26354
+        "ms": 9887
       },
       "macOS": {
         "status": "passed",
@@ -1634,7 +1634,7 @@
       "english": "Chinese 390px 150% page zoom, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 10274
+        "ms": 9970
       },
       "macOS": {
         "status": "passed",
@@ -1649,7 +1649,7 @@
       "english": "Chinese 390px 150% page zoom, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 20390
+        "ms": 9214
       },
       "macOS": {
         "status": "passed",
@@ -1664,7 +1664,7 @@
       "english": "English 390px 150% zoom, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 10796
+        "ms": 9942
       },
       "macOS": {
         "status": "passed",
@@ -1679,7 +1679,7 @@
       "english": "English 390px 150% zoom, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 20717
+        "ms": 9271
       },
       "macOS": {
         "status": "passed",
@@ -1694,7 +1694,7 @@
       "english": "Chinese 390px 150% system text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 11032
+        "ms": 10695
       },
       "macOS": {
         "status": "passed",
@@ -1709,7 +1709,7 @@
       "english": "Chinese 390px 150% system text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 31344
+        "ms": 10593
       },
       "macOS": {
         "status": "passed",
@@ -1724,7 +1724,7 @@
       "english": "English 390px 150% system text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 10855
+        "ms": 10473
       },
       "macOS": {
         "status": "passed",
@@ -1739,7 +1739,7 @@
       "english": "English 390px 150% system text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 34710
+        "ms": 10646
       },
       "macOS": {
         "status": "passed",
@@ -1754,7 +1754,7 @@
       "english": "Chinese 390px 150% simulated WeChat text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 10889
+        "ms": 10198
       },
       "macOS": {
         "status": "passed",
@@ -1769,7 +1769,7 @@
       "english": "Chinese 390px 150% simulated WeChat text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 32765
+        "ms": 10192
       },
       "macOS": {
         "status": "passed",
@@ -1784,7 +1784,7 @@
       "english": "English 390px 150% WeChat text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 10697
+        "ms": 10446
       },
       "macOS": {
         "status": "passed",
@@ -1799,7 +1799,7 @@
       "english": "English 390px 150% WeChat text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 31506
+        "ms": 10364
       },
       "macOS": {
         "status": "passed",
@@ -1814,7 +1814,7 @@
       "english": "Chinese 414px 100%, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 9908
+        "ms": 9787
       },
       "macOS": {
         "status": "passed",
@@ -1829,7 +1829,7 @@
       "english": "Chinese 414px 100%, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 30092
+        "ms": 9944
       },
       "macOS": {
         "status": "passed",
@@ -1844,7 +1844,7 @@
       "english": "English 414px 100%, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 9997
+        "ms": 9828
       },
       "macOS": {
         "status": "passed",
@@ -1859,7 +1859,7 @@
       "english": "English 414px 100%, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 29622
+        "ms": 9863
       },
       "macOS": {
         "status": "passed",
@@ -1874,7 +1874,7 @@
       "english": "Chinese 414px 150% page zoom, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 10140
+        "ms": 10024
       },
       "macOS": {
         "status": "passed",
@@ -1889,7 +1889,7 @@
       "english": "Chinese 414px 150% page zoom, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 23698
+        "ms": 9242
       },
       "macOS": {
         "status": "passed",
@@ -1904,7 +1904,7 @@
       "english": "English 414px 150% zoom, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 10805
+        "ms": 9925
       },
       "macOS": {
         "status": "passed",
@@ -1919,7 +1919,7 @@
       "english": "English 414px 150% zoom, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 24475
+        "ms": 9386
       },
       "macOS": {
         "status": "passed",
@@ -1934,7 +1934,7 @@
       "english": "Chinese 414px 150% system text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 10883
+        "ms": 10530
       },
       "macOS": {
         "status": "passed",
@@ -1949,7 +1949,7 @@
       "english": "Chinese 414px 150% system text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 32479
+        "ms": 10532
       },
       "macOS": {
         "status": "passed",
@@ -1964,7 +1964,7 @@
       "english": "English 414px 150% system text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 11128
+        "ms": 10825
       },
       "macOS": {
         "status": "passed",
@@ -1979,7 +1979,7 @@
       "english": "English 414px 150% system text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 34098
+        "ms": 10574
       },
       "macOS": {
         "status": "passed",
@@ -1994,7 +1994,7 @@
       "english": "Chinese 414px 150% simulated WeChat text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 10324
+        "ms": 10158
       },
       "macOS": {
         "status": "passed",
@@ -2009,7 +2009,7 @@
       "english": "Chinese 414px 150% simulated WeChat text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 33203
+        "ms": 10471
       },
       "macOS": {
         "status": "passed",
@@ -2024,7 +2024,7 @@
       "english": "English 414px 150% WeChat text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 10714
+        "ms": 10464
       },
       "macOS": {
         "status": "passed",
@@ -2039,7 +2039,7 @@
       "english": "English 414px 150% WeChat text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 32811
+        "ms": 10425
       },
       "macOS": {
         "status": "passed",
@@ -2054,7 +2054,7 @@
       "english": "Chinese 375px 112% system text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 11008
+        "ms": 10340
       },
       "macOS": {
         "status": "passed",
@@ -2069,7 +2069,7 @@
       "english": "Chinese 375px 112% system text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 25609
+        "ms": 9613
       },
       "macOS": {
         "status": "passed",
@@ -2084,7 +2084,7 @@
       "english": "English 375px 112% system text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 10387
+        "ms": 9982
       },
       "macOS": {
         "status": "passed",
@@ -2099,7 +2099,7 @@
       "english": "English 375px 112% system text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 25369
+        "ms": 9412
       },
       "macOS": {
         "status": "passed",
@@ -2114,7 +2114,7 @@
       "english": "Chinese 375px 124% system text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 10648
+        "ms": 10446
       },
       "macOS": {
         "status": "passed",
@@ -2129,7 +2129,7 @@
       "english": "Chinese 375px 124% system text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 26827
+        "ms": 9849
       },
       "macOS": {
         "status": "passed",
@@ -2144,7 +2144,7 @@
       "english": "English 375px 124% system text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 10964
+        "ms": 10307
       },
       "macOS": {
         "status": "passed",
@@ -2159,7 +2159,7 @@
       "english": "English 375px 124% system text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 27326
+        "ms": 10304
       },
       "macOS": {
         "status": "passed",
@@ -2174,7 +2174,7 @@
       "english": "Chinese 375px 135% system text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 10748
+        "ms": 10407
       },
       "macOS": {
         "status": "passed",
@@ -2189,7 +2189,7 @@
       "english": "Chinese 375px 135% system text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 27042
+        "ms": 9930
       },
       "macOS": {
         "status": "passed",
@@ -2204,7 +2204,7 @@
       "english": "English 375px 135% system text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 10413
+        "ms": 9951
       },
       "macOS": {
         "status": "passed",
@@ -2219,7 +2219,7 @@
       "english": "English 375px 135% system text, 27 screens with AI notice and no clipping",
       "docker": {
         "status": "passed",
-        "ms": 27093
+        "ms": 9683
       },
       "macOS": {
         "status": "passed",
@@ -2234,7 +2234,7 @@
       "english": "Keep consent reachable with a scroll hint at 150% page zoom",
       "docker": {
         "status": "passed",
-        "ms": 2617
+        "ms": 2630
       },
       "macOS": {
         "status": "passed",
@@ -2249,7 +2249,7 @@
       "english": "Keep consent reachable with a scroll hint at 150% page zoom",
       "docker": {
         "status": "passed",
-        "ms": 4269
+        "ms": 2630
       },
       "macOS": {
         "status": "passed",
@@ -2264,7 +2264,7 @@
       "english": "Keep consent reachable at 150% system text",
       "docker": {
         "status": "passed",
-        "ms": 2672
+        "ms": 3126
       },
       "macOS": {
         "status": "passed",
@@ -2279,7 +2279,7 @@
       "english": "Keep consent reachable at 150% system text",
       "docker": {
         "status": "passed",
-        "ms": 5108
+        "ms": 2652
       },
       "macOS": {
         "status": "passed",
@@ -2294,7 +2294,7 @@
       "english": "Keep consent reachable at 150% simulated WeChat text",
       "docker": {
         "status": "passed",
-        "ms": 2632
+        "ms": 2629
       },
       "macOS": {
         "status": "passed",
@@ -2309,7 +2309,7 @@
       "english": "Keep consent reachable at 150% simulated WeChat text",
       "docker": {
         "status": "passed",
-        "ms": 4744
+        "ms": 2596
       },
       "macOS": {
         "status": "passed",
@@ -2324,7 +2324,7 @@
       "english": "Indicate more chat below without disrupting manual scrolling",
       "docker": {
         "status": "passed",
-        "ms": 2135
+        "ms": 2043
       },
       "macOS": {
         "status": "passed",
@@ -2339,7 +2339,7 @@
       "english": "Indicate more chat below without disrupting manual scrolling",
       "docker": {
         "status": "passed",
-        "ms": 4423
+        "ms": 2063
       },
       "macOS": {
         "status": "passed",
@@ -2354,7 +2354,7 @@
       "english": "Adjust to increased text size after opening",
       "docker": {
         "status": "passed",
-        "ms": 195
+        "ms": 174
       },
       "macOS": {
         "status": "passed",
@@ -2369,7 +2369,7 @@
       "english": "Adjust to increased text size after opening",
       "docker": {
         "status": "passed",
-        "ms": 1573
+        "ms": 298
       },
       "macOS": {
         "status": "passed",
@@ -2384,7 +2384,7 @@
       "english": "Preserve the layout during pinch zoom",
       "docker": {
         "status": "passed",
-        "ms": 137
+        "ms": 126
       },
       "macOS": {
         "status": "passed",
@@ -2399,7 +2399,7 @@
       "english": "Preserve the layout during pinch zoom",
       "docker": {
         "status": "passed",
-        "ms": 1187
+        "ms": 211
       },
       "macOS": {
         "status": "passed",
@@ -2414,7 +2414,7 @@
       "english": "Detect deliberately broken layouts in the layout validator",
       "docker": {
         "status": "passed",
-        "ms": 340
+        "ms": 306
       },
       "macOS": {
         "status": "passed",
@@ -2429,7 +2429,7 @@
       "english": "Detect deliberately broken layouts in the layout validator",
       "docker": {
         "status": "passed",
-        "ms": 2948
+        "ms": 427
       },
       "macOS": {
         "status": "passed",
@@ -2444,7 +2444,7 @@
       "english": "Keep content through rotation at 667×375",
       "docker": {
         "status": "passed",
-        "ms": 3853
+        "ms": 3703
       },
       "macOS": {
         "status": "passed",
@@ -2459,7 +2459,7 @@
       "english": "Keep content through rotation at 667×375",
       "docker": {
         "status": "passed",
-        "ms": 7687
+        "ms": 3742
       },
       "macOS": {
         "status": "passed",
@@ -2474,7 +2474,7 @@
       "english": "Keep content through rotation at 844×390",
       "docker": {
         "status": "passed",
-        "ms": 3918
+        "ms": 3739
       },
       "macOS": {
         "status": "passed",
@@ -2489,7 +2489,7 @@
       "english": "Keep content through rotation at 844×390",
       "docker": {
         "status": "passed",
-        "ms": 8135
+        "ms": 3829
       },
       "macOS": {
         "status": "passed",
@@ -2504,7 +2504,7 @@
       "english": "Keep content through rotation at 896×414",
       "docker": {
         "status": "passed",
-        "ms": 3888
+        "ms": 3704
       },
       "macOS": {
         "status": "passed",
@@ -2519,7 +2519,7 @@
       "english": "Keep content through rotation at 896×414",
       "docker": {
         "status": "passed",
-        "ms": 8648
+        "ms": 3836
       },
       "macOS": {
         "status": "passed",
@@ -2534,7 +2534,7 @@
       "english": "Keep the AI notice, question and input visible with the Android keyboard",
       "docker": {
         "status": "passed",
-        "ms": 1560
+        "ms": 1548
       },
       "macOS": {
         "status": "passed",
@@ -2549,7 +2549,7 @@
       "english": "Keep the AI notice, question and input visible with the Android keyboard",
       "docker": {
         "status": "passed",
-        "ms": 4151
+        "ms": 1528
       },
       "macOS": {
         "status": "passed",
@@ -2564,7 +2564,7 @@
       "english": "Track the visible area when the iOS keyboard pushes the page up",
       "docker": {
         "status": "passed",
-        "ms": 1061
+        "ms": 1069
       },
       "macOS": {
         "status": "passed",
@@ -2579,7 +2579,7 @@
       "english": "Track the visible area when the iOS keyboard pushes the page up",
       "docker": {
         "status": "passed",
-        "ms": 2690
+        "ms": 1065
       },
       "macOS": {
         "status": "passed",
@@ -2594,7 +2594,7 @@
       "english": "Handle a single tap while the iOS keyboard moves the page",
       "docker": {
         "status": "passed",
-        "ms": 2328
+        "ms": 2234
       },
       "macOS": {
         "status": "passed",
@@ -2609,7 +2609,7 @@
       "english": "Handle a single tap while the iOS keyboard moves the page",
       "docker": {
         "status": "passed",
-        "ms": 4379
+        "ms": 2283
       },
       "macOS": {
         "status": "passed",
@@ -2624,7 +2624,7 @@
       "english": "Handle a single tap while the Android keyboard resizes the page",
       "docker": {
         "status": "passed",
-        "ms": 2297
+        "ms": 2218
       },
       "macOS": {
         "status": "passed",
@@ -2639,7 +2639,7 @@
       "english": "Handle a single tap while the Android keyboard resizes the page",
       "docker": {
         "status": "passed",
-        "ms": 4531
+        "ms": 2299
       },
       "macOS": {
         "status": "passed",
@@ -2654,7 +2654,7 @@
       "english": "Center the mobile frame on desktop",
       "docker": {
         "status": "passed",
-        "ms": 207
+        "ms": 167
       },
       "macOS": {
         "status": "passed",
@@ -2669,7 +2669,7 @@
       "english": "Center the mobile frame on desktop",
       "docker": {
         "status": "passed",
-        "ms": 1926
+        "ms": 318
       },
       "macOS": {
         "status": "passed",
@@ -2684,7 +2684,7 @@
       "english": "Recover a lost reply without duplicating its recorded message",
       "docker": {
         "status": "passed",
-        "ms": 17414
+        "ms": 17287
       },
       "macOS": {
         "status": "passed",
@@ -2699,7 +2699,7 @@
       "english": "Recover a lost reply without duplicating its recorded message",
       "docker": {
         "status": "passed",
-        "ms": 18947
+        "ms": 17382
       },
       "macOS": {
         "status": "passed",
@@ -2714,7 +2714,7 @@
       "english": "Send queued offline answers in order",
       "docker": {
         "status": "passed",
-        "ms": 2866
+        "ms": 2268
       },
       "macOS": {
         "status": "passed",
@@ -2729,7 +2729,7 @@
       "english": "Send queued offline answers in order",
       "docker": {
         "status": "passed",
-        "ms": 4626
+        "ms": 2323
       },
       "macOS": {
         "status": "passed",
@@ -2744,7 +2744,7 @@
       "english": "Handle a captive portal as offline without losing answers",
       "docker": {
         "status": "passed",
-        "ms": 2529
+        "ms": 2455
       },
       "macOS": {
         "status": "passed",
@@ -2759,7 +2759,7 @@
       "english": "Handle a captive portal as offline without losing answers",
       "docker": {
         "status": "passed",
-        "ms": 4244
+        "ms": 2433
       },
       "macOS": {
         "status": "passed",
@@ -2774,7 +2774,7 @@
       "english": "Explain a slow response while waiting",
       "docker": {
         "status": "passed",
-        "ms": 8437
+        "ms": 8806
       },
       "macOS": {
         "status": "passed",
@@ -2789,7 +2789,7 @@
       "english": "Explain a slow response while waiting",
       "docker": {
         "status": "passed",
-        "ms": 10082
+        "ms": 8883
       },
       "macOS": {
         "status": "passed",
@@ -2804,7 +2804,7 @@
       "english": "Report offline booking, correction and deletion failures and allow retry",
       "docker": {
         "status": "passed",
-        "ms": 9560
+        "ms": 9398
       },
       "macOS": {
         "status": "passed",
@@ -2819,7 +2819,7 @@
       "english": "Report offline booking, correction and deletion failures and allow retry",
       "docker": {
         "status": "passed",
-        "ms": 12966
+        "ms": 9325
       },
       "macOS": {
         "status": "passed",
@@ -2834,7 +2834,7 @@
       "english": "Recover the session, messages and progress after 10 seconds offline and send once",
       "docker": {
         "status": "passed",
-        "ms": 13082
+        "ms": 12877
       },
       "macOS": {
         "status": "passed",
@@ -2849,7 +2849,7 @@
       "english": "Recover the session, messages and progress after 10 seconds offline and send once",
       "docker": {
         "status": "passed",
-        "ms": 15287
+        "ms": 12900
       },
       "macOS": {
         "status": "passed",
@@ -2864,7 +2864,7 @@
       "english": "Reload or reopen while offline and continue after reconnection",
       "docker": {
         "status": "passed",
-        "ms": 12593
+        "ms": 11905
       },
       "macOS": {
         "status": "passed",
@@ -2879,7 +2879,7 @@
       "english": "Reload or reopen while offline and continue after reconnection",
       "docker": {
         "status": "passed",
-        "ms": 13569
+        "ms": 11987
       },
       "macOS": {
         "status": "passed",
@@ -2894,7 +2894,7 @@
       "english": "Cache only after consent, clear on withdrawal and repopulate on a new application",
       "docker": {
         "status": "passed",
-        "ms": 3344
+        "ms": 3203
       },
       "macOS": {
         "status": "passed",
@@ -2909,7 +2909,7 @@
       "english": "Cache only after consent, clear on withdrawal and repopulate on a new application",
       "docker": {
         "status": "passed",
-        "ms": 5789
+        "ms": 3177
       },
       "macOS": {
         "status": "passed",
@@ -2924,7 +2924,7 @@
       "english": "Repair a missing offline page",
       "docker": {
         "status": "passed",
-        "ms": 1230
+        "ms": 1084
       },
       "macOS": {
         "status": "passed",
@@ -2939,7 +2939,7 @@
       "english": "Repair a missing offline page",
       "docker": {
         "status": "passed",
-        "ms": 3080
+        "ms": 1250
       },
       "macOS": {
         "status": "passed",
@@ -2954,7 +2954,7 @@
       "english": "Show seven fields, masked name, booking, consent and retention",
       "docker": {
         "status": "passed",
-        "ms": 4031
+        "ms": 3930
       },
       "macOS": {
         "status": "passed",
@@ -2969,7 +2969,7 @@
       "english": "Show seven fields, masked name, booking, consent and retention",
       "docker": {
         "status": "passed",
-        "ms": 7264
+        "ms": 3948
       },
       "macOS": {
         "status": "passed",
@@ -2984,7 +2984,7 @@
       "english": "Correct all seven fields on the server and in the UI",
       "docker": {
         "status": "passed",
-        "ms": 6759
+        "ms": 6110
       },
       "macOS": {
         "status": "passed",
@@ -2999,7 +2999,7 @@
       "english": "Correct all seven fields on the server and in the UI",
       "docker": {
         "status": "passed",
-        "ms": 10101
+        "ms": 5894
       },
       "macOS": {
         "status": "passed",
@@ -3014,7 +3014,7 @@
       "english": "Explain invalid corrections and keep the original value",
       "docker": {
         "status": "passed",
-        "ms": 3532
+        "ms": 3508
       },
       "macOS": {
         "status": "passed",
@@ -3029,7 +3029,7 @@
       "english": "Explain invalid corrections and keep the original value",
       "docker": {
         "status": "passed",
-        "ms": 6264
+        "ms": 3518
       },
       "macOS": {
         "status": "passed",
@@ -3044,7 +3044,7 @@
       "english": "Download a complete phone-readable copy",
       "docker": {
         "status": "passed",
-        "ms": 4053
+        "ms": 3917
       },
       "macOS": {
         "status": "passed",
@@ -3059,7 +3059,7 @@
       "english": "Download a complete phone-readable copy",
       "docker": {
         "status": "passed",
-        "ms": 7461
+        "ms": 3951
       },
       "macOS": {
         "status": "passed",
@@ -3074,7 +3074,7 @@
       "english": "Erase the record, invalidate the token and clear storage across tabs",
       "docker": {
         "status": "passed",
-        "ms": 5898
+        "ms": 5328
       },
       "macOS": {
         "status": "passed",
@@ -3089,7 +3089,7 @@
       "english": "Erase the record, invalidate the token and clear storage across tabs",
       "docker": {
         "status": "passed",
-        "ms": 10852
+        "ms": 5284
       },
       "macOS": {
         "status": "passed",
@@ -3104,7 +3104,7 @@
       "english": "Create a fresh session after withdrawal",
       "docker": {
         "status": "passed",
-        "ms": 2676
+        "ms": 2602
       },
       "macOS": {
         "status": "passed",
@@ -3119,7 +3119,7 @@
       "english": "Create a fresh session after withdrawal",
       "docker": {
         "status": "passed",
-        "ms": 5407
+        "ms": 2597
       },
       "macOS": {
         "status": "passed",
@@ -3134,7 +3134,7 @@
       "english": "Offer copy and download instructions in simulated WeChat",
       "docker": {
         "status": "passed",
-        "ms": 1777
+        "ms": 1705
       },
       "macOS": {
         "status": "passed",
@@ -3149,7 +3149,7 @@
       "english": "Offer copy and download instructions in simulated WeChat",
       "docker": {
         "status": "passed",
-        "ms": 3539
+        "ms": 1719
       },
       "macOS": {
         "status": "passed",
@@ -3164,7 +3164,7 @@
       "english": "Report a failed deletion honestly and allow retry or a call",
       "docker": {
         "status": "passed",
-        "ms": 4009
+        "ms": 3522
       },
       "macOS": {
         "status": "passed",
@@ -3179,7 +3179,7 @@
       "english": "Report a failed deletion honestly and allow retry or a call",
       "docker": {
         "status": "passed",
-        "ms": 5996
+        "ms": 3562
       },
       "macOS": {
         "status": "passed",
@@ -3194,7 +3194,7 @@
       "english": "English voice input labels the mock transcript before the applicant sends it",
       "docker": {
         "status": "passed",
-        "ms": 4087
+        "ms": 4079
       },
       "macOS": {
         "status": "passed",
@@ -3209,7 +3209,7 @@
       "english": "English voice input labels the mock transcript before the applicant sends it",
       "docker": {
         "status": "skipped",
-        "ms": 612
+        "ms": 103
       },
       "macOS": {
         "status": "passed",
@@ -3224,7 +3224,7 @@
       "english": "Record, transcribe in the mock, review and send",
       "docker": {
         "status": "passed",
-        "ms": 4196
+        "ms": 4142
       },
       "macOS": {
         "status": "passed",
@@ -3239,7 +3239,7 @@
       "english": "Record, transcribe in the mock, review and send",
       "docker": {
         "status": "skipped",
-        "ms": 690
+        "ms": 112
       },
       "macOS": {
         "status": "passed",
@@ -3254,7 +3254,7 @@
       "english": "Show typing fallback for NotAllowedError",
       "docker": {
         "status": "passed",
-        "ms": 1397
+        "ms": 1411
       },
       "macOS": {
         "status": "passed",
@@ -3269,7 +3269,7 @@
       "english": "Show typing fallback for NotAllowedError",
       "docker": {
         "status": "passed",
-        "ms": 3182
+        "ms": 1459
       },
       "macOS": {
         "status": "passed",
@@ -3284,7 +3284,7 @@
       "english": "Show typing fallback for NotFoundError",
       "docker": {
         "status": "passed",
-        "ms": 1397
+        "ms": 1398
       },
       "macOS": {
         "status": "passed",
@@ -3299,7 +3299,7 @@
       "english": "Show typing fallback for NotFoundError",
       "docker": {
         "status": "passed",
-        "ms": 3335
+        "ms": 1432
       },
       "macOS": {
         "status": "passed",
@@ -3314,7 +3314,7 @@
       "english": "Allow time to respond to microphone permission",
       "docker": {
         "status": "passed",
-        "ms": 1195
+        "ms": 1214
       },
       "macOS": {
         "status": "passed",
@@ -3329,7 +3329,7 @@
       "english": "Allow time to respond to microphone permission",
       "docker": {
         "status": "passed",
-        "ms": 2970
+        "ms": 1199
       },
       "macOS": {
         "status": "passed",
@@ -3344,7 +3344,7 @@
       "english": "Offer typing when recording is unsupported",
       "docker": {
         "status": "passed",
-        "ms": 1101
+        "ms": 1095
       },
       "macOS": {
         "status": "passed",
@@ -3359,7 +3359,7 @@
       "english": "Offer typing when recording is unsupported",
       "docker": {
         "status": "passed",
-        "ms": 2540
+        "ms": 1152
       },
       "macOS": {
         "status": "passed",
@@ -3374,7 +3374,7 @@
       "english": "Preserve progress after failed recognition",
       "docker": {
         "status": "passed",
-        "ms": 1550
+        "ms": 1470
       },
       "macOS": {
         "status": "passed",
@@ -3389,7 +3389,7 @@
       "english": "Preserve progress after failed recognition",
       "docker": {
         "status": "skipped",
-        "ms": 608
+        "ms": 97
       },
       "macOS": {
         "status": "passed",
@@ -3404,7 +3404,7 @@
       "english": "Preserve progress after a speech service error",
       "docker": {
         "status": "passed",
-        "ms": 1603
+        "ms": 1469
       },
       "macOS": {
         "status": "passed",
@@ -3419,7 +3419,7 @@
       "english": "Preserve progress after a speech service error",
       "docker": {
         "status": "skipped",
-        "ms": 601
+        "ms": 98
       },
       "macOS": {
         "status": "passed",
@@ -3434,7 +3434,7 @@
       "english": "Preserve progress when voice input goes offline",
       "docker": {
         "status": "passed",
-        "ms": 1962
+        "ms": 1479
       },
       "macOS": {
         "status": "passed",
@@ -3449,7 +3449,7 @@
       "english": "Preserve progress when voice input goes offline",
       "docker": {
         "status": "skipped",
-        "ms": 599
+        "ms": 95
       },
       "macOS": {
         "status": "passed",
@@ -3464,7 +3464,7 @@
       "english": "Discard a recording without uploading it",
       "docker": {
         "status": "passed",
-        "ms": 1145
+        "ms": 1137
       },
       "macOS": {
         "status": "passed",
@@ -3479,7 +3479,7 @@
       "english": "Discard a recording without uploading it",
       "docker": {
         "status": "skipped",
-        "ms": 594
+        "ms": 100
       },
       "macOS": {
         "status": "passed",

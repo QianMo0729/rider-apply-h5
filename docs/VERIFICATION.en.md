@@ -2,7 +2,7 @@
 
 [中文版](VERIFICATION.md) · [Acceptance checklist](ACCEPTANCE.en.md) · [Screenshot gallery](SCREENSHOTS.en.md)
 
-The latest macOS suite and [recordings](evidence/walkthrough/README.en.md) use [35a24d0](https://github.com/QianMo0729/rider-apply-h5/commit/35a24d0). Docker tests, screenshots and the service outage check use [5b6c4a0](https://github.com/QianMo0729/rider-apply-h5/commit/5b6c4a0). The H5, mock, build logic and browser assertions match across these revisions. The later test runner supports a concurrency limit. Section 5 identifies the earlier iOS Simulator builds.
+The full Docker rerun and handoff check use [60afaa0](https://github.com/QianMo0729/rider-apply-h5/commit/60afaa0). The macOS suite and [recordings](evidence/walkthrough/README.en.md) use [35a24d0](https://github.com/QianMo0729/rider-apply-h5/commit/35a24d0). These revisions differ only in documentation, archived evidence and demo checks. The screenshot galleries and service outage check use [5b6c4a0](https://github.com/QianMo0729/rider-apply-h5/commit/5b6c4a0). All three share the same application, mock, build logic and browser assertions. Section 5 identifies the iOS Simulator builds.
 
 All applicant data, stations, phone numbers, conversations and audio inputs are synthetic. No production backend, physical phone, Android OS or WeChat client was used.
 
@@ -25,6 +25,8 @@ Both services should be healthy. A clean Git export built in an isolated Docker 
 | `/index.template.html` and `/en/index.template.html` | HTTP 404 for both configuration templates |
 
 A check of the short URL `/en?source_channel=poster_metro_01` exposed an absolute redirect that dropped the public port. After the fix, nginx returned a relative `302 Location: /en/?source_channel=poster_metro_01`. Following that redirect retained the original port and returned 200. A separate container also verified independent company names and opening hours for each language with the shared `VOICE=off` setting.
+
+A clean export of [60afaa0](https://github.com/QianMo0729/rider-apply-h5/commit/60afaa0) ran on Docker 29.5.2 and Compose 5.8.1 with the default application settings. The host bound the H5 and mock to loopback ports 18438 and 18439. Both services reported `healthy`. The Docker suite finished in 598 seconds with exit code zero. An anonymous clone of the same revision reproduced the handoff checks in both languages in section 4.
 
 ## 2. Automated checks
 
@@ -99,7 +101,7 @@ Chromium throttled the network and ran with a 4× CPU slowdown. Each combination
 | Chinese Slow 4G | 628 / 632 | 648 / 648 | 1722 / 1726 |
 | English Slow 4G | 628 / 632 | 628 / 632 | 1722 / 1727 |
 
-The slowest largest contentful paint must be within two seconds on both networks. The slowest readiness time must also be within two seconds on Fast 4G. In Docker, the slowest largest contentful paint was 972 ms across both network profiles. On Slow 4G, the slowest time to interaction was 2,109 ms in Chinese and 2,096 ms in English. The test runs locally and excludes public DNS, TLS and mobile carrier conditions. Repeat on real phones after deployment.
+The slowest largest contentful paint must be within two seconds on both networks, as must the slowest readiness time on Fast 4G. In the Docker rerun the slowest largest contentful paint was 664 ms across both profiles. On Slow 4G the slowest readiness times were 1,733 ms in Chinese and 1,741 ms in English. Both environments exclude public DNS, TLS and carrier networks. Repeat on real phones after deployment.
 
 ## 3. Stop the H5 for twelve seconds
 
@@ -132,7 +134,7 @@ node docs/check-demo.mjs --en
 | Book the nearest station | East Lake Station with status `booked` |
 | Withdraw consent and request the profile again | Deletion receipt, then 401 `session_revoked` for the old credential |
 
-Running `API_ORIGIN=http://localhost:8080 CONTRACT_REAL=1 npm run test:contract` through nginx against the local mock gave 37 passes, zero failures and five mock-only skips. Live services still need the separate [integration checks](INTEGRATION.en.md).
+An anonymous clone of the public Docker revision reused locally installed, pinned dependencies and ran `API_ORIGIN=http://localhost:8080 CONTRACT_REAL=1 npm run test:contract` through nginx against the local mock. The [proxy checks](evidence/handoff/proxy-contract.log) passed 37 with zero failures and five mock-only skips. The command shows the default H5 port. This run used loopback port 18438. Live services still need the [integration checks](INTEGRATION.en.md).
 
 ### Check one lead, the handoff request and booking deduplication
 

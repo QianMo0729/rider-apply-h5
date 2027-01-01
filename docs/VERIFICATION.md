@@ -2,7 +2,7 @@
 
 [English](VERIFICATION.en.md) · [逐条验收](ACCEPTANCE.md) · [截图](SCREENSHOTS.md)
 
-最新的 macOS 全套测试和[操作录屏](evidence/walkthrough/README.md)使用 [35a24d0](https://github.com/QianMo0729/rider-apply-h5/commit/35a24d0)。Docker 测试、截图和停服检查使用 [5b6c4a0](https://github.com/QianMo0729/rider-apply-h5/commit/5b6c4a0)。两个版本的前端、模拟服务、构建逻辑和浏览器断言一致。新版允许限制浏览器并发数。第 5 节列出 iOS 模拟器所用的较早双语版本。
+Docker 全套复测和交接检查使用 [60afaa0](https://github.com/QianMo0729/rider-apply-h5/commit/60afaa0)，macOS 全套测试及[操作录屏](evidence/walkthrough/README.md)使用 [35a24d0](https://github.com/QianMo0729/rider-apply-h5/commit/35a24d0)。两个版本仅有文档、证据和演示检查脚本的差异。图库及停服检查使用 [5b6c4a0](https://github.com/QianMo0729/rider-apply-h5/commit/5b6c4a0)，前端、模拟服务、构建逻辑及浏览器断言一致。第 5 节列出 iOS 模拟器所用的版本。
 
 姓名、号码、站点、对话和录音均为合成数据。没有连接生产业务系统，也没有使用实体手机、真实 Android 或微信客户端。
 
@@ -25,6 +25,8 @@ curl -fsS http://localhost:8000/healthz
 | `/index.template.html` 和 `/en/index.template.html` | 两个配置模板都返回 404 |
 
 另用 `/en?source_channel=poster_metro_01` 验证省略末尾斜杠的入口。修复前 nginx 返回的绝对地址会丢弃映射端口，修复后返回 `302 Location: /en/?source_channel=poster_metro_01`，浏览器沿用原端口并收到 200。独立容器还验证了两种语言分别使用自己的公司名和热线时间，共用 `VOICE=off`。
+
+另从 [60afaa0](https://github.com/QianMo0729/rider-apply-h5/commit/60afaa0) 的干净导出副本使用 Docker 29.5.2 和 Compose 5.8.1 复测，只将宿主机端口绑定至回环地址 18438 和 18439。两项服务均为 `healthy`。保留应用默认设置，在该环境执行下述容器全套检查，598 秒内完成，退出码为 0。另用匿名克隆的相同源码运行中英文交接检查，结果见第 4 节。
 
 ## 2. 全套检查
 
@@ -99,7 +101,7 @@ Chromium 使用网络限速和 4 倍 CPU 降速。每组 5 次冷启动。以下
 | 中文 Slow 4G | 628 / 632 | 648 / 648 | 1722 / 1726 |
 | 英文 Slow 4G | 628 / 632 | 628 / 632 | 1722 / 1727 |
 
-两档网络的最大内容出现时间和 Fast 4G 可操作时间均按最慢一次不超过 2 秒验收。Docker 中两档网络的最大内容最迟在 972 毫秒出现。Slow 4G 下从导航到可以操作的最慢时间为中文 2,109 毫秒、英文 2,096 毫秒，这一项与首屏显示分开记录。本地测试未经过公网 DNS、TLS 和移动运营商网络，不能代替上线后的真机测速。
+两档网络的最大内容出现时间和 Fast 4G 可操作时间均按最慢一次不超过 2 秒验收。最新 Docker 复测中，两档网络的最大内容最迟在 664 毫秒出现。Slow 4G 下从导航到可以操作的最慢时间为中文 1,733 毫秒、英文 1,741 毫秒。两种环境均为本地模拟，未经过公网 DNS、TLS 和运营商网络，不能代替上线后的真机测速。
 
 ## 3. 停掉 H5 持续 12 秒
 
@@ -132,7 +134,7 @@ node docs/check-demo.mjs --en
 | 预约最近站点 | 东湖一站或 East Lake Station，状态 `booked` |
 | 撤回后再查看 | 收到删除回执，旧令牌返回 401 `session_revoked` |
 
-另执行 `API_ORIGIN=http://localhost:8080 CONTRACT_REAL=1 npm run test:contract`，经 nginx 访问本地 mock，37 项通过、0 项失败、5 项仅适用于 mock 的检查按配置跳过。真实服务仍需按[对接说明](INTEGRATION.md)另行联调。
+另从公开仓库匿名克隆上述提交，复用本机已安装的锁定依赖，经 nginx 访问本地 mock。执行 `API_ORIGIN=http://localhost:8080 CONTRACT_REAL=1 npm run test:contract` 后，[代理转发测试](evidence/handoff/proxy-contract.log)通过 37 项、失败 0 项，5 项仅适用于直接连接 mock 的检查按配置跳过。命令列出默认端口，本次将 H5 映射到回环端口 18438。真实服务仍需按[对接说明](INTEGRATION.md)联调。
 
 ### 核对同一线索、转人工和预约去重
 

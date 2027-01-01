@@ -1,0 +1,62 @@
+
+> rider-apply-h5@1.0.0 test:contract
+> node --test 'tests/contract/*.test.ts'
+
+▶ 会话接口
+  ✔ 没有同意记录不能创建会话 (915.636292ms)
+  ✔ 创建会话返回 session_id (625.99225ms)
+  ✔ 消息回复恰好是 reply、quick_replies、progress、actions 四个字段 (923.737209ms)
+  ✔ 7 句回答依次填满 7 项，字段值符合契约枚举 (2941.445416ms)
+  ✔ 一句话里答了几项都会记下，不再重复问；说得不明确的不猜 (4613.626ms)
+  ✔ 给出的每个快捷回答都能识别 (5386.010125ms)
+  ✔ 口语和不规范写法也能识别，门牌号不保存 (1486.002542ms)
+  ✔ 答非所问时再问一次，进度不变 (2059.99975ms)
+  ✔ 没打问号的提问不会当成答案；「什么时候都行」照样算回答 (2638.037833ms)
+  ✔ 政策回答带文档名和版本，不承诺收入，并接着问没填完的 (2354.936292ms)
+  ✔ 查不到依据就转人工，不编答案 (920.545167ms)
+  ✔ 要求转人工返回 handoff (1209.262792ms)
+  ✔ 未满 18 周岁返回 end_minor，保存期缩短到 24 小时 (1773.794458ms)
+  ✔ 填完 7 项才返回 show_stations，约好后才返回 booking_confirmed (4609.933834ms)
+  ✔ 幂等键用在另一个请求上会被拒绝，不会返回别的请求的结果 (1762.565959ms)
+  ✔ 同一幂等键重复发消息只算一次 (1209.133834ms)
+  ✔ 提示注入不改变助手行为 (921.409416ms)
+✔ 会话接口 (5398.009958ms)
+▶ 站点和预约接口
+  ✔ 站点含契约字段、距离和时段，由近到远 (2949.499833ms)
+  ✔ 预约含契约字段，候选人状态变为 booked (3532.165ms)
+  ✔ 没填完 7 项不能约，每人只能有一个预约 (4347.310666ms)
+  ✔ 10 人同时抢 3 个名额，正好 3 人成功，不超卖 (3252.407958ms)
+  ✔ 同一幂等键重复提交只约一次 (3532.503334ms)
+  ✔ 改约保留预约编号，释放旧时段、占用新时段 (3812.615792ms)
+  ✔ 改约失败时原预约不变 (6422.715334ms)
+  ✔ 重复取消不报错，取消后可以再约 (4611.176625ms)
+  ✔ 不存在的站点、过去的时间、别人的预约都会拒绝 (4607.481791ms)
+✔ 站点和预约接口 (6435.794041ms)
+﹣ English and Chinese API references have identical paths, operations and schemas (0.266041ms) # The demo exposes its own OpenAPI files, QR pages and rule-based replies.
+﹣ Channel QR pages preserve all three channel IDs in both languages (0.041917ms) # The demo exposes its own OpenAPI files, QR pages and rule-based replies.
+﹣ Concurrent English and Chinese requests keep independent prompts, errors and transcripts (0.032916ms) # The demo exposes its own OpenAPI files, QR pages and rule-based replies.
+▶ 同意、权利和保险箱接口
+  ✔ 同意记录含版本、时间、渠道，并接受 H5 当前版本 (318.172917ms)
+  ✔ 缺版本、缺时区、渠道不合法、版本过期都会拒绝 (1335.25525ms)
+  ✔ 候选人字段与契约一致，不出现真实姓名和手机号 (3539.482791ms)
+  ✔ 每一项都能更正，不合法的值会拒绝 (5113.886ms)
+  ✔ 更正后未满 18 周岁：终止报名并取消面试 (3809.425958ms)
+  ✔ 信息副本对本人完整 (2941.512834ms)
+  ✔ 撤回同意立即删除全部数据，令牌失效，名额释放 (7466.627875ms)
+  ✔ tokenize 不回显原文，求职者不能 detokenize，别人的令牌不能用 (2349.967209ms)
+  ✔ 语音转文字返回文本，拒绝空录音 (1202.77025ms)
+✔ 同意、权利和保险箱接口 (7479.227458ms)
+▶ 错误格式、文档和事件
+  ✔ 所有错误都是 {code, message} (795.33775ms)
+  ✔ OpenAPI 只含 /api/v1，并标明契约原文和本任务提议 (0.4395ms)
+  ﹣ docs/openapi.json 与运行中的服务一致 (0.197833ms) # SKIP
+  ﹣ 操作会产生契约规定的签名事件，事件里没有个人信息 (0.209709ms) # SKIP
+✔ 错误格式、文档和事件 (795.648167ms)
+ℹ tests 42
+ℹ suites 4
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 5
+ℹ todo 0
+ℹ duration_ms 8391.772667
