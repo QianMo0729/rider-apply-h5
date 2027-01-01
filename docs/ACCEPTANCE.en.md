@@ -4,7 +4,7 @@
 
 The checks cover the required H5 paths in simulated environments. Physical devices, the WeChat client, the production services and live speech recognition still need verification. The optional WeChat mini program is outside this delivery. One dependency requires the client's approval.
 
-The table uses the [Docker report](TEST_REPORT.en.md). Docker passed 311 checks with zero failures. The six recording checks skipped there passed on macOS. Nine local layout checks spanned host sleep and failed. All nine passed in Docker. See the [browser comparison](evidence/browser-results.json) for every outcome. The supplementary simulator checks use earlier bilingual builds.
+Start with the [video and recorded checks](evidence/walkthrough/README.en.md). All 317 [macOS checks](evidence/macos/TEST_REPORT.en.md) passed with no skips. [Docker](TEST_REPORT.en.md) passed 311 checks with zero failures. The six recording checks skipped in Linux WebKit passed in macOS WebKit. Both runs have passing evidence for all 117 referenced tests. See the [browser comparison](evidence/browser-results.json). The simulator checks use earlier bilingual builds.
 
 The [Chinese checklist](ACCEPTANCE.md) contains the exact test identifiers. The runner matches them to results, checks the expected size of each group and fails on missing or failed evidence. A case skipped in one engine must still pass in the other. English reports present the same recorded results using English test names.
 

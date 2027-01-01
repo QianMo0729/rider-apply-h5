@@ -2,6 +2,8 @@
 
 [English README](README.en.md) · [英文演示入口](http://localhost:8080/en/?source_channel=poster_metro_01)
 
+[操作录屏和逐步核对记录](docs/evidence/walkthrough/README.md) · [本机 317 项测试](docs/evidence/macos/TEST_REPORT.md) · [三种宽度与大字截图](docs/SCREENSHOTS.md)
+
 **默认中文。** 点击每页顶部的 **English** 切换英文，点击 **中文** 切回。已提交的回答、会话和来源渠道沿用原记录，历史对话保留原文，新回复和快捷选项使用当前语言。有未发出的文字或录音时，页面会先提醒。确认切换后会丢弃草稿。
 
 求职者扫海报上的码，看完告知内容点同意，和 AI 助手对话填完 7 项，问清政策，选站点约面试。自己能查看、更正、下载、撤回删除信息，随时能转人工。
@@ -78,7 +80,7 @@ npm test
 
 ## 文档
 
-[容器验收](docs/TEST_REPORT.md)通过 311 项，失败 0 项，跳过 6 项。Linux WebKit 跳过的录音在 macOS 全部通过。Mac 休眠期间有 9 项布局检查未通过，这 9 项在 Docker 都通过了。两次测试使用同版代码，详见[逐项对照](docs/evidence/browser-results.json)和[验证记录](docs/VERIFICATION.md)。
+在 [macOS](docs/evidence/macos/TEST_REPORT.md) 上，317 项检查全部通过，零跳过。[Docker](docs/TEST_REPORT.md) 通过 311 项，失败 0 项。Linux WebKit 跳过的 6 项录音检查在 macOS WebKit 上通过。可按[浏览器用例逐项核对](docs/evidence/browser-results.json)，运行环境及此前超时记录见[验证记录](docs/VERIFICATION.md)。
 
 下表按语言对应。同一次测试生成两种语言的报告，原始日志保留工具输出。用 Node 24 执行 `node docs/check-demo.mjs` 或 `node docs/check-demo.mjs --en` 可直接检查正在运行的本机 Docker 演示环境。这个[示例](docs/check-demo.mjs)只创建和撤回自己的合成报名记录，无需安装 npm 包。
 

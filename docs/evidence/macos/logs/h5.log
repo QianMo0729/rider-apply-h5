@@ -1,5 +1,5 @@
 $ node scripts/dev.mjs --dist
 
-H5   http://localhost:58037/?source_channel=local_dev
-English   http://localhost:58037/en/?source_channel=local_dev
-手机 / Mobile http://<局域网地址>:58037/?source_channel=local_dev
+H5   http://localhost:58544/?source_channel=local_dev
+English   http://localhost:58544/en/?source_channel=local_dev
+手机 / Mobile http://<局域网地址>:58544/?source_channel=local_dev

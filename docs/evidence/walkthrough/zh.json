@@ -1,0 +1,157 @@
+{
+  "lang": "zh",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "engine": "Chromium",
+  "source": "local mock",
+  "steps": [
+    {
+      "elapsedMs": 49,
+      "step": "渠道入口"
+    },
+    {
+      "elapsedMs": 1930,
+      "step": "未勾选时禁止进入",
+      "apiRequests": 0,
+      "storage": {
+        "localKeys": 0,
+        "sessionKeys": 0,
+        "hasCookies": false,
+        "caches": 0,
+        "workers": 0
+      }
+    },
+    {
+      "elapsedMs": 3839,
+      "step": "拒绝后可电话咨询",
+      "apiRequests": 0,
+      "storage": {
+        "localKeys": 0,
+        "sessionKeys": 0,
+        "hasCookies": false,
+        "caches": 0,
+        "workers": 0
+      }
+    },
+    {
+      "elapsedMs": 6677,
+      "step": "勾选同意"
+    },
+    {
+      "elapsedMs": 9234,
+      "step": "同意记录与会话及服务端一致",
+      "version": "1.0.0",
+      "consentAt": "2027-01-01T04:12:17.465Z",
+      "channel": "poster_metro_01",
+      "linkedByConsentId": true
+    },
+    {
+      "elapsedMs": 14157,
+      "step": "已填两项",
+      "done": 2
+    },
+    {
+      "elapsedMs": 15614,
+      "step": "断网",
+      "done": 2
+    },
+    {
+      "elapsedMs": 17207,
+      "step": "离线回答等待补发",
+      "done": 2
+    },
+    {
+      "elapsedMs": 19654,
+      "step": "离线刷新仍保留进度",
+      "done": 2
+    },
+    {
+      "elapsedMs": 26523,
+      "step": "原会话恢复，服务端只收到一次",
+      "offlineMs": 10357,
+      "sameSession": true,
+      "sameHistory": true,
+      "serverCopiesBefore": 0,
+      "serverCopiesAfter": 1,
+      "done": 3
+    },
+    {
+      "elapsedMs": 34148,
+      "step": "七项填完",
+      "done": 7
+    },
+    {
+      "elapsedMs": 35374,
+      "step": "有出处和免责声明的政策回答",
+      "done": 7,
+      "policyVersion": "v2.0"
+    },
+    {
+      "elapsedMs": 38563,
+      "step": "站点推荐"
+    },
+    {
+      "elapsedMs": 40411,
+      "step": "确认时段"
+    },
+    {
+      "elapsedMs": 42347,
+      "step": "面试预约成功",
+      "status": "booked",
+      "matchedAddressAndTime": true
+    },
+    {
+      "elapsedMs": 45778,
+      "step": "查看掩码资料和同意版本"
+    },
+    {
+      "elapsedMs": 49642,
+      "step": "更正岗位意向",
+      "jobType": "parttime"
+    },
+    {
+      "elapsedMs": 52916,
+      "step": "下载并核对副本",
+      "filename": "我的报名信息.txt"
+    },
+    {
+      "elapsedMs": 55718,
+      "step": "撤回前二次确认",
+      "storage": {
+        "localKeys": 1,
+        "sessionKeys": 0,
+        "hasCookies": false,
+        "caches": 1,
+        "workers": 1
+      }
+    },
+    {
+      "elapsedMs": 58714,
+      "step": "回执、清空本地数据并验证旧令牌失效",
+      "storage": {
+        "localKeys": 0,
+        "sessionKeys": 0,
+        "hasCookies": false,
+        "caches": 0,
+        "workers": 0
+      },
+      "profile": 401,
+      "export": 401,
+      "booking": 401,
+      "error": "session_revoked"
+    },
+    {
+      "elapsedMs": 60908,
+      "step": "刷新后回到告知页",
+      "storage": {
+        "localKeys": 0,
+        "sessionKeys": 0,
+        "hasCookies": false,
+        "caches": 0,
+        "workers": 0
+      }
+    }
+  ]
+}

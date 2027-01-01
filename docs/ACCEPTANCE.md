@@ -4,7 +4,7 @@
 
 标准 0–7 有模拟环境的验证记录。仅交付 H5，小程序加分项未做。语音识别是模拟的，许可有一项例外待确认，真手机和真微信还没测，见最后两节。
 
-下表按 [Docker 完整报告](TEST_REPORT.md) 判定。该环境 311 项通过、0 项失败，6 项录音检查在 macOS 上通过。本机完整报告中 9 项布局检查跨过主机休眠时段，未通过。这 9 项在 Docker 中全部通过。见[两份结果逐项对照](evidence/browser-results.json)。模拟器的补充记录使用较早的双语版本。
+可先看[中文录屏及逐步断言](evidence/walkthrough/README.md)。[macOS 完整报告](evidence/macos/TEST_REPORT.md)的 317 项全部通过，无跳过。[Docker 完整报告](TEST_REPORT.md)通过 311 项，零失败，Linux WebKit 跳过的 6 项录音检查在 macOS WebKit 上通过。下表引用的 117 个不同用例在两次运行中都有通过记录，见[浏览器逐项对照](evidence/browser-results.json)。模拟器使用较早的双语版本。
 
 「通过」指有自动化用例，每次跑全套测试都会重新核对。`文件：用例名` 是用例在[测试报告](TEST_REPORT.md)里的名字。这里引用的用例只要有一条不存在或没通过，全套测试就算失败。
 

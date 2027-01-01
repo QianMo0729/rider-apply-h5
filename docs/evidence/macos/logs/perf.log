@@ -3,8 +3,8 @@ $ node node_modules/@playwright/test/cli.js test --project=perf --output=reports
 
 Running 1 test using 1 worker
 
-(node:78365) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:236) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-  ✓  1 [perf] › tests/e2e/perf.spec.ts:19:1 › 4G 首屏不超过 2 秒，且 2 秒内可以操作 (29.3s)
+  ✓  1 [perf] › tests/e2e/perf.spec.ts:19:1 › 4G 首屏不超过 2 秒，且 2 秒内可以操作 (28.9s)
 
-  1 passed (29.7s)
+  1 passed (29.3s)

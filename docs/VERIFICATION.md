@@ -2,7 +2,7 @@
 
 [English](VERIFICATION.en.md) · [逐条验收](ACCEPTANCE.md) · [截图](SCREENSHOTS.md)
 
-报名 H5、模拟服务和各项断言以 [5b6c4a0](https://github.com/QianMo0729/rider-apply-h5/commit/5b6c4a0) 为准。以下 Docker、macOS 和停服记录使用该版本。[28ad8c2](https://github.com/QianMo0729/rider-apply-h5/commit/28ad8c2) 添加了可选的测试并发参数和 Swift 测试英文注释。iOS 模拟器的补充记录来自较早的双语版本，具体提交和复测过程见第 5 节。
+最新的 macOS 全套测试和[操作录屏](evidence/walkthrough/README.md)使用 [35a24d0](https://github.com/QianMo0729/rider-apply-h5/commit/35a24d0)。Docker 测试、截图和停服检查使用 [5b6c4a0](https://github.com/QianMo0729/rider-apply-h5/commit/5b6c4a0)。两个版本的前端、模拟服务、构建逻辑和浏览器断言一致。新版允许限制浏览器并发数。第 5 节列出 iOS 模拟器所用的较早双语版本。
 
 姓名、号码、站点、对话和录音均为合成数据。没有连接生产业务系统，也没有使用实体手机、真实 Android 或微信客户端。
 
@@ -39,13 +39,13 @@ npm run test:en
 | 环境 | 通过 | 失败 | 跳过 | 报告 |
 |---|---:|---:|---:|---|
 | Docker，nginx + FastAPI mock | 311 | 0 | 6 | [测试报告](TEST_REPORT.md) · [原始日志](evidence/docker/logs) |
-| macOS，Node 24.21.0 + Python 3.12.14，开发服务器提供构建产物 | 308 | 9 | 0 | [测试报告](evidence/macos/TEST_REPORT.md) · [原始日志](evidence/macos/logs) |
+| macOS，Node 24.21.0 + Python 3.12.14，开发服务器提供构建产物 | 317 | 0 | 0 | [测试报告](evidence/macos/TEST_REPORT.md) · [原始日志](evidence/macos/logs) |
 | iPhone 17e 模拟器，iOS 27.0，以前的双语版本 | 8 | 1 | 0 | [首次运行](evidence/ios/RESULT.md) |
 | 同一模拟器环境，仅复测 150% 页面缩放 | 1 | 0 | 0 | [复测说明](evidence/ios/RESULT.md) · [截图](evidence/ios/safari.jpg) |
 
 Docker 的 317 项包括 42 项单元测试、42 项契约测试、232 项浏览器测试和 1 项性能测试。验收表引用的 117 个不同用例都在容器内找到通过记录。Linux WebKit 缺少测试所需的录音能力，因此跳过 6 项。相同的 6 项在 macOS WebKit 全部通过。
 
-本机执行 `npm run test:en`，与中文命令 `npm test` 运行同一套检查。Mac 在页面测试中途休眠。9 项并发的 WebKit 布局检查跨过了 15 分钟以上的休眠间隔，都未在原有时限内完成。同版容器中的这 9 项全部通过。本机之后的复跑遇到页面关闭和超时，降低并发后一次单浏览器复测也在首项超时。下表只对照上述两份同版完整报告，保留各自的失败和跳过状态。
+本机从 Git 导出的源码副本复用已安装的锁定依赖，服务只监听本机地址。执行 `H5_TEST_WORKERS=3 npm run test:en`，247 秒内通过 317 项，未重试、未缩减用例或放宽时限。中文命令 `npm test` 使用相同的检查。[早期 Mac 报告](https://github.com/QianMo0729/rider-apply-h5/blob/35a24d071a3bac2410333412387013f951c017b5/docs/evidence/macos/TEST_REPORT.md)保留了主机休眠期间 9 项布局检查未通过的记录。这 9 项在最新完整运行和容器运行中都已通过。下表按最新两份报告统计。
 
 ### 跨环境逐项核对
 
@@ -53,8 +53,7 @@ Docker 的 317 项包括 42 项单元测试、42 项契约测试、232 项浏览
 
 | Docker | macOS | 浏览器用例数 |
 |---|---|---:|
-| 通过 | 通过 | 217 |
-| 通过 | 失败或超时 | 9 |
+| 通过 | 通过 | 226 |
 | 跳过 | 通过 | 6 |
 
 如需复核，分别保存两次完整运行生成的 `reports/` 目录，执行以下命令。[对照脚本](compare-browsers.mjs)遇到用例不匹配或任一项在两边都没有通过记录时会以非零状态退出。
@@ -95,10 +94,10 @@ Chromium 使用网络限速和 4 倍 CPU 降速。每组 5 次冷启动。以下
 
 | 语言和网络 | 首次出现内容 | 最大内容出现 | 可以操作 |
 |---|---|---|---|
-| 中文 Fast 4G | 240 / 388 | 240 / 388 | 495 / 562 |
-| 英文 Fast 4G | 224 / 228 | 224 / 228 | 492 / 496 |
-| 中文 Slow 4G | 664 / 672 | 664 / 672 | 1741 / 1742 |
-| 英文 Slow 4G | 644 / 660 | 644 / 660 | 1738 / 1739 |
+| 中文 Fast 4G | 224 / 292 | 224 / 292 | 483 / 529 |
+| 英文 Fast 4G | 232 / 236 | 232 / 236 | 487 / 490 |
+| 中文 Slow 4G | 628 / 632 | 648 / 648 | 1722 / 1726 |
+| 英文 Slow 4G | 628 / 632 | 628 / 632 | 1722 / 1727 |
 
 两档网络的最大内容出现时间和 Fast 4G 可操作时间均按最慢一次不超过 2 秒验收。Docker 中两档网络的最大内容最迟在 972 毫秒出现。Slow 4G 下从导航到可以操作的最慢时间为中文 2,109 毫秒、英文 2,096 毫秒，这一项与首屏显示分开记录。本地测试未经过公网 DNS、TLS 和移动运营商网络，不能代替上线后的真机测速。
 

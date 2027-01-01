@@ -2,7 +2,7 @@
 
 [中文版](VERIFICATION.md) · [Acceptance checklist](ACCEPTANCE.en.md) · [Screenshot gallery](SCREENSHOTS.en.md)
 
-The Docker, macOS and service outage results below use [5b6c4a0](https://github.com/QianMo0729/rider-apply-h5/commit/5b6c4a0). The next commit, [28ad8c2](https://github.com/QianMo0729/rider-apply-h5/commit/28ad8c2), adds an optional test concurrency setting and English comments in the Swift tests. The application, mock and assertions are unchanged. Section 5 identifies the earlier bilingual revisions used for the iOS Simulator evidence.
+The latest macOS suite and [recordings](evidence/walkthrough/README.en.md) use [35a24d0](https://github.com/QianMo0729/rider-apply-h5/commit/35a24d0). Docker tests, screenshots and the service outage check use [5b6c4a0](https://github.com/QianMo0729/rider-apply-h5/commit/5b6c4a0). The H5, mock, build logic and browser assertions match across these revisions. The later test runner supports a concurrency limit. Section 5 identifies the earlier iOS Simulator builds.
 
 All applicant data, stations, phone numbers, conversations and audio inputs are synthetic. No production backend, physical phone, Android OS or WeChat client was used.
 
@@ -39,13 +39,13 @@ npm run test:en
 | Environment | Passed | Failed | Skipped | Evidence |
 |---|---:|---:|---:|---|
 | Docker, nginx and FastAPI mock | 311 | 0 | 6 | [Container report](TEST_REPORT.en.md) · [Logs](evidence/docker/logs) |
-| macOS, Node 24.21.0 and Python 3.12.14, built assets served locally | 308 | 9 | 0 | [Local report](evidence/macos/TEST_REPORT.en.md) · [Logs](evidence/macos/logs) |
+| macOS, Node 24.21.0 and Python 3.12.14, built assets served locally | 317 | 0 | 0 | [Local report](evidence/macos/TEST_REPORT.en.md) · [Logs](evidence/macos/logs) |
 | iPhone 17e simulator, iOS 27.0, earlier bilingual build | 8 | 1 | 0 | [Initial run](evidence/ios/RESULT.en.md) |
 | Same simulator environment, 150% page zoom only | 1 | 0 | 0 | [Rerun notes](evidence/ios/RESULT.en.md) · [Screenshots](evidence/ios/safari.jpg) |
 
 Docker ran a suite of 42 unit checks, 42 contract checks, 232 browser cases and one performance test. All 117 distinct tests referenced in the acceptance checklist had passing evidence in Docker. Linux WebKit lacks the recording capabilities needed for six checks. All six passed in WebKit on macOS.
 
-The Mac ran `npm run test:en`, which checks the same cases as `npm test`. The host slept in the middle of the browser suite. Nine concurrent WebKit layout checks spanned an interval of more than 15 minutes and missed their time limits. All nine passed in Docker on the same revision. Further local attempts encountered closed pages and timeouts. A single-browser rerun stopped on the first timeout. The comparison below preserves the outcomes of both complete reports, including failures and skips.
+A fresh source export reused the installed, pinned dependencies on the Mac. Both servers listened on loopback. `H5_TEST_WORKERS=3 npm run test:en` passed 317 checks in 247 seconds with no retries or changes to tests or time limits. `npm test` runs the same checks. The [previous Mac report](https://github.com/QianMo0729/rider-apply-h5/blob/35a24d071a3bac2410333412387013f951c017b5/docs/evidence/macos/TEST_REPORT.en.md) preserves nine layout failures during host sleep. Those nine passed in the current full run and in Docker. The table below compares the latest complete report for each environment.
 
 ### Compare individual browser results
 
@@ -53,8 +53,7 @@ The [individual results](evidence/browser-results.json) match each Playwright te
 
 | Docker | macOS | Browser cases |
 |---|---|---:|
-| Passed | Passed | 217 |
-| Passed | Failed or timed out | 9 |
+| Passed | Passed | 226 |
 | Skipped | Passed | 6 |
 
 To repeat the comparison, save the `reports/` directory from each full run separately and run the command below. The [comparison script](compare-browsers.mjs) exits with a nonzero status for unmatched cases or cases without a pass in either environment.
@@ -95,10 +94,10 @@ Chromium throttled the network and ran with a 4× CPU slowdown. Each combination
 
 | Language and network | First content | Largest content | Ready |
 |---|---|---|---|
-| Chinese Fast 4G | 240 / 388 | 240 / 388 | 495 / 562 |
-| English Fast 4G | 224 / 228 | 224 / 228 | 492 / 496 |
-| Chinese Slow 4G | 664 / 672 | 664 / 672 | 1741 / 1742 |
-| English Slow 4G | 644 / 660 | 644 / 660 | 1738 / 1739 |
+| Chinese Fast 4G | 224 / 292 | 224 / 292 | 483 / 529 |
+| English Fast 4G | 232 / 236 | 232 / 236 | 487 / 490 |
+| Chinese Slow 4G | 628 / 632 | 648 / 648 | 1722 / 1726 |
+| English Slow 4G | 628 / 632 | 628 / 632 | 1722 / 1727 |
 
 The slowest largest contentful paint must be within two seconds on both networks. The slowest readiness time must also be within two seconds on Fast 4G. In Docker, the slowest largest contentful paint was 972 ms across both network profiles. On Slow 4G, the slowest time to interaction was 2,109 ms in Chinese and 2,096 ms in English. The test runs locally and excludes public DNS, TLS and mobile carrier conditions. Repeat on real phones after deployment.
 

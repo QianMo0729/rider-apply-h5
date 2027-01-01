@@ -2,6 +2,8 @@
 
 [中文版](README.md) · [ClawHunt #1807](https://clawhunt.store/p/1807) · Task 2 of 5
 
+[Video and step-by-step checks](docs/evidence/walkthrough/README.en.md) · [317 local tests](docs/evidence/macos/TEST_REPORT.en.md) · [Screenshots at three widths and large text](docs/SCREENSHOTS.en.md)
+
 An applicant opens a poster link, reviews the privacy notice, answers seven questions, asks about the job and books an interview. They can speak to a recruiter, correct their details, get a copy of their information or withdraw consent and delete the application.
 
 Chinese is the default. Open **English** in the top bar or visit `/en/`. Both pages keep the original poster channel and use the same application session. Existing messages stay in the language in which they were sent. Switching changes the interface, the quick replies and subsequent assistant responses. The app warns before discarding unsent text or voice input. Cancel the switch to keep a draft.
@@ -72,7 +74,7 @@ On a busy machine, use `H5_TEST_WORKERS=3 npm run test:en` to limit concurrent b
 
 ## Evidence and documentation
 
-The [Docker run](docs/TEST_REPORT.en.md) passed 311 checks with zero failures and six skips. The recording checks skipped in Linux WebKit passed on macOS. Nine local layout checks failed during host sleep and passed in Docker. Both runs used the same revision. See the [individual outcomes](docs/evidence/browser-results.json) and the [verification record](docs/VERIFICATION.en.md).
+All 317 checks passed on [macOS](docs/evidence/macos/TEST_REPORT.en.md) with no skips. [Docker](docs/TEST_REPORT.en.md) passed 311 with zero failures. The six recording checks skipped on Linux WebKit passed on macOS WebKit. See the [browser comparison](docs/evidence/browser-results.json) and [verification record](docs/VERIFICATION.en.md) for the environments and the earlier timeouts.
 
 | What to check | English | 中文 |
 |---|---|---|

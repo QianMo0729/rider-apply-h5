@@ -1,0 +1,157 @@
+{
+  "lang": "en",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "engine": "Chromium",
+  "source": "local mock",
+  "steps": [
+    {
+      "elapsedMs": 46,
+      "step": "Poster entry"
+    },
+    {
+      "elapsedMs": 1930,
+      "step": "Start blocked without consent",
+      "apiRequests": 0,
+      "storage": {
+        "localKeys": 0,
+        "sessionKeys": 0,
+        "hasCookies": false,
+        "caches": 0,
+        "workers": 0
+      }
+    },
+    {
+      "elapsedMs": 3839,
+      "step": "Call option after declining",
+      "apiRequests": 0,
+      "storage": {
+        "localKeys": 0,
+        "sessionKeys": 0,
+        "hasCookies": false,
+        "caches": 0,
+        "workers": 0
+      }
+    },
+    {
+      "elapsedMs": 6677,
+      "step": "Agreement checked"
+    },
+    {
+      "elapsedMs": 9234,
+      "step": "Consent matches session and server record",
+      "version": "1.0.0-en",
+      "consentAt": "2027-01-01T04:12:17.465Z",
+      "channel": "poster_metro_01",
+      "linkedByConsentId": true
+    },
+    {
+      "elapsedMs": 14155,
+      "step": "Two fields saved",
+      "done": 2
+    },
+    {
+      "elapsedMs": 15612,
+      "step": "Offline",
+      "done": 2
+    },
+    {
+      "elapsedMs": 17207,
+      "step": "Answer queued offline",
+      "done": 2
+    },
+    {
+      "elapsedMs": 19654,
+      "step": "Offline reload retains progress",
+      "done": 2
+    },
+    {
+      "elapsedMs": 26523,
+      "step": "Same session restored, answer saved once",
+      "offlineMs": 10358,
+      "sameSession": true,
+      "sameHistory": true,
+      "serverCopiesBefore": 0,
+      "serverCopiesAfter": 1,
+      "done": 3
+    },
+    {
+      "elapsedMs": 34148,
+      "step": "All seven fields saved",
+      "done": 7
+    },
+    {
+      "elapsedMs": 35373,
+      "step": "Cited policy and disclaimer",
+      "done": 7,
+      "policyVersion": "v2.0"
+    },
+    {
+      "elapsedMs": 38563,
+      "step": "Recommended stations"
+    },
+    {
+      "elapsedMs": 40411,
+      "step": "Confirm interview time"
+    },
+    {
+      "elapsedMs": 42347,
+      "step": "Interview booked",
+      "status": "booked",
+      "matchedAddressAndTime": true
+    },
+    {
+      "elapsedMs": 45778,
+      "step": "View masked details and consent version"
+    },
+    {
+      "elapsedMs": 49642,
+      "step": "Correct job preference",
+      "jobType": "parttime"
+    },
+    {
+      "elapsedMs": 52914,
+      "step": "Download and verify the copy",
+      "filename": "rider-application.txt"
+    },
+    {
+      "elapsedMs": 55718,
+      "step": "Confirm withdrawal",
+      "storage": {
+        "localKeys": 1,
+        "sessionKeys": 0,
+        "hasCookies": false,
+        "caches": 1,
+        "workers": 1
+      }
+    },
+    {
+      "elapsedMs": 58715,
+      "step": "Receipt, cleared storage and revoked access",
+      "storage": {
+        "localKeys": 0,
+        "sessionKeys": 0,
+        "hasCookies": false,
+        "caches": 0,
+        "workers": 0
+      },
+      "profile": 401,
+      "export": 401,
+      "booking": 401,
+      "error": "session_revoked"
+    },
+    {
+      "elapsedMs": 60908,
+      "step": "Reload returns to a fresh notice",
+      "storage": {
+        "localKeys": 0,
+        "sessionKeys": 0,
+        "hasCookies": false,
+        "caches": 0,
+        "workers": 0
+      }
+    }
+  ]
+}
