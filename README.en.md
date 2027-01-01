@@ -42,6 +42,18 @@ docker compose up
 
 Omit `--profile test` to skip the browser image. See [Dockerfile](Dockerfile) for optional base-image arguments.
 
+### Check the handoff to recruiting
+
+Submit a name, birth month and job preference in one message and check for 3/7. Ask about deposits, then ask a question with no policy source. Finish the remaining four fields and repeat a booking request as if the first reply went missing. The check expects one completed application, one request for human help and one booking. It then withdraws that test application.
+
+With the default local demo running, open a second terminal in the same directory. This check uses Docker Compose alone and downloads the test image on first use.
+
+```sh
+docker compose run --rm tests node docs/check-demo.mjs --handoff --en
+```
+
+See the [recorded English output](docs/evidence/handoff/en.log) and [Chinese output](docs/evidence/handoff/zh.log). This verifies the mock data available for handoff. Receipt by the production dashboard requires integration with the other services.
+
 ### Verify consent and withdrawal
 
 | Action | Expected result | Playwright checks |

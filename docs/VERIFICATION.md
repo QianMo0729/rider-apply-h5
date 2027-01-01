@@ -134,6 +134,26 @@ node docs/check-demo.mjs --en
 
 另执行 `API_ORIGIN=http://localhost:8080 CONTRACT_REAL=1 npm run test:contract`，经 nginx 访问本地 mock，37 项通过、0 项失败、5 项仅适用于 mock 的检查按配置跳过。真实服务仍需按[对接说明](INTEGRATION.md)另行联调。
 
+### 核对同一线索、转人工和预约去重
+
+只在本地默认 mock 下操作。首次运行会构建测试镜像。已在旧版运行过容器时，用 `docker compose --profile test build tests` 刷新测试镜像。
+
+```sh
+docker compose run --rm tests node docs/check-demo.mjs --handoff
+```
+
+实测使用 Docker 29.5.2、Compose 5.8.1。H5 和 mock 的宿主机地址只绑定回环端口 18438 和 18439，应用配置使用默认值。中文与英文命令均以 0 退出。两种语言又分别使用本机 Node 24 运行，标准输出与容器内各自逐字节一致。
+
+| 触发操作 | 接口或事件断言 |
+|---|---|
+| 同意后在地铁海报渠道建立会话 | 一个 `candidate.created`，渠道为 `poster_metro_01` |
+| 一句话填三项，问两个问题后补齐四项 | 进度依次为 3、3、3、4、5、6、7。七个字段各更新一次，只有一个 `candidate.completed` |
+| 问题没有政策依据 | 一次 `handoff.requested`，原因为 `no_policy_source`。事件无明文姓名或会话令牌 |
+| 用相同的 `Idempotency-Key` 重试预约 | 同一候选人、预约编号、站点和时段，只有一个 `booking.created` |
+| 撤回后用原会话再查 | `401 session_revoked` |
+
+查看[中文原始输出](evidence/handoff/zh.log)、[英文原始输出](evidence/handoff/en.log)和[断言](check-demo.mjs)。仅供测试的 `/mock/events` 用于按本次合成候选人核对事件。未调用生产工作台，也未向真人推送消息。该检查独立于 317 项测试。
+
 ## 5. iOS 模拟器
 
 Mac 安装 Xcode 和 iOS 模拟器运行时后执行 `npm run test:ios`。脚本创建一次性设备，调用系统 Safari，结束后删除设备。英文用例从中文入口切到英文，完成 7 项报名、政策问答、预约、查看资料和撤回。中文用例覆盖键盘、系统菜单、横屏、下载、拒绝麦克风、断网重开和放大字号。模拟器实测断网 11 秒，关闭再打开 Safari 后保留进度并补发消息。

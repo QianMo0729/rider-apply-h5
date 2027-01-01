@@ -134,6 +134,26 @@ node docs/check-demo.mjs --en
 
 Running `API_ORIGIN=http://localhost:8080 CONTRACT_REAL=1 npm run test:contract` through nginx against the local mock gave 37 passes, zero failures and five mock-only skips. Live services still need the separate [integration checks](INTEGRATION.en.md).
 
+### Check one lead, the handoff request and booking deduplication
+
+Use the default local mock. Compose builds the test image on first use. To refresh an existing image after an update, run `docker compose --profile test build tests`.
+
+```sh
+docker compose run --rm tests node docs/check-demo.mjs --handoff --en
+```
+
+The check used Docker 29.5.2 and Compose 5.8.1 with default application settings. The host published the H5 and mock on loopback ports 18438 and 18439. Both languages exited with zero. The corresponding local Node 24 commands gave byte-identical stdout for each language.
+
+| Action | API or event assertion |
+|---|---|
+| Open a session after consent | One `candidate.created` with channel `poster_metro_01` |
+| Give three fields, ask two questions, then complete four fields | Progress goes through 3, 3, 3, 4, 5, 6, 7. Each field changes once. One `candidate.completed` |
+| Ask about something with no policy source | One `handoff.requested` with reason `no_policy_source`. No raw name or session token in the events |
+| Retry with the same `Idempotency-Key` | Same applicant, booking ID, station and time. Only one `booking.created` |
+| Fetch the profile after withdrawal | `401 session_revoked` |
+
+Inspect the [English stdout](evidence/handoff/en.log), [Chinese stdout](evidence/handoff/zh.log) and [assertions](check-demo.mjs). The script queries the test-only `/mock/events` endpoint for its own synthetic candidate. It contacts no production dashboard or recruiter. This check is separate from the 317 tests.
+
 ## 5. Safari in the iOS Simulator
 
 Install Xcode and an iOS runtime on a Mac, then run `npm run test:ios`. The script creates a temporary simulator, drives the system Safari and removes that device afterwards. The English test switches from the Chinese entry, answers seven questions, asks about policy, books an interview, views the application and deletes it. The Chinese tests cover the keyboard, native menus, landscape orientation, downloads, denial of microphone access, offline reopening and enlarged text. The measured outage was 11 seconds. Closing and reopening Safari retained the application and allowed the queued answer to be sent.

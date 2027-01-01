@@ -1,0 +1,16 @@
+403 Read and accept the notice before starting.
+3/7 My name is Alex, May 1991, full-time → Hi, Alex. Where would you like to deliver? A street or district is enough.
+3/7 Is there a deposit? → There is no deposit. The station provides a uniform and helmet. Return them when you leave.
+3/7 Who owns the company? → I couldn’t verify that, so I’ve asked a recruiter to help. Where would you like to deliver? A street or district is enough.
+4/7 East Lake → Saved East Lake. Do you have an e-bike?
+5/7 Yes → Got it. When could you start?
+6/7 Now → Got it. How much delivery experience do you have?
+7/7 1 to 3 years → Got it. All 7 answers saved. Choose a station to book an interview.
+A** 403 Access denied.
+Booked East Lake Station
+Channel and all seven fields match poster_metro_01 7/7
+candidate.created=1 candidate.updated=7 candidate.completed=1
+handoff.requested=1 (no_policy_source)
+POST /bookings × 2 → booking.created=1 same candidate, same booking
+No raw name or session token in events
+401 Consent withdrawn. Your data was deleted.
